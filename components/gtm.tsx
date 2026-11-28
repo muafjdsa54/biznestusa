@@ -26,7 +26,15 @@ export function getGtmId(): string {
 export function GoogleTagManager() {
   const id = getGtmId()
   return (
-    <Script id="google-tag-manager" strategy="afterInteractive">
+    // CWV 2026-11-27: strategy="lazyOnload" (was "afterInteractive").
+    // gtm.js is ~550 KB and fires every tag in the container (GA4 etc.);
+    // afterInteractive injected it right after hydration, so on Slow 4G it
+    // competed with the render-blocking CSS/font and the hero text for
+    // bandwidth and main-thread time — FCP and LCP were both 4.7 s with
+    // TBT 0, i.e. the delay is network contention, not long tasks.
+    // lazyOnload waits for the window load event: GTM still fires on every
+    // page, just after first paint. No visual, content or SEO change.
+    <Script id="google-tag-manager" strategy="lazyOnload">
       {`
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

@@ -89,7 +89,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={plusJakartaSans.variable}>
       <head>
-        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
+        {/* CWV 2026-11-27: the images.unsplash.com preconnect was removed.
+            No Unsplash image is served above the fold anywhere on the site
+            (ListingLogo treats stored Unsplash URLs as "no logo" and renders
+            an initial tile); the preconnect only cost DNS+TLS handshakes on
+            Slow 4G before first paint. firebasestorage stays: real listing
+            logos are served from there. */}
         <link rel="preconnect" href="https://firebasestorage.googleapis.com" crossOrigin="anonymous" />
         {/* Perf: Microsoft Clarity loads lazyOnload via next/script below; a
             dns-prefetch lets its DNS resolve early without blocking LCP. */}
