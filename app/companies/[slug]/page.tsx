@@ -107,7 +107,7 @@ export default async function CompanyDetailPage(props: { params: Promise<{ slug:
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
       <Navbar />
       <BreadcrumbSchema pathname={`/companies/${slug}`} />
-      <nav aria-label="Breadcrumb" className="max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5 text-xs text-slate-500"><Link href="/" className="hover:text-blue-700 underline">Home</Link><span className="mx-2">/</span><Link href="/companies" className="hover:text-blue-700 underline">Companies</Link><span className="mx-2">/</span><span>{company.name}</span></nav>
+      <nav aria-label="Breadcrumb" className="max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5 text-xs text-slate-500"><Link href="/" className="hover:text-emerald-700 underline">Home</Link><span className="mx-2">/</span><Link href="/companies" className="hover:text-emerald-700 underline">Companies</Link><span className="mx-2">/</span><span>{company.name}</span></nav>
 
       <script
         type="application/ld+json"
@@ -143,7 +143,7 @@ export default async function CompanyDetailPage(props: { params: Promise<{ slug:
                     </span>
                   )}
                 </div>
-                <p className="text-sm font-semibold text-blue-400">{company.industry} • {company.companyType}</p>
+                <p className="text-sm font-semibold text-emerald-400">{company.industry} • {company.companyType}</p>
                 <div className="flex items-center gap-3 text-xs text-slate-300 pt-1">
                   <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5 text-slate-400" />{company.city}, {company.province || 'United States'}</span>
                   <span>•</span>
@@ -185,7 +185,7 @@ export default async function CompanyDetailPage(props: { params: Promise<{ slug:
         {/* HR Contact & Headquarter Info */}
         <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-4">
           <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-blue-600" />
+            <Building2 className="w-4 h-4 text-emerald-600" />
             <span>Headquarters & Recruitment Contact</span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
@@ -196,7 +196,7 @@ export default async function CompanyDetailPage(props: { params: Promise<{ slug:
             </div>
             <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
               <span className="text-slate-500 font-bold block">HR Contact Email</span>
-              <p className="font-extrabold text-blue-600 mt-0.5">{company.hrEmail || company.companyEmail || 'Contact via BizNest USA'}</p>
+              <p className="font-extrabold text-emerald-600 mt-0.5">{company.hrEmail || company.companyEmail || 'Contact via BizNest USA'}</p>
             </div>
             <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
               <span className="text-slate-500 font-bold block">Headquarters Address</span>
@@ -212,7 +212,7 @@ export default async function CompanyDetailPage(props: { params: Promise<{ slug:
               <Briefcase className="w-5 h-5 text-emerald-600" />
               <span>Active Job Openings ({activeJobs.length})</span>
             </h2>
-            <Link href="/post-job" className="text-xs font-bold text-blue-600 hover:underline">Post Job for {company.name}</Link>
+            <Link href="/post-job" className="text-xs font-bold text-emerald-600 hover:underline">Post Job for {company.name}</Link>
           </div>
 
           {activeJobs.length === 0 ? (
@@ -222,14 +222,14 @@ export default async function CompanyDetailPage(props: { params: Promise<{ slug:
               {activeJobs.map((job) => (
                 <div key={job.id} className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                   <div>
-                    <Link href={getPublicJobPath(job)} className="font-extrabold text-slate-900 text-sm hover:text-blue-600">
+                    <Link href={getPublicJobPath(job)} className="font-extrabold text-slate-900 text-sm hover:text-emerald-600">
                       {job.title}
                     </Link>
                     <p className="text-xs text-slate-500 mt-0.5">📍 {job.city} • {job.type} • {job.salary}</p>
                   </div>
                   <Link
                     href={getPublicJobPath(job)}
-                    className="px-4 py-2 bg-blue-600 text-white font-bold text-xs rounded-xl hover:bg-blue-700 cursor-pointer"
+                    className="px-4 py-2 bg-emerald-600 text-white font-bold text-xs rounded-xl hover:bg-emerald-700 cursor-pointer"
                   >
                     View & Apply
                   </Link>
@@ -248,12 +248,12 @@ export default async function CompanyDetailPage(props: { params: Promise<{ slug:
                 <Link
                   key={sim.slug}
                   href={`/companies/${sim.slug}`}
-                  className="p-4 bg-white rounded-2xl border border-slate-200 hover:border-blue-300 transition-all hover:shadow-md group space-y-2 block"
+                  className="p-4 bg-white rounded-2xl border border-slate-200 hover:border-emerald-300 transition-all hover:shadow-md group space-y-2 block"
                 >
                   <div className="flex items-center gap-3">
                     <ListingLogo name={sim.name} src={sim.logo} size={40} className="w-10 h-10 rounded-xl object-cover" />
                     <div>
-                      <p className="font-bold text-xs text-slate-900 group-hover:text-blue-600">{sim.name}</p>
+                      <p className="font-bold text-xs text-slate-900 group-hover:text-emerald-600">{sim.name}</p>
                       <p className="text-[11px] text-slate-500 truncate">{sim.industry}</p>
                     </div>
                   </div>

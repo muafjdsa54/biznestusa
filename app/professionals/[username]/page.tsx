@@ -92,15 +92,15 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
   const citySlug = normalizeCitySlug(pro.city)
 
   const socialLinks = [
-    { label: 'LinkedIn (Primary Profile)', url: pro.linkedin, icon: Linkedin, color: 'text-blue-700 bg-blue-50 border-blue-300 font-extrabold ring-2 ring-blue-500/20' },
+    { label: 'LinkedIn (Primary Profile)', url: pro.linkedin, icon: Linkedin, color: 'text-emerald-700 bg-emerald-50 border-emerald-300 font-extrabold ring-2 ring-emerald-500/20' },
     { label: 'GitHub', url: pro.github, icon: Github, color: 'text-slate-900 bg-slate-100 border-slate-300' },
     { label: 'Portfolio', url: pro.portfolio || pro.website, icon: Globe, color: 'text-purple-600 bg-purple-50 border-purple-200' },
     { label: 'WhatsApp', url: pro.whatsapp ? `https://wa.me/${pro.whatsapp}` : undefined, icon: MessageCircle, color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
-    { label: 'Email', url: pro.email ? `mailto:${pro.email}` : undefined, icon: Mail, color: 'text-blue-600 bg-blue-50 border-blue-200' },
+    { label: 'Email', url: pro.email ? `mailto:${pro.email}` : undefined, icon: Mail, color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
     { label: 'Phone', url: pro.phone ? `tel:${pro.phone}` : undefined, icon: Phone, color: 'text-slate-800 bg-slate-100 border-slate-300' },
-    { label: 'Twitter / X', url: pro.twitter, icon: Twitter, color: 'text-sky-600 bg-sky-50 border-sky-200' },
+    { label: 'Twitter / X', url: pro.twitter, icon: Twitter, color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
     { label: 'Instagram', url: pro.instagram, icon: Instagram, color: 'text-pink-600 bg-pink-50 border-pink-200' },
-    { label: 'Facebook', url: pro.facebook, icon: Facebook, color: 'text-blue-800 bg-blue-50 border-blue-200' },
+    { label: 'Facebook', url: pro.facebook, icon: Facebook, color: 'text-emerald-800 bg-emerald-50 border-emerald-200' },
     { label: 'YouTube', url: pro.youtube, icon: Youtube, color: 'text-red-600 bg-red-50 border-red-200' },
   ].filter(link => Boolean(link.url))
 
@@ -145,11 +145,11 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
       <Navbar />
       <nav aria-label="Breadcrumb" className="max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5 text-xs text-slate-500 flex items-center flex-wrap gap-1.5">
-        <Link href="/" className="hover:text-blue-700 underline">Home</Link>
+        <Link href="/" className="hover:text-emerald-700 underline">Home</Link>
         <span>/</span>
-        <Link href="/professionals" className="hover:text-blue-700 underline">Professionals</Link>
+        <Link href="/professionals" className="hover:text-emerald-700 underline">Professionals</Link>
         <span>/</span>
-        <Link href={`/city/${citySlug}`} className="hover:text-blue-700 underline">{pro.city}</Link>
+        <Link href={`/city/${citySlug}`} className="hover:text-emerald-700 underline">{pro.city}</Link>
         <span>/</span>
         <span className="text-slate-800 font-medium">{pro.name}</span>
       </nav>
@@ -169,7 +169,7 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
               <span>Back to Professionals Network</span>
             </Link>
 
-            <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs">
+            <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-2xs">
               {pro.availability || 'Open to Work'}
             </span>
           </div>
@@ -208,7 +208,7 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
                   )}
                 </div>
 
-                <p className="text-sm font-bold text-blue-600">{pro.title}</p>
+                <p className="text-sm font-bold text-emerald-600">{pro.title}</p>
                 
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3 text-xs text-slate-600 pt-0.5">
                   <span className="flex items-center gap-1">
@@ -270,7 +270,7 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
         {(!pro.verified && pro.verificationStatus !== 'VERIFIED') && (
           <div className="p-4 sm:p-5 rounded-3xl bg-slate-50 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in-50">
             <div className="flex items-start sm:items-center gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 border border-blue-200">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-200">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
@@ -291,7 +291,7 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
 
             <Link
               href={`/dashboard/professional`}
-              className="w-full sm:w-auto px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer hover:scale-[1.02]"
+              className="w-full sm:w-auto px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer hover:scale-[1.02]"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>Manage Profile</span>
@@ -304,7 +304,7 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
         {socialLinks.length > 0 && (
           <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-4">
             <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <Globe className="w-4 h-4 text-blue-600" />
+              <Globe className="w-4 h-4 text-emerald-600" />
               <span>Public Social Links & Portfolios</span>
             </h2>
             <div className="flex flex-wrap gap-2.5">
@@ -359,7 +359,7 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
 
           <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-4">
             <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-blue-600" />
+              <Briefcase className="w-4 h-4 text-emerald-600" />
               <span>Services Offered</span>
             </h2>
             <div className="space-y-2 text-xs">
@@ -392,7 +392,7 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
                   <div key={i} className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                       <h3 className="font-extrabold text-slate-900 text-sm">{title}</h3>
-                      {duration && <span className="text-xs font-bold text-blue-600">{duration}</span>}
+                      {duration && <span className="text-xs font-bold text-emerald-600">{duration}</span>}
                     </div>
                     {company && <p className="text-xs font-semibold text-slate-600">{company}</p>}
                     {description && <p className="text-xs text-slate-500 pt-1 leading-relaxed">{description}</p>}
@@ -412,12 +412,12 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
                 <Link
                   key={sim.username}
                   href={`/professionals/${sim.username}`}
-                  className="p-4 bg-white rounded-2xl border border-slate-200 hover:border-blue-300 transition-all hover:shadow-md group space-y-2 block"
+                  className="p-4 bg-white rounded-2xl border border-slate-200 hover:border-emerald-300 transition-all hover:shadow-md group space-y-2 block"
                 >
                   <div className="flex items-center gap-3">
                     <Image src={sim.avatar} alt={sim.name} width={40} height={40} loading="lazy" sizes="40px" className="w-10 h-10 rounded-xl object-cover" />
                     <div>
-                      <p className="font-bold text-xs text-slate-900 group-hover:text-blue-600">{sim.name}</p>
+                      <p className="font-bold text-xs text-slate-900 group-hover:text-emerald-600">{sim.name}</p>
                       <p className="text-[11px] text-slate-500 truncate">{sim.title}</p>
                     </div>
                   </div>

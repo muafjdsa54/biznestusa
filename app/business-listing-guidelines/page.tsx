@@ -100,7 +100,7 @@ export default function BusinessListingGuidelinesPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-slate-900">6. Editorial Review Timelines &amp; Appeals</h2>
               <p>
-                New business submissions undergo automated syntax verification followed by manual editorial review within 1 to 3 business days. If additional documentation (such as state business formation certificates, utility bills, or municipal permits) is requested, listing owners can upload verifications via the <a href="/support" className="text-blue-600 underline">Support Desk</a>.
+                New business submissions undergo automated syntax verification followed by manual editorial review within 1 to 3 business days. If additional documentation (such as state business formation certificates, utility bills, or municipal permits) is requested, listing owners can upload verifications via the <a href="/support" className="text-emerald-600 underline">Support Desk</a>.
               </p>
             </section>
           </div>

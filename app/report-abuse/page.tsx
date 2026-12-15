@@ -74,9 +74,9 @@ export default function ReportAbusePage() {
                 </p>
               </div>
 
-              <div className="p-5 bg-blue-50/60 rounded-2xl border border-blue-200/80 space-y-2">
-                <h3 className="font-bold text-blue-950 text-sm">3. Corporate Impersonation</h3>
-                <p className="text-xs leading-relaxed text-blue-900/80">
+              <div className="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-200/80 space-y-2">
+                <h3 className="font-bold text-emerald-950 text-sm">3. Corporate Impersonation</h3>
+                <p className="text-xs leading-relaxed text-emerald-900/80">
                   If an entity has created an unauthorized listing using your registered corporate trade name (DBA) or claimed ownership of your practice without legal authority, our compliance team will initiate an expedited identity verification audit.
                 </p>
               </div>

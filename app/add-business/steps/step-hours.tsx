@@ -16,7 +16,7 @@ export default function StepHoursPanel({ applyHoursPreset, formData, operatingHo
   return (
                         <div className="space-y-6 animate-in fade-in-50">
                           <div>
-                            <span className="text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
+                            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                               Step 3: Operating Hours
                             </span>
                             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
@@ -34,21 +34,21 @@ export default function StepHoursPanel({ applyHoursPreset, formData, operatingHo
                               <button
                                 type="button"
                                 onClick={() => applyHoursPreset('standard')}
-                                className="min-h-[44px] px-3 py-2.5 bg-white hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 transition cursor-pointer text-center"
+                                className="min-h-[44px] px-3 py-2.5 bg-white hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 transition cursor-pointer text-center"
                               >
                                 Standard (Mon-Fri 9-5)
                               </button>
                               <button
                                 type="button"
                                 onClick={() => applyHoursPreset('retail')}
-                                className="min-h-[44px] px-3 py-2.5 bg-white hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 transition cursor-pointer text-center"
+                                className="min-h-[44px] px-3 py-2.5 bg-white hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 transition cursor-pointer text-center"
                               >
                                 Retail (7 Days 8-8)
                               </button>
                               <button
                                 type="button"
                                 onClick={() => applyHoursPreset('mon_sat')}
-                                className="min-h-[44px] px-3 py-2.5 bg-white hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 transition cursor-pointer text-center"
+                                className="min-h-[44px] px-3 py-2.5 bg-white hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 transition cursor-pointer text-center"
                               >
                                 Mon-Sat (9-6)
                               </button>
@@ -109,7 +109,7 @@ export default function StepHoursPanel({ applyHoursPreset, formData, operatingHo
                                               [day]: { ...sched, is24Hours: e.target.checked }
                                             }))
                                           }}
-                                          className="w-3.5 h-3.5 text-blue-600 rounded"
+                                          className="w-3.5 h-3.5 text-emerald-600 rounded"
                                         />
                                         <span>24 Hours</span>
                                       </label>
@@ -124,7 +124,7 @@ export default function StepHoursPanel({ applyHoursPreset, formData, operatingHo
                                                 [day]: { ...sched, openTime: e.target.value }
                                               }))
                                             }}
-                                            className="min-h-[44px] px-2.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-medium focus:ring-1 focus:ring-blue-500 cursor-pointer"
+                                            className="min-h-[44px] px-2.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-medium focus:ring-1 focus:ring-emerald-500 cursor-pointer"
                                           >
                                             {TIME_OPTIONS.map(t => (
                                               <option key={t} value={t}>{t}</option>
@@ -139,7 +139,7 @@ export default function StepHoursPanel({ applyHoursPreset, formData, operatingHo
                                                 [day]: { ...sched, closeTime: e.target.value }
                                               }))
                                             }}
-                                            className="min-h-[44px] px-2.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-medium focus:ring-1 focus:ring-blue-500 cursor-pointer"
+                                            className="min-h-[44px] px-2.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 font-medium focus:ring-1 focus:ring-emerald-500 cursor-pointer"
                                           >
                                             {TIME_OPTIONS.map(t => (
                                               <option key={t} value={t}>{t}</option>
@@ -166,9 +166,9 @@ export default function StepHoursPanel({ applyHoursPreset, formData, operatingHo
 
                           {/* BRAND AUTHORITY & GOOGLE RANK BOOSTER (GBP & SOCIAL PROFILES) */}
                           <div className="pt-4 border-t border-slate-200/80 space-y-4">
-                            <div className="p-4 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 rounded-2xl border border-blue-200/70 space-y-1">
+                            <div className="p-4 bg-gradient-to-r from-emerald-50/80 to-emerald-50/80 rounded-2xl border border-emerald-200/70 space-y-1">
                               <div className="flex items-center gap-2">
-                                <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
+                                <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
                                 <h3 className="font-extrabold text-slate-900 text-xs sm:text-sm">
                                   Brand Authority &amp; Google Rank Booster
                                 </h3>
@@ -188,7 +188,7 @@ export default function StepHoursPanel({ applyHoursPreset, formData, operatingHo
                                   placeholder="https://maps.google.com/?cid=... or https://g.page/..."
                                   value={formData.googleBusinessProfile}
                                   onChange={(e) => setFormData({ ...formData, googleBusinessProfile: e.target.value })}
-                                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                                 />
                                 <p className="text-xs text-slate-400 mt-1">Strengthens local map citations and Google search visibility</p>
                               </div>
@@ -202,7 +202,7 @@ export default function StepHoursPanel({ applyHoursPreset, formData, operatingHo
                                   placeholder="https://facebook.com/yourbusiness"
                                   value={formData.facebookUrl}
                                   onChange={(e) => setFormData({ ...formData, facebookUrl: e.target.value })}
-                                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                                 />
                                 <p className="text-xs text-slate-400 mt-1">Official Facebook company page or business handle</p>
                               </div>
@@ -216,7 +216,7 @@ export default function StepHoursPanel({ applyHoursPreset, formData, operatingHo
                                   placeholder="https://instagram.com/yourbusiness"
                                   value={formData.instagramUrl}
                                   onChange={(e) => setFormData({ ...formData, instagramUrl: e.target.value })}
-                                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                                 />
                                 <p className="text-xs text-slate-400 mt-1">Visual branding portfolio and customer engagement</p>
                               </div>
@@ -230,7 +230,7 @@ export default function StepHoursPanel({ applyHoursPreset, formData, operatingHo
                                   placeholder="https://linkedin.com/company/yourbusiness"
                                   value={formData.linkedinUrl}
                                   onChange={(e) => setFormData({ ...formData, linkedinUrl: e.target.value })}
-                                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                                 />
                                 <p className="text-xs text-slate-400 mt-1">B2B corporate authority and verified professional presence</p>
                               </div>

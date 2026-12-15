@@ -29,7 +29,7 @@ export default function TermsPage() {
         <div className="space-y-6 text-sm text-slate-700 leading-relaxed">
           <h2 className="text-xl font-bold text-slate-900 pt-2">1. Agreement to Terms</h2>
           <p>
-            These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity (&quot;you&quot;) and <strong>BizNest USA</strong> (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), concerning your access to and use of <a href="https://www.biznestusa.com/" className="text-blue-600 underline">https://www.biznestusa.com/</a> and related directory services (the &quot;Site&quot;).
+            These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity (&quot;you&quot;) and <strong>BizNest USA</strong> (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), concerning your access to and use of <a href="https://www.biznestusa.com/" className="text-emerald-600 underline">https://www.biznestusa.com/</a> and related directory services (the &quot;Site&quot;).
           </p>
           <p>
             By accessing the Site, you represent that you have read, understood, and agree to be bound by all of these Terms of Service. If you do not agree with all of these terms, you are expressly prohibited from using the Site.
@@ -72,7 +72,7 @@ export default function TermsPage() {
           </p>
           <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 text-xs space-y-1">
             <p className="font-bold text-slate-900 text-sm">BizNest USA Compliance Desk</p>
-            <p className="text-slate-600">Email: <a href="mailto:legal@biznestusa.com" className="text-blue-600 underline">legal@biznestusa.com</a></p>
+            <p className="text-slate-600">Email: <a href="mailto:legal@biznestusa.com" className="text-emerald-600 underline">legal@biznestusa.com</a></p>
             <p className="text-slate-600">Address: 100 Wall Street, Suite 1200, New York, NY 10005, United States</p>
           </div>
         </div>

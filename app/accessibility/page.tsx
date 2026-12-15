@@ -95,8 +95,8 @@ export default function AccessibilityPage() {
                 We welcome suggestions, questions, and reports regarding accessibility obstacles on our platform. If you encounter any element on BizNestUSA that presents a barrier to access, please reach out to our dedicated Accessibility Coordinator:
               </p>
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1 text-xs">
-                <p><strong>Email:</strong> <a href="mailto:accessibility@biznestusa.com" className="text-blue-600 underline">accessibility@biznestusa.com</a></p>
-                <p><strong>Support Desk:</strong> <a href="/contact" className="text-blue-600 underline">biznestusa.com/contact/</a></p>
+                <p><strong>Email:</strong> <a href="mailto:accessibility@biznestusa.com" className="text-emerald-600 underline">accessibility@biznestusa.com</a></p>
+                <p><strong>Support Desk:</strong> <a href="/contact" className="text-emerald-600 underline">biznestusa.com/contact/</a></p>
                 <p><strong>Response Protocol:</strong> We strive to acknowledge inquiries within 2 business days and implement necessary code modifications or provide alternative accessible formats promptly.</p>
               </div>
             </section>

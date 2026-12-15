@@ -58,7 +58,7 @@ export default function AdminAuthGuard({ children }: { children: React.ReactNode
         <div className="max-w-md w-full mx-4">
           <div className="bg-white rounded-2xl shadow-2xl p-8">
             <div className="flex items-center justify-center mb-6">
-              <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center">
+              <div className="w-16 h-16 bg-emerald-600 rounded-2xl flex items-center justify-center">
                 <Shield className="w-8 h-8 text-white" />
               </div>
             </div>
@@ -85,7 +85,7 @@ export default function AdminAuthGuard({ children }: { children: React.ReactNode
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                     placeholder="Enter admin password"
                     required
                   />
@@ -98,7 +98,7 @@ export default function AdminAuthGuard({ children }: { children: React.ReactNode
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
+                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-400 text-white font-semibold rounded-lg transition-colors duration-200 flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>
@@ -117,7 +117,7 @@ export default function AdminAuthGuard({ children }: { children: React.ReactNode
             <div className="mt-6 text-center">
               <button
                 onClick={() => router.push('/')}
-                className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+                className="text-emerald-600 hover:text-emerald-700 text-sm font-medium"
               >
                 ← Back to Website
               </button>

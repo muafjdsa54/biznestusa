@@ -41,14 +41,14 @@ export default function LazyMap({ address, city, name }: LazyMapProps) {
     <div ref={mapRef} className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-          <MapPin className="w-5 h-5 text-blue-600" />
+          <MapPin className="w-5 h-5 text-emerald-600" />
           <span>Location & Directions</span>
         </h2>
         <a
           href={externalMapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs font-bold text-blue-600 hover:underline inline-flex items-center gap-1"
+          className="text-xs font-bold text-emerald-600 hover:underline inline-flex items-center gap-1"
         >
           <span>Open in Google Maps</span>
           <ExternalLink className="w-3.5 h-3.5" />
@@ -74,7 +74,7 @@ export default function LazyMap({ address, city, name }: LazyMapProps) {
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center bg-slate-50 p-6 text-center space-y-3">
-            <div className="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
               <MapPin className="w-6 h-6 animate-bounce" />
             </div>
             <div className="space-y-1">
@@ -83,7 +83,7 @@ export default function LazyMap({ address, city, name }: LazyMapProps) {
             </div>
             <button
               onClick={() => setShouldLoadMap(true)}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5"
+              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer inline-flex items-center gap-1.5"
             >
               <MapPin className="w-3.5 h-3.5" />
               <span>Load Interactive Map</span>

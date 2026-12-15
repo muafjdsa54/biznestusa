@@ -138,7 +138,7 @@ export default function RootLayout({
             the container, so no direct gtag loading is added here. */}
         <GoogleTagManager />
       </head>
-      <body className="font-sans antialiased bg-slate-50/50 text-slate-900 pb-16 md:pb-0 min-h-screen selection:bg-blue-600 selection:text-white">
+      <body className="font-sans antialiased bg-slate-50/50 text-slate-900 pb-16 md:pb-0 min-h-screen selection:bg-emerald-600 selection:text-white">
         <GoogleTagManagerNoscript />
         {children}
         <ClientProviders />

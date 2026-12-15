@@ -62,7 +62,7 @@ export default function CareersPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
               <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
                   <Rocket className="w-5 h-5" />
                 </div>
                 <h3 className="font-bold text-slate-900 text-sm">Remote-First Flexibility</h3>
@@ -101,7 +101,7 @@ export default function CareersPage() {
             
             <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div className="space-y-2">
-                <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">Engineering</span>
+                <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Engineering</span>
                 <h3 className="font-bold text-slate-900 text-lg">Senior Full Stack Engineer (Next.js / TypeScript / React)</h3>
                 <p className="text-xs text-slate-600 leading-relaxed max-w-xl">
                   Scale our Next.js App Router directory platform. Design high-performance cached API endpoints, optimize Web Vitals, and build delightful experiences.
@@ -111,7 +111,7 @@ export default function CareersPage() {
                   <span className="flex items-center gap-1"><Briefcase className="w-3.5 h-3.5 text-slate-400" /> Full-Time</span>
                 </div>
               </div>
-              <Link href="/contact" className="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors shrink-0">
+              <Link href="/contact" className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors shrink-0">
                 Apply for Position
               </Link>
             </div>
@@ -128,7 +128,7 @@ export default function CareersPage() {
                   <span className="flex items-center gap-1"><Briefcase className="w-3.5 h-3.5 text-slate-400" /> Full-Time</span>
                 </div>
               </div>
-              <Link href="/contact" className="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors shrink-0">
+              <Link href="/contact" className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors shrink-0">
                 Apply for Position
               </Link>
             </div>
@@ -145,7 +145,7 @@ export default function CareersPage() {
                   <span className="flex items-center gap-1"><Briefcase className="w-3.5 h-3.5 text-slate-400" /> Full-Time</span>
                 </div>
               </div>
-              <Link href="/contact" className="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors shrink-0">
+              <Link href="/contact" className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors shrink-0">
                 Apply for Position
               </Link>
             </div>

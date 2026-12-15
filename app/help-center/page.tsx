@@ -37,7 +37,7 @@ export default function HelpCenterPage() {
       <main className="bg-[#F8FAFC] text-slate-800 font-sans min-h-screen pb-16">
         <section className="bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white py-16 text-center border-b border-slate-800">
           <div className="max-w-4xl mx-auto px-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold border border-blue-500/30 mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30 mb-4">
               <BookOpen className="w-3.5 h-3.5" />
               <span>Platform Knowledgebase &amp; Tutorials</span>
             </span>
@@ -55,7 +55,7 @@ export default function HelpCenterPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
                   <BookOpen className="w-6 h-6" />
                 </div>
                 <h2 className="font-bold text-slate-900 text-base">Business Owners</h2>
@@ -63,7 +63,7 @@ export default function HelpCenterPage() {
                   How to claim your profile, configure your Name, Address &amp; Phone (NAP), upload photos, and update operating hours.
                 </p>
               </div>
-              <Link href="/business-listing-guidelines" className="text-xs font-bold text-blue-600 inline-flex items-center gap-1 hover:underline pt-2">
+              <Link href="/business-listing-guidelines" className="text-xs font-bold text-emerald-600 inline-flex items-center gap-1 hover:underline pt-2">
                 <span>View Guidelines</span>
                 <ArrowRight className="w-3 h-3" />
               </Link>
@@ -103,7 +103,7 @@ export default function HelpCenterPage() {
 
             <div className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
                 <h2 className="font-bold text-slate-900 text-base">Trust &amp; Verification</h2>
@@ -111,7 +111,7 @@ export default function HelpCenterPage() {
                   How our 4-tier verification protocol works, uploading state contractor licenses, and earning the green Verified badge.
                 </p>
               </div>
-              <Link href="/verification-policy" className="text-xs font-bold text-indigo-600 inline-flex items-center gap-1 hover:underline pt-2">
+              <Link href="/verification-policy" className="text-xs font-bold text-emerald-600 inline-flex items-center gap-1 hover:underline pt-2">
                 <span>Verification Policy</span>
                 <ArrowRight className="w-3 h-3" />
               </Link>
@@ -127,7 +127,7 @@ export default function HelpCenterPage() {
             <div className="space-y-6 text-sm text-slate-600 leading-relaxed">
               <div className="space-y-2">
                 <h4 className="font-bold text-slate-900 text-base flex items-center gap-2">
-                  <HelpCircle className="w-4 h-4 text-blue-600" />
+                  <HelpCircle className="w-4 h-4 text-emerald-600" />
                   <span>How to Claim an Existing Business Listing</span>
                 </h4>
                 <p className="text-xs sm:text-sm pl-6">
@@ -137,7 +137,7 @@ export default function HelpCenterPage() {
 
               <div className="space-y-2">
                 <h4 className="font-bold text-slate-900 text-base flex items-center gap-2">
-                  <HelpCircle className="w-4 h-4 text-blue-600" />
+                  <HelpCircle className="w-4 h-4 text-emerald-600" />
                   <span>Updating Relocated Addresses or Phone Numbers</span>
                 </h4>
                 <p className="text-xs sm:text-sm pl-6">
@@ -147,7 +147,7 @@ export default function HelpCenterPage() {
 
               <div className="space-y-2">
                 <h4 className="font-bold text-slate-900 text-base flex items-center gap-2">
-                  <HelpCircle className="w-4 h-4 text-blue-600" />
+                  <HelpCircle className="w-4 h-4 text-emerald-600" />
                   <span>Resolving Disputed Reviews &amp; Malicious Content</span>
                 </h4>
                 <p className="text-xs sm:text-sm pl-6">
@@ -160,7 +160,7 @@ export default function HelpCenterPage() {
               <p className="text-xs text-slate-500 mb-3">Still have questions or require personalized technical assistance?</p>
               <Link
                 href="/support"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors"
               >
                 <span>Connect With Support Desk</span>
                 <ArrowRight className="w-3.5 h-3.5" />

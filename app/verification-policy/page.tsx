@@ -58,7 +58,7 @@ export default function VerificationPolicyPage() {
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/70 space-y-1.5">
-                  <span className="text-xs font-bold text-blue-600 uppercase tracking-wider">Tier 1</span>
+                  <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider">Tier 1</span>
                   <h3 className="font-bold text-slate-900 text-sm">Channel &amp; Domain Authentication</h3>
                   <p className="text-xs text-slate-600">
                     We verify active corporate web domains, direct DNS MX records, and require verification responses via authorized company email addresses and telephone lines.
@@ -125,7 +125,7 @@ export default function VerificationPolicyPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-slate-900">5. Submitting Verification Proof</h2>
               <p>
-                Business managers and practitioners wishing to expedite their verification review can submit official documentation—such as state formation certificates, commercial liability insurance certificates (COIs), or active trade licenses—through the <a href="/support" className="text-blue-600 underline">Verification Support Desk</a> or by emailing <a href="mailto:verify@biznestusa.com" className="text-blue-600 underline">verify@biznestusa.com</a>.
+                Business managers and practitioners wishing to expedite their verification review can submit official documentation—such as state formation certificates, commercial liability insurance certificates (COIs), or active trade licenses—through the <a href="/support" className="text-emerald-600 underline">Verification Support Desk</a> or by emailing <a href="mailto:verify@biznestusa.com" className="text-emerald-600 underline">verify@biznestusa.com</a>.
               </p>
             </section>
           </div>

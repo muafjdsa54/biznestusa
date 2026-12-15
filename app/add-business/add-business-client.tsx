@@ -26,7 +26,8 @@ import {
   onAuthStateChanged, 
   updateProfile 
 } from 'firebase/auth'
-import { isValidPersonName, validatePersonName, filterPersonNameInput, isValidUsPhone, validateUsPhone, formatUsPhone, isValidEmail, validateEmail } from '@/lib/validation'
+import { isValidPersonName, validatePersonName, filterPersonNameInput, isValidUsPhone, validateUsPhone, formatUsPhone, isValidEmail, validateEmail, isValidPassword } from '@/lib/validation'
+import PasswordChecklist from '@/components/password-checklist'
 import { toast } from 'sonner'
 import TurnstileWidget from '@/components/turnstile-widget'
 import { isTurnstileWidgetEnabled, verifyTurnstileTokenClient } from '@/lib/turnstile'
@@ -574,8 +575,8 @@ export default function AddBusinessClient() {
       setSignupError('Please provide a valid email address.')
       return
     }
-    if (!signupPassword || signupPassword.length < 6) {
-      setSignupError('Password must be at least 6 characters long.')
+    if (!isValidPassword(signupPassword)) {
+      setSignupError('Password must be at least 8 characters with uppercase, lowercase, number and symbol.')
       return
     }
 
@@ -1613,17 +1614,17 @@ export default function AddBusinessClient() {
       <Navbar />
 
       {/* HERO SECTION */}
-      <section className="relative bg-gradient-to-b from-blue-50/80 via-slate-50 to-[#F8FAFC] text-slate-900 pt-10 pb-12 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 overflow-hidden text-center">
-        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-400/10 blur-3xl pointer-events-none"></div>
+      <section className="relative bg-gradient-to-b from-emerald-50/80 via-slate-50 to-[#F8FAFC] text-slate-900 pt-10 pb-12 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 overflow-hidden text-center">
+        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
         
         <div className="max-w-4xl mx-auto relative z-10 space-y-3">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100/90 text-blue-800 border border-blue-200 text-xs font-bold tracking-wide uppercase shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100/90 text-emerald-800 border border-emerald-200 text-xs font-bold tracking-wide uppercase shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
             <span>BizNest USA Business & Brand Onboarding</span>
           </span>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            Add Your Business to America&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600">Digital Ecosystem</span>
+            Add Your Business to America&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-emerald-600">Digital Ecosystem</span>
           </h1>
 
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-medium">
@@ -1638,8 +1639,8 @@ export default function AddBusinessClient() {
             <span className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 font-bold">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Transparent Review
             </span>
-            <span className="flex items-center gap-1.5 text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 font-bold">
-              <Clock className="w-4 h-4 text-blue-600" /> Fast Review Queue
+            <span className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 font-bold">
+              <Clock className="w-4 h-4 text-emerald-600" /> Fast Review Queue
             </span>
             <span className="flex items-center gap-1.5 text-purple-700 bg-purple-50 px-3 py-1 rounded-full border border-purple-200 font-bold">
               <TrendingUp className="w-4 h-4 text-purple-600" /> US Local Discovery
@@ -1658,7 +1659,7 @@ export default function AddBusinessClient() {
         {!currentUser ? (
           <div className="max-w-xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl space-y-6">
             <div className="text-center space-y-2">
-              <div className="inline-flex p-3 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 shadow-inner">
+              <div className="inline-flex p-3 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 shadow-inner">
                 <Building2 className="w-8 h-8" />
               </div>
               <h2 className="text-2xl font-extrabold text-slate-900">
@@ -1678,7 +1679,7 @@ export default function AddBusinessClient() {
                 onClick={() => { setAuthTab('login'); setLoginError(''); }}
                 className={`py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   authTab === 'login'
-                    ? 'bg-blue-600 text-white shadow-md'
+                    ? 'bg-emerald-600 text-white shadow-md'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -1720,7 +1721,7 @@ export default function AddBusinessClient() {
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
                       placeholder="e.g. hello@mybusiness.com"
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                     />
                   </div>
                 </div>
@@ -1735,7 +1736,7 @@ export default function AddBusinessClient() {
                       value={loginPassword}
                       onChange={(e) => setLoginPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full pl-10 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                      className="w-full pl-10 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                     />
                     <button
                       type="button"
@@ -1750,7 +1751,7 @@ export default function AddBusinessClient() {
                 <button
                   type="submit"
                   disabled={isLoggingIn}
-                  className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-2xl shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-2xl shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <LogIn className="w-4 h-4" />
                   <span>{isLoggingIn ? 'Verifying Account...' : 'Sign In & Continue Listing'}</span>
@@ -1761,7 +1762,7 @@ export default function AddBusinessClient() {
                   <button
                     type="button"
                     onClick={() => { setAuthTab('signup'); setSignupError(''); }}
-                    className="text-blue-600 font-bold hover:underline cursor-pointer"
+                    className="text-emerald-600 font-bold hover:underline cursor-pointer"
                   >
                     Create Your Account
                   </button>
@@ -1828,7 +1829,7 @@ export default function AddBusinessClient() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">Create Password (Min 6 characters) *</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">Create Password *</label>
                   <div className="relative">
                     <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                     <input
@@ -1847,11 +1848,12 @@ export default function AddBusinessClient() {
                       {showSignupPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
+                  <PasswordChecklist password={signupPassword} />
                 </div>
 
                 <button
                   type="submit"
-                  disabled={isSigningUp}
+                  disabled={isSigningUp || !isValidPassword(signupPassword)}
                   className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-2xl shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <UserPlus className="w-4 h-4" />
@@ -1863,7 +1865,7 @@ export default function AddBusinessClient() {
                   <button
                     type="button"
                     onClick={() => { setAuthTab('login'); setLoginError(''); }}
-                    className="text-blue-600 font-bold hover:underline cursor-pointer"
+                    className="text-emerald-600 font-bold hover:underline cursor-pointer"
                   >
                     Sign In
                   </button>
@@ -1873,7 +1875,7 @@ export default function AddBusinessClient() {
 
             <div className="pt-4 border-t border-slate-100 flex items-center justify-center gap-6 text-xs text-slate-500">
               <span className="flex items-center gap-1"><ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Secure Cloud Database</span>
-              <span className="flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Free Real-Time Tracking</span>
+              <span className="flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Free Real-Time Tracking</span>
             </div>
           </div>
         ) : (
@@ -1883,7 +1885,7 @@ export default function AddBusinessClient() {
             {/* LOGGED-IN USER TOOLBAR & TAB SELECTOR */}
             <div className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3 w-full md:w-auto">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white font-extrabold text-base flex items-center justify-center shadow-md">
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-600 to-emerald-600 text-white font-extrabold text-base flex items-center justify-center shadow-md">
                   {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U'}
                 </div>
                 <div>
@@ -1904,7 +1906,7 @@ export default function AddBusinessClient() {
                   onClick={() => { setActiveView('form'); setSubmittedSlug(null); setShowPaymentScreen(false); setActivePaymentBiz(null); }}
                   className={`px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 transition-all cursor-pointer ${
                     activeView === 'form'
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
+                      ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                   }`}
                 >
@@ -1921,7 +1923,7 @@ export default function AddBusinessClient() {
                   }}
                   className={`px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 transition-all cursor-pointer ${
                     activeView === 'my-businesses'
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
+                      ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                   }`}
                 >
@@ -1966,7 +1968,7 @@ export default function AddBusinessClient() {
             {/* TAB CONTENT: MY SUBMITTED BUSINESSES */}
             {activeView === 'my-businesses' ? (
               <div className="space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-blue-50 to-slate-50 p-6 rounded-3xl border border-slate-200">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-emerald-50 to-slate-50 p-6 rounded-3xl border border-slate-200">
                   <div>
                     <h2 className="text-xl font-extrabold text-slate-900">Your Submitted Listings & Status</h2>
                     <p className="text-xs text-slate-600 mt-1">
@@ -1995,12 +1997,12 @@ export default function AddBusinessClient() {
 
                 {isLoadingUserBusinesses ? (
                   <div className="p-12 text-center bg-white rounded-3xl border border-slate-200">
-                    <RefreshCw className="w-8 h-8 text-blue-600 animate-spin mx-auto mb-3" />
+                    <RefreshCw className="w-8 h-8 text-emerald-600 animate-spin mx-auto mb-3" />
                     <p className="text-xs font-bold text-slate-600">Checking live status of your business submissions...</p>
                   </div>
                 ) : userBusinesses.length === 0 ? (
                   <div className="p-12 text-center bg-white rounded-3xl border border-slate-200 space-y-4">
-                    <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
+                    <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
                       <Building2 className="w-8 h-8" />
                     </div>
                     <div className="space-y-1">
@@ -2012,7 +2014,7 @@ export default function AddBusinessClient() {
                     <button
                       type="button"
                       onClick={() => { setActiveView('form'); setSubmittedSlug(null); setShowPaymentScreen(false); setActivePaymentBiz(null); }}
-                      className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold rounded-xl shadow-md cursor-pointer"
+                      className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-md cursor-pointer"
                     >
                       + Add Your First Business
                     </button>
@@ -2033,12 +2035,12 @@ export default function AddBusinessClient() {
                           className={`bg-white rounded-3xl p-6 border flex flex-col justify-between space-y-4 transition-all shadow-lg shadow-slate-900/5 ${
                             isApproved 
                               ? 'border-emerald-200' 
-                              : (isUnpaid ? 'border-amber-300 bg-amber-50/20' : 'border-blue-200')
+                              : (isUnpaid ? 'border-amber-300 bg-amber-50/20' : 'border-emerald-200')
                           }`}
                         >
                           <div className="space-y-3">
                             <div className="flex items-start justify-between gap-2">
-                              <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-700 font-extrabold text-lg shrink-0">
+                              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-700 font-extrabold text-lg shrink-0">
                                 {biz.name.charAt(0).toUpperCase()}
                               </div>
 
@@ -2054,13 +2056,13 @@ export default function AddBusinessClient() {
                                   <span>Correction Needed</span>
                                 </span>
                               ) : isFreeBiz && isPending ? (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-extrabold">
-                                  <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
+                                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                   <span>Free Listing Under Review</span>
                                 </span>
                               ) : hasPaymentProof ? (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-extrabold">
-                                  <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
+                                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                   <span>Proof Under Review (1–2h)</span>
                                 </span>
                               ) : (
@@ -2073,7 +2075,7 @@ export default function AddBusinessClient() {
 
                             <div>
                               <h3 className="text-base font-extrabold text-slate-900 line-clamp-1">{biz.name}</h3>
-                              <p className="text-xs font-semibold text-blue-600">{biz.category}</p>
+                              <p className="text-xs font-semibold text-emerald-600">{biz.category}</p>
                             </div>
 
                             {/* UNPAID NOTICE BANNER: SHOWN ONLY UNTIL APPROVED AND WHILE PROOF IS MISSING */}
@@ -2109,20 +2111,20 @@ export default function AddBusinessClient() {
 
                             {/* PENDING PAYMENT PROOF VERIFICATION BANNER */}
                             {!isApproved && hasPaymentProof && (
-                              <div className="p-3.5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 text-xs space-y-2">
-                                <div className="flex items-center gap-1.5 font-bold text-blue-950">
-                                  <Clock className="w-4 h-4 text-blue-600 shrink-0" />
+                              <div className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-50 border border-emerald-200 text-xs space-y-2">
+                                <div className="flex items-center gap-1.5 font-bold text-emerald-950">
+                                  <Clock className="w-4 h-4 text-emerald-600 shrink-0" />
                                   <span>Payment Proof Attached (Under 1–2h Review)</span>
                                 </div>
-                                <p className="text-xs text-blue-800 leading-tight">
+                                <p className="text-xs text-emerald-800 leading-tight">
                                   Your payment screenshot is queued for administrative approval. You can update or re-upload your receipt anytime.
                                 </p>
                                 <button
                                   type="button"
                                   onClick={() => setActivePaymentBiz(biz)}
-                                  className="w-full py-2 bg-blue-100 hover:bg-blue-200 text-blue-900 font-extrabold text-xs rounded-xl border border-blue-300 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                                  className="w-full py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold text-xs rounded-xl border border-emerald-300 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                                 >
-                                  <Upload className="w-3.5 h-3.5 text-blue-700" />
+                                  <Upload className="w-3.5 h-3.5 text-emerald-700" />
                                   <span>Update Payment Screenshot / Re-submit</span>
                                 </button>
                               </div>
@@ -2174,7 +2176,7 @@ export default function AddBusinessClient() {
                                 onClick={() => setActivePaymentBiz(biz)}
                                 className={`flex-1 px-3 py-2 text-xs font-bold rounded-xl border text-center flex items-center justify-center gap-1 cursor-pointer transition-all ${
                                   hasPaymentProof
-                                    ? 'bg-blue-50 hover:bg-blue-100 text-blue-800 border-blue-200'
+                                    ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
                                     : 'bg-amber-600 hover:bg-amber-700 text-white border-amber-600 shadow-xs'
                                 }`}
                               >
@@ -2196,7 +2198,7 @@ export default function AddBusinessClient() {
                   <div className="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl space-y-6 animate-in zoom-in-95">
                     <div className="flex justify-between items-start border-b border-slate-100 pb-4">
                       <div>
-                        <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
+                        <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                           Review &amp; Onboarding Plan
                         </span>
                         <h2 className="text-2xl font-extrabold text-slate-900 mt-2">
@@ -2232,16 +2234,16 @@ export default function AddBusinessClient() {
                         onClick={() => setSelectedPlan('priority_5')}
                         className={`p-4 rounded-2xl border-2 transition-all cursor-pointer relative ${
                           selectedPlan === 'priority_5'
-                            ? 'border-blue-600 bg-blue-50/40 shadow-xs ring-2 ring-blue-500/10'
+                            ? 'border-emerald-600 bg-emerald-50/40 shadow-xs ring-2 ring-emerald-500/10'
                             : 'border-slate-200 hover:border-slate-300'
                         }`}
                       >
                         <div className="flex justify-between items-center">
-                          <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-800">Priority + 5 Posts</span>
-                          {selectedPlan === 'priority_5' && <Check className="w-4 h-4 text-blue-600" />}
+                          <span className="text-xs font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Priority + 5 Posts</span>
+                          {selectedPlan === 'priority_5' && <Check className="w-4 h-4 text-emerald-600" />}
                         </div>
                         <h4 className="font-extrabold text-slate-900 mt-1.5 text-sm">$5 Business Priority</h4>
-                        <p className="text-xl font-black text-blue-600 mt-0.5">$5.00</p>
+                        <p className="text-xl font-black text-emerald-600 mt-0.5">$5.00</p>
                         <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                           Priority review queue + publish up to 5 business content/blog posts.
                         </p>
@@ -2267,7 +2269,7 @@ export default function AddBusinessClient() {
                           value={paymentRefNumber}
                           onChange={(e) => setPaymentRefNumber(e.target.value)}
                           placeholder="e.g. TRX982736154"
-                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-mono"
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-mono"
                         />
                       </div>
 
@@ -2299,8 +2301,8 @@ export default function AddBusinessClient() {
                             </button>
                           </div>
                         ) : (
-                          <label className="p-6 border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50/70 hover:bg-blue-50/30 rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors text-center">
-                            <Upload className="w-6 h-6 text-blue-600" />
+                          <label className="p-6 border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-slate-50/70 hover:bg-emerald-50/30 rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors text-center">
+                            <Upload className="w-6 h-6 text-emerald-600" />
                             <span className="text-xs font-bold text-slate-800">
                               Click to upload transfer screenshot proof
                             </span>
@@ -2341,8 +2343,8 @@ export default function AddBusinessClient() {
                 ) : submittedSlug ? (
                   /* 2. SUBMISSION CONFIRMATION SCREEN (MATCHING USER REQUIREMENT) */
                   <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl max-w-3xl mx-auto text-center space-y-6 animate-in zoom-in-95">
-                    <div className="w-20 h-20 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto shadow-sm border border-blue-200">
-                      <Clock className="w-10 h-10 text-blue-600 animate-pulse" />
+                    <div className="w-20 h-20 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-sm border border-emerald-200">
+                      <Clock className="w-10 h-10 text-emerald-600 animate-pulse" />
                     </div>
 
                     <div className="space-y-3">
@@ -2369,7 +2371,7 @@ export default function AddBusinessClient() {
                         </div>
                         <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                           <span className="font-semibold text-slate-600">Amount:</span>
-                          <span className="font-extrabold text-blue-600">
+                          <span className="font-extrabold text-emerald-600">
                             {submittedPlan ? `$${BUSINESS_PLANS[submittedPlan].price} USD` : '$5 USD'}
                           </span>
                         </div>
@@ -2400,9 +2402,9 @@ export default function AddBusinessClient() {
                       </div>
 
                       {/* TRUTHFUL REVIEW NOTICE */}
-                      <div className="p-5 bg-blue-50/70 rounded-2xl border border-blue-200 text-left max-w-xl mx-auto space-y-2.5 text-xs text-slate-700">
+                      <div className="p-5 bg-emerald-50/70 rounded-2xl border border-emerald-200 text-left max-w-xl mx-auto space-y-2.5 text-xs text-slate-700">
                         <div className="flex items-start gap-2">
-                          <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                           <p>
                             <strong>Manual Admin Verification:</strong> Our administrative team will manually verify your Payoneer payment transaction before your business listing is approved.
                           </p>
@@ -2425,7 +2427,7 @@ export default function AddBusinessClient() {
                     <div className="flex flex-wrap justify-center gap-3 pt-4">
                       <Link
                         href="/dashboard"
-                        className="px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2"
+                        className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2"
                       >
                         <Eye className="w-4 h-4" />
                         <span>Go to User Dashboard</span>
@@ -2460,23 +2462,23 @@ export default function AddBusinessClient() {
                       {/* STEP PROGRESS BAR */}
                       <div className="space-y-3 pb-6 border-b border-slate-100">
                         <div className="flex justify-between items-center text-xs font-bold text-slate-700">
-                          <span className="text-blue-600">Step {currentStep} of 4</span>
+                          <span className="text-emerald-600">Step {currentStep} of 4</span>
                           <span>{Math.round((currentStep / 4) * 100)}% Profile Complete</span>
                         </div>
                         <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                           <div 
-                            className="h-full bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500 transition-all duration-300 rounded-full"
+                            className="h-full bg-gradient-to-r from-emerald-600 via-emerald-600 to-emerald-500 transition-all duration-300 rounded-full"
                             style={{ width: `${(currentStep / 4) * 100}%` }}
                           ></div>
                         </div>
 
                         <div className="hidden sm:grid grid-cols-4 gap-1 text-xs font-semibold text-center text-slate-400 pt-1">
-                          <span className={currentStep >= 1 ? 'text-blue-600 font-bold' : ''}>1. Identity</span>
-                          <span className={currentStep >= 2 ? 'text-blue-600 font-bold' : ''}>2. Locations</span>
-                          <span className={currentStep >= 3 ? 'text-blue-600 font-bold' : ''}>3. Hours</span>
-                          <span className={currentStep >= 4 ? 'text-blue-600 font-bold' : ''}>4. Details</span>
+                          <span className={currentStep >= 1 ? 'text-emerald-600 font-bold' : ''}>1. Identity</span>
+                          <span className={currentStep >= 2 ? 'text-emerald-600 font-bold' : ''}>2. Locations</span>
+                          <span className={currentStep >= 3 ? 'text-emerald-600 font-bold' : ''}>3. Hours</span>
+                          <span className={currentStep >= 4 ? 'text-emerald-600 font-bold' : ''}>4. Details</span>
                         </div>
-                        <p className="sm:hidden text-xs font-bold text-blue-600 text-center pt-1">Step {currentStep} of 4 — {['Identity', 'Locations', 'Hours', 'Details'][currentStep - 1]}</p>
+                        <p className="sm:hidden text-xs font-bold text-emerald-600 text-center pt-1">Step {currentStep} of 4 — {['Identity', 'Locations', 'Hours', 'Details'][currentStep - 1]}</p>
                       </div>
 
                       {/* STEP 1: BUSINESS IDENTITY */}
@@ -2508,7 +2510,7 @@ export default function AddBusinessClient() {
                           <button
                             type="button"
                             onClick={handleNextStep}
-                            className="px-6 py-3 min-h-[44px] bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-600/20 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                            className="px-6 py-3 min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-lg shadow-emerald-600/20 transition-all inline-flex items-center gap-1.5 cursor-pointer"
                           >
                             <span>Continue to Step {currentStep + 1}</span>
                             <ArrowRight className="w-4 h-4" />
@@ -2517,7 +2519,7 @@ export default function AddBusinessClient() {
                           <button
                             type="button"
                             onClick={handleInitiateSubmit}
-                            className="px-6 py-3 min-h-[44px] bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-600/20 transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                            className="px-6 py-3 min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-lg shadow-emerald-600/20 transition-all inline-flex items-center gap-1.5 cursor-pointer"
                           >
                             <span>Review &amp; Continue to Payment</span>
                             <ArrowRight className="w-4 h-4" />
@@ -2532,7 +2534,7 @@ export default function AddBusinessClient() {
                       
                       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-xl shadow-slate-900/5 space-y-4">
                         <div className="flex justify-between items-center border-b border-slate-100 pb-3">
-                          <span className="text-xs font-extrabold uppercase tracking-wider text-blue-600 flex items-center gap-1.5">
+                          <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 flex items-center gap-1.5">
                             <Eye className="w-4 h-4" />
                             Live Listing Preview
                           </span>
@@ -2547,7 +2549,7 @@ export default function AddBusinessClient() {
                             {logoPreview ? (
                               <img src={logoPreview} alt="Logo" className="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0" />
                             ) : (
-                              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
+                              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-600 to-emerald-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
                                 {formData.businessName ? formData.businessName.charAt(0).toUpperCase() : 'B'}
                               </div>
                             )}
@@ -2572,7 +2574,7 @@ export default function AddBusinessClient() {
                               {formData.locations[0]?.city || 'the United States'}
                               {formData.locations.length > 1 && ` (+${formData.locations.length - 1} branches)`}
                             </span>
-                            <span className="font-bold text-blue-600">{formData.phone || 'Your phone number'}</span>
+                            <span className="font-bold text-emerald-600">{formData.phone || 'Your phone number'}</span>
                           </div>
                         </div>
 
@@ -2583,7 +2585,7 @@ export default function AddBusinessClient() {
                             <span>Fast review queue</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                             <span>Public directory profile URL</span>
                           </div>
                         </div>
@@ -2592,11 +2594,11 @@ export default function AddBusinessClient() {
                       {/* STICKY SIDEBAR WEBSITE ASSISTANCE CARD (LIGHT THEME) */}
                       <div className="bg-slate-50 text-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm space-y-3.5">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
+                          <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 shadow-xs">
                             <Globe className="w-5 h-5" />
                           </div>
                           <div>
-                            <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
+                            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                               Free Consultation
                             </span>
                             <h4 className="text-sm font-extrabold text-slate-900 mt-1">Need a Business Website?</h4>
@@ -2609,7 +2611,7 @@ export default function AddBusinessClient() {
 
                         <Link
                           href="/contact"
-                          className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01]"
+                          className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01]"
                         >
                           <Mail className="w-4 h-4" />
                           <span>Contact Support Team</span>
@@ -2637,7 +2639,7 @@ export default function AddBusinessClient() {
             <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full border border-slate-200 shadow-2xl space-y-5 animate-in zoom-in-95">
               <div className="flex justify-between items-start border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-blue-50 text-blue-600">
+                  <div className="p-2 rounded-xl bg-emerald-50 text-emerald-600">
                     <Info className="w-5 h-5" />
                   </div>
                   <div>
@@ -2655,9 +2657,9 @@ export default function AddBusinessClient() {
               </div>
 
               <div className="space-y-3.5 text-xs text-slate-600 leading-relaxed">
-                <div className="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-100 text-blue-900 space-y-1">
-                  <h4 className="font-extrabold text-blue-950 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600" />
+                <div className="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100 text-emerald-900 space-y-1">
+                  <h4 className="font-extrabold text-emerald-950 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     <span>Dedicated Cloud Database & Platform Hosting</span>
                   </h4>
                   <p className="text-xs leading-relaxed">
@@ -2690,7 +2692,7 @@ export default function AddBusinessClient() {
                 <button
                   type="button"
                   onClick={() => setIsWhyFeeModalOpen(false)}
-                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition cursor-pointer"
+                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition cursor-pointer"
                 >
                   I Understand
                 </button>
@@ -2773,7 +2775,7 @@ export default function AddBusinessClient() {
                 </button>
                 {selectedBizModal.status === 'approved' && (
                   selectedBizModal.hasSinglePage === false ? (
-                    <span className="px-4 py-2 bg-blue-50 text-blue-700 text-xs font-bold rounded-xl border border-blue-200">
+                    <span className="px-4 py-2 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-xl border border-emerald-200">
                       Live in Category List/Grid
                     </span>
                   ) : (
@@ -2795,7 +2797,7 @@ export default function AddBusinessClient() {
         {/* LONG-FORM VALUE SECTION 1: WHY LIST YOUR BUSINESS */}
         <section className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-xs space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Platform Value</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Platform Value</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Why List Your Business on BizNest USA?
             </h2>
@@ -2806,7 +2808,7 @@ export default function AddBusinessClient() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">
                 <TrendingUp className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 text-base">Independent Online Profile</h3>
@@ -2862,7 +2864,7 @@ export default function AddBusinessClient() {
                   className="w-full p-4 bg-slate-50/80 hover:bg-slate-100/80 font-bold text-slate-900 text-xs sm:text-sm text-left flex justify-between items-center transition-colors cursor-pointer"
                 >
                   <span>{faq.q}</span>
-                  {openFaq === idx ? <ChevronUp className="w-4 h-4 text-blue-600" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+                  {openFaq === idx ? <ChevronUp className="w-4 h-4 text-emerald-600" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
                 </button>
                 {openFaq === idx && (
                   <div className="p-4 bg-white text-slate-600 text-xs leading-relaxed border-t border-slate-100">

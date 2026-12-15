@@ -49,7 +49,7 @@ export default function BusinessFaqsSection({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-blue-50 text-blue-600">
+            <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
               <HelpCircle className="w-5 h-5" />
             </span>
             <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
@@ -74,7 +74,7 @@ export default function BusinessFaqsSection({
               key={index}
               className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                 isOpen
-                  ? 'bg-blue-50/30 border-blue-200 shadow-xs'
+                  ? 'bg-emerald-50/30 border-emerald-200 shadow-xs'
                   : 'bg-slate-50/60 border-slate-200/70 hover:bg-slate-50 hover:border-slate-300'
               }`}
             >
@@ -89,7 +89,7 @@ export default function BusinessFaqsSection({
                   <span
                     className={`w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 transition-colors ${
                       isOpen
-                        ? 'bg-blue-600 text-white'
+                        ? 'bg-emerald-600 text-white'
                         : 'bg-slate-200 text-slate-700'
                     }`}
                   >
@@ -97,7 +97,7 @@ export default function BusinessFaqsSection({
                   </span>
                   <span
                     className={`text-sm sm:text-base font-bold transition-colors ${
-                      isOpen ? 'text-blue-900' : 'text-slate-800'
+                      isOpen ? 'text-emerald-900' : 'text-slate-800'
                     }`}
                   >
                     {faq.question}
@@ -105,7 +105,7 @@ export default function BusinessFaqsSection({
                 </div>
                 <div
                   className={`p-1.5 rounded-full transition-transform duration-200 shrink-0 ${
-                    isOpen ? 'bg-blue-100 text-blue-700 rotate-180' : 'bg-slate-100 text-slate-500'
+                    isOpen ? 'bg-emerald-100 text-emerald-700 rotate-180' : 'bg-slate-100 text-slate-500'
                   }`}
                 >
                   <ChevronDown className="w-4 h-4" />
@@ -115,7 +115,7 @@ export default function BusinessFaqsSection({
               {isOpen && (
                 <div
                   id={`faq-answer-${index}`}
-                  className="px-4 pb-5 pt-1 sm:px-5 sm:pb-5 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-blue-100/60 pl-13 sm:pl-14 animate-in fade-in-50 duration-150"
+                  className="px-4 pb-5 pt-1 sm:px-5 sm:pb-5 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-emerald-100/60 pl-13 sm:pl-14 animate-in fade-in-50 duration-150"
                 >
                   <p className="whitespace-pre-line">{faq.answer}</p>
                 </div>

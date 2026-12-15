@@ -191,11 +191,11 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
       <Navbar />
       <BreadcrumbSchema pathname={publicJobPath} />
       <nav aria-label="Breadcrumb" className="max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5 text-xs text-slate-500 flex items-center flex-wrap gap-1.5">
-        <Link href="/" className="hover:text-blue-700 underline">Home</Link>
+        <Link href="/" className="hover:text-emerald-700 underline">Home</Link>
         <span>/</span>
-        <Link href="/jobs" className="hover:text-blue-700 underline">Jobs</Link>
+        <Link href="/jobs" className="hover:text-emerald-700 underline">Jobs</Link>
         <span>/</span>
-        <Link href={`/city/${citySlug}`} className="hover:text-blue-700 underline">{job.city}</Link>
+        <Link href={`/city/${citySlug}`} className="hover:text-emerald-700 underline">{job.city}</Link>
         <span>/</span>
         <span className="text-slate-800 font-medium">{job.title}</span>
       </nav>
@@ -238,7 +238,7 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
                     {job.type}
                   </span>
                   {job.cities && job.cities.length > 1 && (
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                       {job.cities.length} Branch Cities
                     </span>
                   )}
@@ -248,7 +248,7 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{job.title}</h1>
                 <div className="flex items-center gap-3 text-xs text-slate-300 flex-wrap">
-                  <Link href={`/companies/${job.companySlug}`} className="font-semibold text-blue-400 hover:underline flex items-center gap-1">
+                  <Link href={`/companies/${job.companySlug}`} className="font-semibold text-emerald-400 hover:underline flex items-center gap-1">
                     <Building2 className="w-3.5 h-3.5" />
                     <span>{job.company}</span>
                   </Link>
@@ -287,7 +287,7 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
                       href={websiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                      className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
                     >
                       <span>Apply on {job.company} Careers Site</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -326,14 +326,14 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
         <div className="space-y-8">
             {/* Branch Cities Highlight if multiple */}
             {job.cities && job.cities.length > 1 && (
-              <div className="bg-blue-50/70 rounded-3xl p-5 border border-blue-200/80 shadow-2xs space-y-2">
+              <div className="bg-emerald-50/70 rounded-3xl p-5 border border-emerald-200/80 shadow-2xs space-y-2">
                 <span className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-blue-600" />
+                  <MapPin className="w-4 h-4 text-emerald-600" />
                   <span>Multi-Location Opening: Available Across {job.cities.length} Locations across the USA</span>
                 </span>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {job.cities.map(c => (
-                    <span key={c} className="px-3 py-1 bg-white text-blue-900 rounded-xl text-xs font-bold border border-blue-200 shadow-2xs">
+                    <span key={c} className="px-3 py-1 bg-white text-emerald-900 rounded-xl text-xs font-bold border border-emerald-200 shadow-2xs">
                       📍 {c}
                     </span>
                   ))}
@@ -357,35 +357,35 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
               </div>
               <div>
                 <span className="text-slate-400 font-medium">Vacancies</span>
-                <p className="font-extrabold text-blue-600 text-sm mt-0.5">{job.vacancies || 1} Position(s)</p>
+                <p className="font-extrabold text-emerald-600 text-sm mt-0.5">{job.vacancies || 1} Position(s)</p>
               </div>
             </div>
 
             {/* Candidate Matching Suggestions */}
             {matchingCandidates.length > 0 && (
-              <div className="bg-gradient-to-br from-blue-50/70 to-indigo-50/70 rounded-3xl p-6 border border-blue-200/80 shadow-xs space-y-4">
+              <div className="bg-gradient-to-br from-emerald-50/70 to-emerald-50/70 rounded-3xl p-6 border border-emerald-200/80 shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-base font-extrabold text-blue-950 flex items-center gap-2">
-                    <Sparkles className="w-4.5 h-4.5 text-blue-600" />
+                  <h2 className="text-base font-extrabold text-emerald-950 flex items-center gap-2">
+                    <Sparkles className="w-4.5 h-4.5 text-emerald-600" />
                     <span>Suggested Candidates from Professional Network ({matchingCandidates.length})</span>
                   </h2>
-                  <span className="text-[11px] font-bold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">Automated Skill Match</span>
+                  <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Automated Skill Match</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {matchingCandidates.map(({ candidate, matchScore, matchReasons }) => (
-                    <div key={candidate.username} className="p-4 bg-white rounded-2xl border border-blue-100 flex items-start gap-3 shadow-xs">
+                    <div key={candidate.username} className="p-4 bg-white rounded-2xl border border-emerald-100 flex items-start gap-3 shadow-xs">
                       <Image src={candidate.avatar} alt={candidate.name} width={48} height={48} loading="lazy" sizes="48px" className="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0" />
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex justify-between items-start">
-                          <Link href={`/professionals/${candidate.username}`} className="font-bold text-xs text-slate-900 hover:text-blue-600 truncate">
+                          <Link href={`/professionals/${candidate.username}`} className="font-bold text-xs text-slate-900 hover:text-emerald-600 truncate">
                             {candidate.name}
                           </Link>
                           <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
                             {matchScore}% Match
                           </span>
                         </div>
-                        <p className="text-[11px] text-blue-600 font-semibold">{candidate.title}</p>
+                        <p className="text-[11px] text-emerald-600 font-semibold">{candidate.title}</p>
                         <p className="text-[10px] text-slate-500 line-clamp-1">{matchReasons[0]}</p>
                       </div>
                     </div>
@@ -421,7 +421,7 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
                   <div className="space-y-2 text-xs">
                     {job.requirements.map((r, i) => (
                       <div key={i} className="flex items-start gap-2 text-slate-700">
-                        <Check className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                         <span>{r}</span>
                       </div>
                     ))}
@@ -452,7 +452,7 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
                 <Briefcase className="w-5 h-5 text-emerald-600" />
                 <span>Related Active Jobs across the USA</span>
               </h2>
-              <Link href="/jobs" className="text-xs font-bold text-blue-600 hover:underline">
+              <Link href="/jobs" className="text-xs font-bold text-emerald-600 hover:underline">
                 View All Jobs &rarr;
               </Link>
             </div>
@@ -468,7 +468,7 @@ export default async function JobDetailPage(props: { params: Promise<{ id: strin
                     </span>
                     <Link
                       href={getPublicJobPath(rj)}
-                      className="font-bold text-slate-900 text-sm hover:text-blue-600 block line-clamp-1 transition-colors"
+                      className="font-bold text-slate-900 text-sm hover:text-emerald-600 block line-clamp-1 transition-colors"
                     >
                       {rj.title}
                     </Link>

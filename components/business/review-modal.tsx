@@ -85,7 +85,7 @@ export default function ReviewModal({ businessName, businessSlug, businessId, is
       <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-in zoom-in-95 font-sans">
         <div className="flex justify-between items-center pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <MessageSquare className="w-5 h-5 text-blue-600" />
+            <MessageSquare className="w-5 h-5 text-emerald-600" />
             <h3 className="font-extrabold text-slate-900 text-base">Write a Review</h3>
           </div>
           <button onClick={onClose} className="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
@@ -122,7 +122,7 @@ export default function ReviewModal({ businessName, businessSlug, businessId, is
                 value={userName}
                 onChange={(e) => setUserName(filterPersonNameInput(e.target.value))}
                 placeholder="e.g. Michael Roberts"
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
               />
               <p className="text-[10px] text-slate-400 mt-0.5">Alphabetic letters only (no numbers like &quot;232&quot;).</p>
             </div>
@@ -135,7 +135,7 @@ export default function ReviewModal({ businessName, businessSlug, businessId, is
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Describe product quality, customer service, or pricing..."
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
               />
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function ReviewModal({ businessName, businessSlug, businessId, is
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md disabled:opacity-50"
+              className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md disabled:opacity-50"
             >
               {isSubmitting ? 'Posting…' : 'Post Review'}
             </button>

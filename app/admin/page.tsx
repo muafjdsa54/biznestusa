@@ -1015,7 +1015,7 @@ export default function AdminPage() {
                 activeTab === 'overview' ? 'bg-[#0F172A] text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
-              <Sparkles className="w-4 h-4 text-blue-400" />
+              <Sparkles className="w-4 h-4 text-emerald-400" />
               <span>Overview &amp; Metrics</span>
             </button>
 
@@ -1050,7 +1050,7 @@ export default function AdminPage() {
                 activeTab === 'professionals' ? 'bg-[#0F172A] text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
-              <Users className="w-4 h-4 text-blue-400" />
+              <Users className="w-4 h-4 text-emerald-400" />
               <span>Professional Profiles ({stats.totalPros})</span>
               {stats.pendingPros > 0 && (
                 <span className="px-1.5 py-0.5 rounded-full bg-amber-500 text-slate-900 text-[10px] font-extrabold">
@@ -1125,7 +1125,7 @@ export default function AdminPage() {
                 activeTab === 'applications' ? 'bg-[#0F172A] text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
-              <FileText className="w-4 h-4 text-indigo-400" />
+              <FileText className="w-4 h-4 text-emerald-400" />
               <span>Job Applications ({stats.totalApps})</span>
               {stats.newApps > 0 && (
                 <span className="px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold animate-pulse">
@@ -1148,7 +1148,7 @@ export default function AdminPage() {
             <button
               onClick={() => setActiveTab('categories')}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
-                activeTab === 'categories' ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                activeTab === 'categories' ? 'bg-emerald-600 text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
               <Layers className="w-4 h-4 text-emerald-400" />
@@ -1158,17 +1158,17 @@ export default function AdminPage() {
             <button
               onClick={() => setActiveTab('locations')}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
-                activeTab === 'locations' ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                activeTab === 'locations' ? 'bg-emerald-600 text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
-              <Globe className="w-4 h-4 text-blue-400" />
+              <Globe className="w-4 h-4 text-emerald-400" />
               <span>Locations</span>
             </button>
 
             <button
               onClick={() => setActiveTab('articles')}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
-                activeTab === 'articles' ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                activeTab === 'articles' ? 'bg-emerald-600 text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
               <Newspaper className="w-4 h-4 text-purple-400" />
@@ -1178,7 +1178,7 @@ export default function AdminPage() {
             <button
               onClick={() => setActiveTab('settings')}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
-                activeTab === 'settings' ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                activeTab === 'settings' ? 'bg-emerald-600 text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
               <Settings className="w-4 h-4 text-amber-400" />
@@ -1188,7 +1188,7 @@ export default function AdminPage() {
             <button
               onClick={() => setActiveTab('seo')}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
-                activeTab === 'seo' ? 'bg-indigo-600 text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+                activeTab === 'seo' ? 'bg-emerald-600 text-white shadow-md' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
               }`}
             >
               <Activity className="w-4 h-4 text-emerald-400" />
@@ -1235,11 +1235,11 @@ export default function AdminPage() {
 
                   <div
                     onClick={() => { setActiveTab('professionals'); setProVerifyFilter('verified') }}
-                    className="bg-blue-50 border border-blue-200 rounded-2xl p-5 shadow-xs space-y-1 cursor-pointer hover:scale-102 transition-all"
+                    className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 shadow-xs space-y-1 cursor-pointer hover:scale-102 transition-all"
                   >
-                    <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider block">Verified (Green ✓)</span>
-                    <p className="text-3xl font-extrabold text-blue-700">{stats.verifiedPros}</p>
-                    <span className="text-[10px] text-blue-600 font-semibold">Editing unlocked</span>
+                    <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">Verified (Green ✓)</span>
+                    <p className="text-3xl font-extrabold text-emerald-700">{stats.verifiedPros}</p>
+                    <span className="text-[10px] text-emerald-600 font-semibold">Editing unlocked</span>
                   </div>
 
                   <div
@@ -1274,9 +1274,9 @@ export default function AdminPage() {
                     <p className="text-3xl font-extrabold text-emerald-700">{stats.approvedBiz}</p>
                   </div>
 
-                  <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5 shadow-xs space-y-1">
-                    <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">Hiring Companies</span>
-                    <p className="text-3xl font-extrabold text-blue-700">{allCompanies.length}</p>
+                  <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 shadow-xs space-y-1">
+                    <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Hiring Companies</span>
+                    <p className="text-3xl font-extrabold text-emerald-700">{allCompanies.length}</p>
                   </div>
                 </div>
               </div>
@@ -1307,11 +1307,11 @@ export default function AdminPage() {
 
                   <div
                     onClick={() => { setActiveTab('applications'); setAppStatusFilter('all') }}
-                    className="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 shadow-xs space-y-1 cursor-pointer hover:scale-102 transition-all"
+                    className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 shadow-xs space-y-1 cursor-pointer hover:scale-102 transition-all"
                   >
-                    <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider">Total Applications</span>
-                    <p className="text-3xl font-extrabold text-indigo-700">{stats.totalApps}</p>
-                    <span className="text-[10px] text-indigo-600 font-semibold">All submitted candidates</span>
+                    <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">Total Applications</span>
+                    <p className="text-3xl font-extrabold text-emerald-700">{stats.totalApps}</p>
+                    <span className="text-[10px] text-emerald-600 font-semibold">All submitted candidates</span>
                   </div>
 
                   <div
@@ -1386,7 +1386,7 @@ export default function AdminPage() {
                   <button
                     onClick={() => setPaymentFilter('plan_1')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                      paymentFilter === 'plan_1' ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-800 hover:bg-blue-100 border border-blue-200'
+                      paymentFilter === 'plan_1' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200'
                     }`}
                   >
                     $1 Legacy ({stats.plan1Biz})
@@ -1432,7 +1432,7 @@ export default function AdminPage() {
                     placeholder="Search business, user, ref..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-blue-500"
+                    className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -1554,7 +1554,7 @@ export default function AdminPage() {
                                   <Link
                                     href={`/biz/${biz.slug}`}
                                     target="_blank"
-                                    className="text-xs text-blue-600 hover:underline flex items-center gap-1 font-semibold"
+                                    className="text-xs text-emerald-600 hover:underline flex items-center gap-1 font-semibold"
                                   >
                                     <span>View Listing</span>
                                     <ExternalLink className="w-3 h-3" />
@@ -1574,9 +1574,9 @@ export default function AdminPage() {
                               <div className={`px-3 py-1.5 rounded-xl border text-xs font-extrabold flex items-center gap-2 ${
                                 isPlan5
                                   ? 'bg-purple-50 text-purple-900 border-purple-200'
-                                  : 'bg-blue-50 text-blue-900 border-blue-200'
+                                  : 'bg-emerald-50 text-emerald-900 border-emerald-200'
                               }`}>
-                                <DollarSign className={`w-4 h-4 ${isPlan5 ? 'text-purple-600' : 'text-blue-600'}`} />
+                                <DollarSign className={`w-4 h-4 ${isPlan5 ? 'text-purple-600' : 'text-emerald-600'}`} />
                                 <div>
                                   <span className="block leading-tight">{planLabel}</span>
                                   <span className="text-[10px] font-normal opacity-80">{planPrice} • {isPlan10 ? 'Priority Queue + 10 Posts / 60d' : isPlan5 ? 'Priority Queue + 5 Posts' : 'Standard Review Queue — Submit only'}</span>
@@ -1624,7 +1624,7 @@ export default function AdminPage() {
                                 <button
                                   type="button"
                                   onClick={() => setSelectedScreenshot({ url: screenshotUrl, name: biz.name, ref: refNum })}
-                                  className="group flex items-center gap-2 p-1.5 bg-white border border-slate-200 rounded-lg hover:border-blue-400 transition-all cursor-pointer text-left w-full"
+                                  className="group flex items-center gap-2 p-1.5 bg-white border border-slate-200 rounded-lg hover:border-emerald-400 transition-all cursor-pointer text-left w-full"
                                 >
                                   <img
                                     src={screenshotUrl}
@@ -1632,7 +1632,7 @@ export default function AdminPage() {
                                     className="w-10 h-10 object-cover rounded-md border border-slate-200 shrink-0"
                                   />
                                   <div>
-                                    <span className="text-[11px] font-bold text-blue-600 group-hover:underline block">View Screenshot</span>
+                                    <span className="text-[11px] font-bold text-emerald-600 group-hover:underline block">View Screenshot</span>
                                     <span className="text-[10px] text-slate-400">Click to enlarge</span>
                                   </div>
                                 </button>
@@ -1726,7 +1726,7 @@ export default function AdminPage() {
                                   type="button"
                                   onClick={() => handleAdminPaymentAction(biz.id, 'approve_business')}
                                   disabled={actionLoading === biz.id + '_approve_business'}
-                                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs"
+                                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 cursor-pointer shadow-xs"
                                 >
                                   <Building2 className="w-3.5 h-3.5" />
                                   <span>Approve Business</span>
@@ -1863,7 +1863,7 @@ export default function AdminPage() {
                             </div>
                             <button
                               onClick={() => setSelectedBiz(biz)}
-                              className="p-2 text-slate-400 hover:text-blue-600 cursor-pointer"
+                              className="p-2 text-slate-400 hover:text-emerald-600 cursor-pointer"
                               title="View Full Profile"
                             >
                               <Eye className="w-5 h-5" />
@@ -1892,14 +1892,14 @@ export default function AdminPage() {
 
                           {/* Payment Proof Section */}
                           {hasProof ? (
-                            <div className="p-3 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl space-y-2">
+                            <div className="p-3 bg-gradient-to-r from-emerald-50 to-emerald-50 border border-emerald-200 rounded-xl space-y-2">
                               <div className="flex items-center justify-between text-xs">
-                                <span className="font-bold text-blue-950 flex items-center gap-1.5">
-                                  <ShieldCheck className="w-4 h-4 text-blue-600" />
+                                <span className="font-bold text-emerald-950 flex items-center gap-1.5">
+                                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
                                   <span>Credential Review ({paymentMethod})</span>
                                 </span>
                                 {refNumber && (
-                                  <span className="font-mono text-[11px] font-bold text-blue-800 bg-white px-2 py-0.5 rounded border border-blue-200">
+                                  <span className="font-mono text-[11px] font-bold text-emerald-800 bg-white px-2 py-0.5 rounded border border-emerald-200">
                                     Ref: {refNumber}
                                   </span>
                                 )}
@@ -1911,7 +1911,7 @@ export default function AdminPage() {
                                   name: biz.name,
                                   ref: refNumber || biz.id
                                 })}
-                                className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold rounded-xl shadow-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                                className="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all"
                               >
                                 <Eye className="w-4 h-4" />
                                 <span>See Supporting Verification Proof</span>
@@ -2085,7 +2085,7 @@ export default function AdminPage() {
                               </span>
                             </div>
 
-                            <p className="text-xs font-bold text-blue-600 truncate">{pro.title} ({pro.profession})</p>
+                            <p className="text-xs font-bold text-emerald-600 truncate">{pro.title} ({pro.profession})</p>
                             <p className="text-[11px] text-slate-500">
                               📍 {pro.city} • Rate: {pro.hourlyRate} • {pro.experienceYears}y Exp • Submitted: {new Date(pro.submittedAt || Date.now()).toLocaleDateString()}
                             </p>
@@ -2109,10 +2109,10 @@ export default function AdminPage() {
                                 name: pro.name,
                                 ref: pro.verificationPaymentDetails!.transactionRef || 'TID'
                               })}
-                              className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-xl border border-blue-200 flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                              className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-xl border border-emerald-200 flex items-center gap-1.5 cursor-pointer shadow-2xs"
                               title="Inspect uploaded payment screenshot"
                             >
-                              <Eye className="w-3.5 h-3.5 text-blue-600" />
+                              <Eye className="w-3.5 h-3.5 text-emerald-600" />
                               <span>See Payment Proof</span>
                             </button>
                           )}
@@ -2121,7 +2121,7 @@ export default function AdminPage() {
                             <Link
                               href={`/professionals/${pro.username}`}
                               target="_blank"
-                              className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-xl border border-blue-200 flex items-center gap-1"
+                              className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-xl border border-emerald-200 flex items-center gap-1"
                             >
                               <Eye className="w-3 h-3" />
                               <span>Live</span>
@@ -2242,7 +2242,7 @@ export default function AdminPage() {
                                 {req.status === 'APPROVED' ? '✓ Verified Approved' : req.status === 'PENDING' ? 'Pending Payment Review' : 'Rejected'}
                               </span>
                             </div>
-                            <p className="text-xs font-bold text-blue-600">{req.profession} • {req.city}</p>
+                            <p className="text-xs font-bold text-emerald-600">{req.profession} • {req.city}</p>
                           </div>
                         </div>
 
@@ -2258,7 +2258,7 @@ export default function AdminPage() {
                           </div>
                           <div>
                             <span className="text-[10px] text-slate-400 font-bold uppercase block">Transaction Ref (TID)</span>
-                            <span className="font-mono font-bold text-blue-700">{req.paymentReference}</span>
+                            <span className="font-mono font-bold text-emerald-700">{req.paymentReference}</span>
                           </div>
                           <div>
                             <span className="text-[10px] text-slate-400 font-bold uppercase block">Submitted Date</span>
@@ -2273,9 +2273,9 @@ export default function AdminPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedScreenshot({ url: req.paymentScreenshot!, name: req.proName, ref: req.paymentReference || '' })}
-                            className="px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-extrabold rounded-xl border border-blue-200 flex items-center gap-2 cursor-pointer w-full sm:w-auto justify-center shadow-2xs transition-all hover:scale-105"
+                            className="px-4 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold rounded-xl border border-emerald-200 flex items-center gap-2 cursor-pointer w-full sm:w-auto justify-center shadow-2xs transition-all hover:scale-105"
                           >
-                            <Eye className="w-4 h-4 text-blue-600" />
+                            <Eye className="w-4 h-4 text-emerald-600" />
                             <span>See Payment Screenshot Proof</span>
                           </button>
                         )}
@@ -2425,7 +2425,7 @@ export default function AdminPage() {
                                       <button
                                         type="button"
                                         onClick={() => window.open(claim.proofDataUrl, '_blank')}
-                                        className="ml-2 px-2 py-0.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold rounded-lg cursor-pointer"
+                                        className="ml-2 px-2 py-0.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold rounded-lg cursor-pointer"
                                       >
                                         View Proof
                                       </button>
@@ -2588,7 +2588,7 @@ export default function AdminPage() {
                               <td className="py-4 px-4 font-semibold text-slate-700">
                                 <div>{biz.city}</div>
                                 {biz.locations && biz.locations.length > 1 && (
-                                  <div className="text-[10px] text-blue-600 font-bold">
+                                  <div className="text-[10px] text-emerald-600 font-bold">
                                     +{biz.locations.length - 1} more branch{biz.locations.length > 2 ? 'es' : ''}
                                   </div>
                                 )}
@@ -2618,9 +2618,9 @@ export default function AdminPage() {
                                       name: biz.name,
                                       ref: biz.paymentDetails?.referenceNumber || biz.id
                                     })}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-bold hover:bg-blue-100 cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold hover:bg-emerald-100 cursor-pointer"
                                   >
-                                    <Eye className="w-3 h-3 text-blue-600" />
+                                    <Eye className="w-3 h-3 text-emerald-600" />
                                     <span>Proof Attached</span>
                                   </button>
                                 )}
@@ -2630,7 +2630,7 @@ export default function AdminPage() {
                                   <Link
                                     href={`/business/${biz.slug}`}
                                     target="_blank"
-                                    className="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-bold inline-flex items-center gap-1"
+                                    className="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-xs font-bold inline-flex items-center gap-1"
                                   >
                                     <span>Live</span>
                                     <ExternalLink className="w-3 h-3" />
@@ -2698,7 +2698,7 @@ export default function AdminPage() {
                       <img src={comp.logo} alt={comp.name} className="w-12 h-12 rounded-2xl object-cover border border-slate-200" />
                       <div>
                         <h3 className="font-extrabold text-slate-900 text-base">{comp.name}</h3>
-                        <p className="text-xs text-blue-600 font-bold">{comp.industry} • {comp.city}</p>
+                        <p className="text-xs text-emerald-600 font-bold">{comp.industry} • {comp.city}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -2711,7 +2711,7 @@ export default function AdminPage() {
                         </button>
                       )}
                       {comp.status === 'approved' && !comp.verified && (
-                        <button onClick={() => handleMarkVerifiedCompany(comp.id || comp.slug, comp.name, true)} className="px-3 py-1.5 bg-blue-600 text-white text-xs font-bold rounded-xl">
+                        <button onClick={() => handleMarkVerifiedCompany(comp.id || comp.slug, comp.name, true)} className="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-xl">
                           Mark Verified
                         </button>
                       )}
@@ -2760,7 +2760,7 @@ export default function AdminPage() {
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                   <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-indigo-600" />
+                    <FileText className="w-5 h-5 text-emerald-600" />
                     <span>Candidate Job Applications ({allJobApplications.length})</span>
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
@@ -2789,7 +2789,7 @@ export default function AdminPage() {
                   <button
                     onClick={() => setAppStatusFilter('reviewed')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      appStatusFilter === 'reviewed' ? 'bg-blue-600 text-white shadow-2xs' : 'text-blue-700 hover:bg-blue-50'
+                      appStatusFilter === 'reviewed' ? 'bg-emerald-600 text-white shadow-2xs' : 'text-emerald-700 hover:bg-emerald-50'
                     }`}
                   >
                     Reviewed ({allJobApplications.filter(a => a.status === 'reviewed').length})
@@ -2855,7 +2855,7 @@ export default function AdminPage() {
                                 className="w-12 h-12 rounded-2xl object-cover border border-slate-200 shrink-0"
                               />
                             ) : (
-                              <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold text-base shrink-0">
+                              <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-base shrink-0">
                                 {(app.applicantName || 'P')[0]}
                               </div>
                             )}
@@ -2868,7 +2868,7 @@ export default function AdminPage() {
                                     : app.status === 'shortlisted'
                                     ? 'bg-purple-100 text-purple-800'
                                     : app.status === 'reviewed'
-                                    ? 'bg-blue-100 text-blue-800'
+                                    ? 'bg-emerald-100 text-emerald-800'
                                     : 'bg-red-100 text-red-800'
                                 }`}>
                                   {app.status}
@@ -2889,7 +2889,7 @@ export default function AdminPage() {
                               <div className="flex items-baseline gap-2 flex-wrap">
                                 <h3 className="font-extrabold text-slate-900 text-base">{app.applicantName}</h3>
                                 {app.applicantProfession && (
-                                  <span className="text-xs text-blue-600 font-semibold">({app.applicantProfession})</span>
+                                  <span className="text-xs text-emerald-600 font-semibold">({app.applicantProfession})</span>
                                 )}
                               </div>
 
@@ -2944,7 +2944,7 @@ export default function AdminPage() {
                               <Link
                                 href={`/professionals/${app.applicantUsername}`}
                                 target="_blank"
-                                className="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl border border-indigo-200 flex items-center justify-center gap-1.5"
+                                className="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200 flex items-center justify-center gap-1.5"
                               >
                                 <span>Profile</span>
                                 <ExternalLink className="w-3.5 h-3.5" />
@@ -2966,7 +2966,7 @@ export default function AdminPage() {
                             {app.status === 'new' && (
                               <button
                                 onClick={() => handleUpdateAppStatus(app.id, 'reviewed')}
-                                className="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-extrabold rounded-lg border border-blue-200 cursor-pointer"
+                                className="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-extrabold rounded-lg border border-emerald-200 cursor-pointer"
                                 title="Mark Reviewed"
                               >
                                 Reviewed
@@ -3037,7 +3037,7 @@ export default function AdminPage() {
             <div className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-7 max-h-[90vh] overflow-y-auto space-y-5 font-sans">
               <div className="flex justify-between items-start border-b border-slate-200 pb-4">
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                     Application Details
                   </span>
                   <h3 className="text-xl font-extrabold text-slate-900 mt-1">{selectedApp.jobTitle}</h3>
@@ -3057,7 +3057,7 @@ export default function AdminPage() {
                   {selectedApp.applicantAvatar ? (
                     <img src={selectedApp.applicantAvatar} alt={selectedApp.applicantName || 'Candidate'} className="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0" />
                   ) : (
-                    <div className="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg shrink-0">
+                    <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg shrink-0">
                       {(selectedApp.applicantName || 'P')[0]}
                     </div>
                   )}
@@ -3070,7 +3070,7 @@ export default function AdminPage() {
                         </span>
                       )}
                     </div>
-                    <p className="text-xs font-semibold text-blue-600">{selectedApp.applicantProfession || 'Professional Specialist'}</p>
+                    <p className="text-xs font-semibold text-emerald-600">{selectedApp.applicantProfession || 'Professional Specialist'}</p>
                     <p className="text-[11px] text-slate-400">
                       Applied on {new Date(selectedApp.appliedAt).toLocaleString()}
                     </p>
@@ -3105,7 +3105,7 @@ export default function AdminPage() {
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-wrap justify-between items-center gap-3">
                   <div>
                     <span className="text-[10px] text-slate-400 font-bold uppercase block">Current Application Status</span>
-                    <span className="text-xs font-extrabold uppercase text-indigo-700">{selectedApp.status}</span>
+                    <span className="text-xs font-extrabold uppercase text-emerald-700">{selectedApp.status}</span>
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -3120,7 +3120,7 @@ export default function AdminPage() {
                     <button
                       onClick={() => handleUpdateAppStatus(selectedApp.id, 'reviewed')}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                        selectedApp.status === 'reviewed' ? 'bg-blue-600 text-white' : 'bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100'
+                        selectedApp.status === 'reviewed' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
                       }`}
                     >
                       Mark Reviewed
@@ -3143,7 +3143,7 @@ export default function AdminPage() {
                   <Link
                     href={`/professionals/${selectedApp.applicantUsername}`}
                     target="_blank"
-                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs flex items-center gap-1.5"
+                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center gap-1.5"
                   >
                     <span>View Public Profile</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -3173,7 +3173,7 @@ export default function AdminPage() {
                       <h3 className="text-2xl font-extrabold text-slate-900">{selectedPro.name}</h3>
                       {selectedPro.verified && <ShieldCheck className="w-5 h-5 text-emerald-500" />}
                     </div>
-                    <p className="text-xs font-bold text-blue-600">{selectedPro.title} ({selectedPro.profession})</p>
+                    <p className="text-xs font-bold text-emerald-600">{selectedPro.title} ({selectedPro.profession})</p>
                     <p className="text-[11px] text-slate-400">/professionals/{selectedPro.username}</p>
                   </div>
                 </div>
@@ -3224,7 +3224,7 @@ export default function AdminPage() {
               <div className="pt-4 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold uppercase text-slate-500">Status:</span>
-                  <span className="text-xs font-extrabold text-blue-600 uppercase">
+                  <span className="text-xs font-extrabold text-emerald-600 uppercase">
                     {selectedPro.status || 'pending'} • {selectedPro.verified ? 'Verified' : 'Unverified'}
                   </span>
                 </div>
@@ -3233,7 +3233,7 @@ export default function AdminPage() {
                   <Link
                     href={`/professionals/${selectedPro.username}`}
                     target="_blank"
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center gap-1.5"
+                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center gap-1.5"
                   >
                     <Eye className="w-4 h-4" />
                     <span>Public Preview</span>
@@ -3267,7 +3267,7 @@ export default function AdminPage() {
                     </div>
                     <div>
                       <h3 className="font-extrabold text-slate-900 text-base">{selectedScreenshot.name}</h3>
-                      <p className="text-xs font-mono text-blue-600 font-bold">Transaction Ref / TID: {selectedScreenshot.ref}</p>
+                      <p className="text-xs font-mono text-emerald-600 font-bold">Transaction Ref / TID: {selectedScreenshot.ref}</p>
                     </div>
                   </div>
                 </div>
@@ -3300,8 +3300,8 @@ export default function AdminPage() {
               </a>
 
               {/* Legitimacy Checklist Box */}
-              <div className="p-3.5 bg-blue-50/80 rounded-2xl border border-blue-200/80 text-xs space-y-1.5 text-slate-700">
-                <span className="font-extrabold text-blue-950 block">Admin Compliance &amp; Verification Checklist:</span>
+              <div className="p-3.5 bg-emerald-50/80 rounded-2xl border border-emerald-200/80 text-xs space-y-1.5 text-slate-700">
+                <span className="font-extrabold text-emerald-950 block">Admin Compliance &amp; Verification Checklist:</span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -3328,7 +3328,7 @@ export default function AdminPage() {
                   href={selectedScreenshot.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-blue-600 hover:text-blue-700 font-bold underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-emerald-600 hover:text-emerald-700 font-bold underline flex items-center gap-1 cursor-pointer"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Open Full Size Image</span>
@@ -3392,7 +3392,7 @@ export default function AdminPage() {
               <div className="flex justify-between items-start border-b border-slate-200 pb-3">
                 <div>
                   <h3 className="text-xl font-extrabold text-slate-900">{selectedBiz.name}</h3>
-                  <p className="text-xs text-blue-600 font-bold">{selectedBiz.category} • {selectedBiz.city}</p>
+                  <p className="text-xs text-emerald-600 font-bold">{selectedBiz.category} • {selectedBiz.city}</p>
                 </div>
                 <button
                   onClick={() => setSelectedBiz(null)}
@@ -3416,7 +3416,7 @@ export default function AdminPage() {
                   <div className="col-span-2"><strong>Address:</strong> {selectedBiz.address}</div>
                   <div className="col-span-2">
                     <strong>Onboarding Plan:</strong>{' '}
-                    <span className="font-extrabold text-blue-700">
+                    <span className="font-extrabold text-emerald-700">
                       {selectedBiz.plan === 'authoritative_10'
                         ? '$10 Authoritative Plan (Priority review queue, 10 Posts / 60d)'
                         : selectedBiz.plan === 'priority_5'
@@ -3453,20 +3453,20 @@ export default function AdminPage() {
 
                 {/* Brand Authority & Social Profiles (Google Business Profile, Facebook, Instagram, LinkedIn) */}
                 {(selectedBiz.googleBusinessProfile || selectedBiz.facebookUrl || selectedBiz.instagramUrl || selectedBiz.linkedinUrl) && (
-                  <div className="p-3.5 bg-indigo-50/70 border border-indigo-200 rounded-xl space-y-2">
-                    <span className="font-extrabold text-indigo-950 block text-xs flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                  <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-2">
+                    <span className="font-extrabold text-emerald-950 block text-xs flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
                       <span>Brand Authority &amp; Google Ranking Profiles:</span>
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                       {selectedBiz.googleBusinessProfile && (
-                        <div className="bg-white p-2 rounded-lg border border-indigo-100 flex items-center justify-between">
+                        <div className="bg-white p-2 rounded-lg border border-emerald-100 flex items-center justify-between">
                           <span className="font-bold text-slate-700">Google Business:</span>
                           <a
                             href={selectedBiz.googleBusinessProfile}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-600 hover:underline flex items-center gap-1 font-semibold truncate max-w-[170px]"
+                            className="text-emerald-600 hover:underline flex items-center gap-1 font-semibold truncate max-w-[170px]"
                           >
                             <span>Open Profile / Maps</span>
                             <ExternalLink className="w-3 h-3 shrink-0" />
@@ -3474,13 +3474,13 @@ export default function AdminPage() {
                         </div>
                       )}
                       {selectedBiz.facebookUrl && (
-                        <div className="bg-white p-2 rounded-lg border border-indigo-100 flex items-center justify-between">
+                        <div className="bg-white p-2 rounded-lg border border-emerald-100 flex items-center justify-between">
                           <span className="font-bold text-slate-700">Facebook:</span>
                           <a
                             href={selectedBiz.facebookUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-600 hover:underline flex items-center gap-1 font-semibold truncate max-w-[170px]"
+                            className="text-emerald-600 hover:underline flex items-center gap-1 font-semibold truncate max-w-[170px]"
                           >
                             <span>Open Facebook</span>
                             <ExternalLink className="w-3 h-3 shrink-0" />
@@ -3488,7 +3488,7 @@ export default function AdminPage() {
                         </div>
                       )}
                       {selectedBiz.instagramUrl && (
-                        <div className="bg-white p-2 rounded-lg border border-indigo-100 flex items-center justify-between">
+                        <div className="bg-white p-2 rounded-lg border border-emerald-100 flex items-center justify-between">
                           <span className="font-bold text-slate-700">Instagram:</span>
                           <a
                             href={selectedBiz.instagramUrl}
@@ -3502,13 +3502,13 @@ export default function AdminPage() {
                         </div>
                       )}
                       {selectedBiz.linkedinUrl && (
-                        <div className="bg-white p-2 rounded-lg border border-indigo-100 flex items-center justify-between">
+                        <div className="bg-white p-2 rounded-lg border border-emerald-100 flex items-center justify-between">
                           <span className="font-bold text-slate-700">LinkedIn:</span>
                           <a
                             href={selectedBiz.linkedinUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-700 hover:underline flex items-center gap-1 font-semibold truncate max-w-[170px]"
+                            className="text-emerald-700 hover:underline flex items-center gap-1 font-semibold truncate max-w-[170px]"
                           >
                             <span>Open LinkedIn</span>
                             <ExternalLink className="w-3 h-3 shrink-0" />
@@ -3617,7 +3617,7 @@ export default function AdminPage() {
                     <Link
                       href={`/category/${selectedBiz.category ? selectedBiz.category.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'general'}`}
                       target="_blank"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs"
                     >
                       <Eye className="w-4 h-4" />
                       <span>View in Category</span>
@@ -3626,7 +3626,7 @@ export default function AdminPage() {
                     <Link
                       href={`/business/${selectedBiz.slug}`}
                       target="_blank"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs"
                     >
                       <Eye className="w-4 h-4" />
                       <span>View Live Page</span>
@@ -3688,7 +3688,7 @@ export default function AdminPage() {
                   href={selectedScreenshot.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs text-blue-600 hover:underline font-semibold flex items-center gap-1"
+                  className="text-xs text-emerald-600 hover:underline font-semibold flex items-center gap-1"
                 >
                   <span>Open Original in New Tab</span>
                   <ExternalLink className="w-3.5 h-3.5" />

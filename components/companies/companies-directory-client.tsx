@@ -97,12 +97,12 @@ export default function CompaniesDirectoryClient({ initialCompanies }: Companies
                   <ListingLogo name={comp.name} src={comp.logo} size={56} className="w-14 h-14 rounded-2xl object-cover border border-slate-100 shadow-xs shrink-0" />
                   <div className="space-y-1 min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <Link href={`/companies/${comp.slug}`} className="font-extrabold text-slate-900 text-base group-hover:text-blue-600 transition-colors truncate">
+                      <Link href={`/companies/${comp.slug}`} className="font-extrabold text-slate-900 text-base group-hover:text-emerald-600 transition-colors truncate">
                         {comp.name}
                       </Link>
                       {comp.verified && <ShieldCheck className="w-4.5 h-4.5 text-emerald-500 shrink-0" />}
                     </div>
-                    <p className="text-xs font-bold text-blue-600">{comp.industry || 'Company'}</p>
+                    <p className="text-xs font-bold text-emerald-600">{comp.industry || 'Company'}</p>
                     <div className="flex items-center gap-2 text-[11px] text-slate-500">
                       <span>📍 {comp.city}</span>
                       <span>•</span>
@@ -119,7 +119,7 @@ export default function CompaniesDirectoryClient({ initialCompanies }: Companies
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   {comp.linkedin && (
-                    <a href={comp.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn Page" className="p-2 rounded-xl bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-600 hover:text-white transition-all">
+                    <a href={comp.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn Page" className="p-2 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-all">
                       <Linkedin className="w-3.5 h-3.5" />
                     </a>
                   )}
@@ -130,7 +130,7 @@ export default function CompaniesDirectoryClient({ initialCompanies }: Companies
 
                 <Link
                   href={`/companies/${comp.slug}`}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-colors inline-flex items-center gap-1"
                 >
                   <span>View Employer Page</span>
                   <ArrowRight className="w-3.5 h-3.5" />

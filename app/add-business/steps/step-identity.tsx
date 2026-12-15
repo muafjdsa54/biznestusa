@@ -35,8 +35,8 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                           <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
                             <label className="block text-xs font-bold text-slate-700">What profile type are you creating on BizNest USA?</label>
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                              <div className="p-3 bg-white border-2 border-blue-600 rounded-xl flex items-center gap-3">
-                                <div className="p-2 bg-blue-50 text-blue-600 rounded-lg shrink-0">
+                              <div className="p-3 bg-white border-2 border-emerald-600 rounded-xl flex items-center gap-3">
+                                <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg shrink-0">
                                   <Building2 className="w-4 h-4" />
                                 </div>
                                 <div>
@@ -47,26 +47,26 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
 
                               <Link
                                 href="/add-professional"
-                                className="p-3 bg-white border border-slate-200 hover:border-blue-400 rounded-xl flex items-center gap-3 transition-all hover:bg-blue-50/50 group cursor-pointer"
+                                className="p-3 bg-white border border-slate-200 hover:border-emerald-400 rounded-xl flex items-center gap-3 transition-all hover:bg-emerald-50/50 group cursor-pointer"
                               >
-                                <div className="p-2 bg-slate-100 group-hover:bg-blue-100 text-slate-600 group-hover:text-blue-600 rounded-lg shrink-0">
+                                <div className="p-2 bg-slate-100 group-hover:bg-emerald-100 text-slate-600 group-hover:text-emerald-600 rounded-lg shrink-0">
                                   <Users className="w-4 h-4" />
                                 </div>
                                 <div>
-                                  <p className="text-xs font-extrabold text-slate-900 group-hover:text-blue-600">Professional</p>
+                                  <p className="text-xs font-extrabold text-slate-900 group-hover:text-emerald-600">Professional</p>
                                   <p className="text-xs text-slate-500">Personal & Freelancer</p>
                                 </div>
                               </Link>
 
                               <Link
                                 href="/add-company"
-                                className="p-3 bg-white border border-slate-200 hover:border-blue-400 rounded-xl flex items-center gap-3 transition-all hover:bg-blue-50/50 group cursor-pointer"
+                                className="p-3 bg-white border border-slate-200 hover:border-emerald-400 rounded-xl flex items-center gap-3 transition-all hover:bg-emerald-50/50 group cursor-pointer"
                               >
-                                <div className="p-2 bg-slate-100 group-hover:bg-blue-100 text-slate-600 group-hover:text-blue-600 rounded-lg shrink-0">
+                                <div className="p-2 bg-slate-100 group-hover:bg-emerald-100 text-slate-600 group-hover:text-emerald-600 rounded-lg shrink-0">
                                   <Briefcase className="w-4 h-4" />
                                 </div>
                                 <div>
-                                  <p className="text-xs font-extrabold text-slate-900 group-hover:text-blue-600">Hiring Company / HR</p>
+                                  <p className="text-xs font-extrabold text-slate-900 group-hover:text-emerald-600">Hiring Company / HR</p>
                                   <p className="text-xs text-slate-500">Employers & Jobs</p>
                                 </div>
                               </Link>
@@ -98,7 +98,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                                   }
                                 }}
                                 placeholder="e.g. Apex Global Solutions / Austin Creative Tech"
-                                className={`w-full px-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+                                className={`w-full px-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 ${
                                   errors.businessName ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-slate-200'
                                 }`}
                               />
@@ -110,7 +110,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                                 <div className="flex items-center justify-between mb-1.5">
                                   <label className="block text-xs font-bold text-slate-700">Industry Category *</label>
                                   {isCustomCategory && (
-                                    <span className="text-xs text-blue-600 font-bold bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded-md">
+                                    <span className="text-xs text-emerald-600 font-bold bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-md">
                                       Custom Industry
                                     </span>
                                   )}
@@ -119,7 +119,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                                   id="field-category"
                                   value={isCustomCategory ? 'Other' : (BUSINESS_CATEGORIES.some(c => c.name === formData.category) ? formData.category : (formData.category ? 'Other' : ''))}
                                   onChange={(e) => handleCategorySelectChange(e.target.value)}
-                                  className={`w-full px-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer ${
+                                  className={`w-full px-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 cursor-pointer ${
                                     errors.category ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-slate-200'
                                   }`}
                                 >
@@ -133,7 +133,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
 
                                 {isCustomCategory && (
                                   <div className="mt-2.5 space-y-1">
-                                    <label className="block text-xs font-bold text-blue-900">
+                                    <label className="block text-xs font-bold text-emerald-900">
                                       Specify Your Custom Category / Industry *
                                     </label>
                                     <input
@@ -142,7 +142,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                                       value={customCategoryText}
                                       onChange={(e) => handleCustomCategoryTextChange(e.target.value)}
                                       placeholder="e.g. Solar Energy, Biotechnology, Aerospace..."
-                                      className="w-full px-4 py-2.5 bg-white border border-blue-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 shadow-xs"
+                                      className="w-full px-4 py-2.5 bg-white border border-emerald-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs"
                                     />
                                   </div>
                                 )}
@@ -152,7 +152,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                                 <div className="flex items-center justify-between mb-1.5">
                                   <label className="block text-xs font-bold text-slate-700">Subcategory Specialization</label>
                                   {isCustomSubcategory && (
-                                    <span className="text-xs text-indigo-600 font-bold bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded-md">
+                                    <span className="text-xs text-emerald-600 font-bold bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-md">
                                       Custom Specialty
                                     </span>
                                   )}
@@ -165,7 +165,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                                       value={formData.subcategory}
                                       onChange={(e) => setFormData({ ...formData, subcategory: e.target.value })}
                                       placeholder="e.g. Solar Panel Fabrication, Research Lab..."
-                                      className="w-full px-4 py-3 bg-slate-50/80 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                      className="w-full px-4 py-3 bg-slate-50/80 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                                     />
                                     <span className="text-xs text-slate-500 mt-1 block">
                                       Enter your specific service focus or primary commercial offering.
@@ -177,7 +177,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                                       value={isCustomSubcategory ? 'Other' : (availableSubcategories.includes(formData.subcategory) ? formData.subcategory : (formData.subcategory ? 'Other' : ''))}
                                       onChange={(e) => handleSubcategorySelectChange(e.target.value)}
                                       disabled={!formData.category}
-                                      className={`w-full px-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed border-slate-200`}
+                                      className={`w-full px-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed border-slate-200`}
                                     >
                                       <option value="">
                                         {formData.category ? `-- Select Subcategory Specialization --` : `-- Select Primary Category First --`}
@@ -192,7 +192,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
 
                                     {isCustomSubcategory && (
                                       <div className="mt-2.5 space-y-1">
-                                        <label className="block text-xs font-bold text-indigo-900">
+                                        <label className="block text-xs font-bold text-emerald-900">
                                           Specify Your Subcategory Specialization
                                         </label>
                                         <input
@@ -200,7 +200,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                                           value={customSubcategoryText}
                                           onChange={(e) => handleCustomSubcategoryTextChange(e.target.value)}
                                           placeholder="e.g. Tankless Water Heaters, EV Charger Install..."
-                                          className="w-full px-4 py-2.5 bg-white border border-indigo-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 shadow-xs"
+                                          className="w-full px-4 py-2.5 bg-white border border-emerald-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-xs"
                                         />
                                       </div>
                                     )}
@@ -210,11 +210,11 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                             </div>
 
                             {/* BUSINESS LOGO UPLOAD SECTION */}
-                            <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-50 to-blue-50/40 rounded-2xl border border-slate-200/90 space-y-3">
+                            <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-50 to-emerald-50/40 rounded-2xl border border-slate-200/90 space-y-3">
                               <div className="flex justify-between items-start">
                                 <div>
                                   <label className="block text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                                    <ImageIcon className="w-4 h-4 text-blue-600" />
+                                    <ImageIcon className="w-4 h-4 text-emerald-600" />
                                     <span>Business Logo / Brand Icon (Optional)</span>
                                   </label>
                                   <p className="text-xs text-slate-500 mt-0.5">
@@ -235,7 +235,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
 
                               <div className="flex flex-col sm:flex-row items-center gap-4">
                                 {/* Preview Avatar Box */}
-                                <div className="relative w-16 h-16 rounded-2xl bg-white border-2 border-dashed border-blue-300 flex items-center justify-center overflow-hidden shrink-0 shadow-xs group">
+                                <div className="relative w-16 h-16 rounded-2xl bg-white border-2 border-dashed border-emerald-300 flex items-center justify-center overflow-hidden shrink-0 shadow-xs group">
                                   {logoPreview ? (
                                     <img src={logoPreview} alt="Logo Preview" className="w-full h-full object-cover" />
                                   ) : (
@@ -249,8 +249,8 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                                 {/* File Input & URL Input */}
                                 <div className="flex-1 w-full space-y-2">
                                   <div className="flex items-center gap-2">
-                                    <label className="px-4 py-2.5 bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 font-bold text-xs rounded-xl cursor-pointer transition shadow-2xs flex items-center gap-2 hover:border-blue-300">
-                                      <Upload className="w-3.5 h-3.5 text-blue-600" />
+                                    <label className="px-4 py-2.5 bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs rounded-xl cursor-pointer transition shadow-2xs flex items-center gap-2 hover:border-emerald-300">
+                                      <Upload className="w-3.5 h-3.5 text-emerald-600" />
                                       <span>{logoPreview ? 'Change Logo Image' : 'Choose Logo File (PNG, JPG, WebP)'}</span>
                                       <input
                                         type="file"
@@ -267,7 +267,7 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                                       value={formData.logo || ''}
                                       onChange={(e) => handleLogoUrlChange(e.target.value)}
                                       placeholder="Or paste direct image URL / Google Drive link"
-                                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-700"
+                                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 text-slate-700"
                                     />
                                   </div>
                                 </div>
@@ -275,10 +275,10 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                             </div>
 
                             {/* BUSINESS PHOTO GALLERY (OPTIONAL, UP TO 5 PHOTOS) */}
-                            <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-50 to-blue-50/40 rounded-2xl border border-slate-200/90 space-y-3">
+                            <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-50 to-emerald-50/40 rounded-2xl border border-slate-200/90 space-y-3">
                               <div>
                                 <label className="block text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                                  <ImageIcon className="w-4 h-4 text-blue-600" />
+                                  <ImageIcon className="w-4 h-4 text-emerald-600" />
                                   <span>Business Photos — Gallery (Optional, up to 5)</span>
                                 </label>
                                 <p className="text-xs text-slate-500 mt-0.5">
@@ -305,8 +305,8 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                               )}
 
                               {(formData.gallery || []).length < 5 && (
-                                <label className="px-4 py-2.5 min-h-[44px] bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 font-bold text-xs rounded-xl cursor-pointer transition shadow-2xs inline-flex items-center gap-2 hover:border-blue-300">
-                                  <Upload className="w-3.5 h-3.5 text-blue-600" />
+                                <label className="px-4 py-2.5 min-h-[44px] bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs rounded-xl cursor-pointer transition shadow-2xs inline-flex items-center gap-2 hover:border-emerald-300">
+                                  <Upload className="w-3.5 h-3.5 text-emerald-600" />
                                   <span>{(formData.gallery || []).length === 0 ? 'Add Photos (PNG, JPG, WebP — max 10MB each)' : `Add More Photos (${5 - (formData.gallery || []).length} left)`}</span>
                                   <input
                                     type="file"

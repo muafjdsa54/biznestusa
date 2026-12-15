@@ -8,7 +8,8 @@ import { Mail, Lock, User, ShieldCheck, ArrowRight, CheckCircle2, AlertCircle, E
 import { toast } from 'sonner'
 import { auth } from '@/lib/firebase'
 import { createUserWithEmailAndPassword, updateProfile, sendEmailVerification, signOut } from 'firebase/auth'
-import { isValidPersonName, validatePersonName, filterPersonNameInput, isValidUsPhone, validateUsPhone, formatUsPhone, isValidEmail } from '@/lib/validation'
+import { isValidPersonName, validatePersonName, filterPersonNameInput, isValidUsPhone, validateUsPhone, formatUsPhone, isValidEmail, isValidPassword } from '@/lib/validation'
+import PasswordChecklist from '@/components/password-checklist'
 import { Phone } from 'lucide-react'
 import { EMAIL_VERIFICATION_REQUIRED } from '@/lib/feature-flags'
 
@@ -56,8 +57,8 @@ export default function ProfessionalRegisterPage() {
       return
     }
 
-    if (password.length < 6) {
-      setErrorMsg('Password must be at least 6 characters long.')
+    if (!isValidPassword(password)) {
+      setErrorMsg('Password must be at least 8 characters with uppercase, lowercase, number and symbol.')
       return
     }
 
@@ -110,7 +111,7 @@ export default function ProfessionalRegisterPage() {
       <main className="bg-[#F8FAFC] text-slate-800 font-sans min-h-screen py-16 px-4 flex items-center justify-center">
         <div className="max-w-md w-full bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-xl space-y-6">
           <div className="text-center space-y-2">
-            <div className="inline-flex p-3.5 rounded-2xl bg-blue-50 text-blue-600 shadow-inner">
+            <div className="inline-flex p-3.5 rounded-2xl bg-emerald-50 text-emerald-600 shadow-inner">
               <User className="w-8 h-8" />
             </div>
             <h1 className="text-2xl font-extrabold text-slate-900">Create Your Professional Account</h1>
@@ -133,7 +134,7 @@ export default function ProfessionalRegisterPage() {
                 We sent a verification link to <strong>{email.trim()}</strong>. Click the link in that email, then sign in to set up your professional profile.
                 {verificationFailed && ' The verification email could not be sent — you can request a new one from the sign-in page.'}
               </p>
-              <Link href="/login?role=professional" className="inline-block px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl">
+              <Link href="/login?role=professional" className="inline-block px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl">
                 Go to Sign In
               </Link>
             </div>
@@ -155,7 +156,7 @@ export default function ProfessionalRegisterPage() {
                   }}
                   placeholder="e.g. David Miller"
                   className={`w-full pl-10 pr-4 py-3 bg-slate-50 border rounded-xl text-sm focus:outline-none ${
-                    fullNameError ? 'border-red-500 bg-red-50/20' : 'border-slate-200 focus:border-blue-600'
+                    fullNameError ? 'border-red-500 bg-red-50/20' : 'border-slate-200 focus:border-emerald-600'
                   }`}
                 />
               </div>
@@ -176,7 +177,7 @@ export default function ProfessionalRegisterPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="e.g. david@example.com"
-                  className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-600"
+                  className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-600"
                 />
               </div>
             </div>
@@ -196,7 +197,7 @@ export default function ProfessionalRegisterPage() {
                   }}
                   placeholder="+1 (555) 234-5678"
                   className={`w-full pl-10 pr-4 py-3 bg-slate-50 border rounded-xl text-sm focus:outline-none ${
-                    phoneError ? 'border-red-500 bg-red-50/20' : 'border-slate-200 focus:border-blue-600'
+                    phoneError ? 'border-red-500 bg-red-50/20' : 'border-slate-200 focus:border-emerald-600'
                   }`}
                 />
               </div>
@@ -216,8 +217,8 @@ export default function ProfessionalRegisterPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="At least 6 characters"
-                  className="w-full pl-10 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-600"
+                  placeholder="Create a strong password"
+                  className="w-full pl-10 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-600"
                 />
                 <button
                   type="button"
@@ -228,6 +229,7 @@ export default function ProfessionalRegisterPage() {
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
+              <PasswordChecklist password={password} />
             </div>
 
             <div>
@@ -240,7 +242,7 @@ export default function ProfessionalRegisterPage() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Repeat your password"
-                  className="w-full pl-10 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-600"
+                  className="w-full pl-10 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-600"
                 />
                 <button
                   type="button"
@@ -255,8 +257,8 @@ export default function ProfessionalRegisterPage() {
 
             <button
               type="submit"
-              disabled={isLoading}
-              className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              disabled={isLoading || !isValidPassword(password) || password !== confirmPassword}
+              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <span>{isLoading ? 'Creating Account...' : 'Create Account'}</span>
               <ArrowRight className="w-4 h-4" />
@@ -267,7 +269,7 @@ export default function ProfessionalRegisterPage() {
           <div className="pt-4 border-t border-slate-100 text-center space-y-3">
             <p className="text-xs text-slate-500">
               Already have an account?{' '}
-              <Link href="/login?role=professional" className="text-blue-600 font-bold hover:underline">
+              <Link href="/login?role=professional" className="text-emerald-600 font-bold hover:underline">
                 Login Here
               </Link>
             </p>

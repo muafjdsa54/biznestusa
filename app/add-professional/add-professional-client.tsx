@@ -526,7 +526,7 @@ export default function AddProfessionalClient() {
       <section className="bg-[#0F172A] text-white pt-10 pb-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
         <div className="max-w-4xl mx-auto space-y-4 text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold border border-blue-500/30">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">
               <User className="w-3.5 h-3.5" />
               <span>Personal Professional Profile</span>
             </span>
@@ -545,7 +545,7 @@ export default function AddProfessionalClient() {
           {/* Mode switch helper banner */}
           <div className="pt-2 flex items-center justify-between p-3 rounded-2xl bg-slate-800/80 border border-slate-700/60 text-xs">
             <span className="text-slate-300 font-medium">Registering a Store, Shop, or Business Company instead?</span>
-            <Link href="/add-business" className="text-blue-400 hover:text-blue-300 font-bold underline flex items-center gap-1 shrink-0">
+            <Link href="/add-business" className="text-emerald-400 hover:text-emerald-300 font-bold underline flex items-center gap-1 shrink-0">
               <Building2 className="w-3.5 h-3.5" />
               <span>Go to Business Registration</span>
             </Link>
@@ -584,7 +584,7 @@ export default function AddProfessionalClient() {
                 <Link
                   href={`/professionals/${submittedUsername}`}
                   target="_blank"
-                  className="font-mono text-blue-600 hover:text-blue-800 font-bold underline flex items-center gap-1"
+                  className="font-mono text-emerald-600 hover:text-emerald-800 font-bold underline flex items-center gap-1"
                 >
                   <span>/professionals/{submittedUsername}</span>
                   <ExternalLink className="w-3 h-3" />
@@ -607,7 +607,7 @@ export default function AddProfessionalClient() {
             <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/professionals"
-                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Eye className="w-4 h-4" />
                 <span>Browse Professional Directory</span>
@@ -629,8 +629,8 @@ export default function AddProfessionalClient() {
                 <p className="font-extrabold">Sign in to submit your profile</p>
                 <p className="text-amber-800 leading-relaxed">Submitting requires a signed-in account with a verified email. Your profile is reviewed before it goes public.</p>
                 <p className="pt-1">
-                  <Link href="/login?role=professional" className="font-bold text-blue-700 underline mr-3">Log in</Link>
-                  <Link href="/register" className="font-bold text-blue-700 underline">Create an account</Link>
+                  <Link href="/login?role=professional" className="font-bold text-emerald-700 underline mr-3">Log in</Link>
+                  <Link href="/register" className="font-bold text-emerald-700 underline">Create an account</Link>
                 </p>
               </div>
             )}
@@ -638,7 +638,7 @@ export default function AddProfessionalClient() {
               <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-1">
                 <p className="font-extrabold">Verify your email to submit</p>
                 <p className="text-amber-800 leading-relaxed">We sent a verification link to {authUser.email}. Your profile can only be submitted after you verify.</p>
-                <button type="button" onClick={handleResendVerification} disabled={resendingVerification} className="font-bold text-blue-700 underline disabled:opacity-50 cursor-pointer">
+                <button type="button" onClick={handleResendVerification} disabled={resendingVerification} className="font-bold text-emerald-700 underline disabled:opacity-50 cursor-pointer">
                   {resendingVerification ? 'Sending…' : 'Resend verification email'}
                 </button>
               </div>
@@ -657,9 +657,9 @@ export default function AddProfessionalClient() {
                   onClick={() => s.num < currentStep && setCurrentStep(s.num)}
                   className={`py-3 px-1 min-h-[44px] rounded-xl transition-all font-bold ${
                     currentStep === s.num
-                      ? 'bg-blue-600 text-white shadow-md'
+                      ? 'bg-emerald-600 text-white shadow-md'
                       : currentStep > s.num
-                      ? 'bg-blue-50 text-blue-700 cursor-pointer'
+                      ? 'bg-emerald-50 text-emerald-700 cursor-pointer'
                       : 'bg-slate-50 text-slate-400'
                   }`}
                 >
@@ -700,7 +700,7 @@ export default function AddProfessionalClient() {
                         value={formData.fullName}
                         onChange={(e) => setFormData(p => ({ ...p, fullName: filterPersonNameInput(e.target.value) }))}
                         placeholder="e.g. Jordan Lee"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.fullName ? (
                         <p className="text-red-500 text-xs mt-1">{errors.fullName}</p>
@@ -717,7 +717,7 @@ export default function AddProfessionalClient() {
                         value={formData.title}
                         onChange={(e) => setFormData(p => ({ ...p, title: e.target.value }))}
                         placeholder="e.g. Frontend Developer, Consultant Dermatologist, Electrician"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title}</p>}
                     </div>
@@ -739,12 +739,12 @@ export default function AddProfessionalClient() {
                             onClick={() => setFormData(p => ({ ...p, gender: g.val }))}
                             className={`py-3 px-3 min-h-[44px] rounded-xl border text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                               formData.gender === g.val
-                                ? 'bg-blue-50 border-blue-500 text-blue-700 ring-2 ring-blue-500/20 shadow-xs'
+                                ? 'bg-emerald-50 border-emerald-500 text-emerald-700 ring-2 ring-emerald-500/20 shadow-xs'
                                 : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
                             }`}
                           >
                             <span>{g.label}</span>
-                            {formData.gender === g.val && <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />}
+                            {formData.gender === g.val && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />}
                           </button>
                         ))}
                       </div>
@@ -760,7 +760,7 @@ export default function AddProfessionalClient() {
                         max="50"
                         value={formData.experienceYears}
                         onChange={(e) => setFormData(p => ({ ...p, experienceYears: e.target.value }))}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
                   </div>
@@ -788,7 +788,7 @@ export default function AddProfessionalClient() {
                           type="button"
                           onClick={() => setAvatarMode('link')}
                           className={`px-3 py-2.5 rounded-lg transition-all cursor-pointer ${
-                            avatarMode === 'link' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                            avatarMode === 'link' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
                           }`}
                         >
                           🔗 Google Drive / Link (Recommended)
@@ -797,7 +797,7 @@ export default function AddProfessionalClient() {
                           type="button"
                           onClick={() => setAvatarMode('upload')}
                           className={`px-3 py-2.5 rounded-lg transition-all cursor-pointer ${
-                            avatarMode === 'upload' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                            avatarMode === 'upload' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'
                           }`}
                         >
                           📁 Upload (&lt; 200 KB)
@@ -847,10 +847,10 @@ export default function AddProfessionalClient() {
                               value={avatarLink}
                               onChange={(e) => handleAvatarLinkChange(e.target.value)}
                               placeholder="Paste Google Drive link or direct Image URL (e.g. https://drive.google.com/file/d/...)"
-                              className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                              className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                             />
                             <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                              <Sparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                              <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                               <span>
                                 <strong>Recommended:</strong> Google Drive link (make sure file sharing is set to <em>&quot;Anyone with the link can view&quot;</em>).
                               </span>
@@ -859,7 +859,7 @@ export default function AddProfessionalClient() {
                         ) : (
                           <div className="space-y-1.5">
                             <div className="flex items-center gap-2">
-                              <label className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-white border border-dashed border-slate-300 hover:border-blue-500 rounded-xl cursor-pointer transition-colors text-slate-600 hover:text-blue-600 font-semibold text-xs shadow-2xs">
+                              <label className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-white border border-dashed border-slate-300 hover:border-emerald-500 rounded-xl cursor-pointer transition-colors text-slate-600 hover:text-emerald-600 font-semibold text-xs shadow-2xs">
                                 <Upload className="w-4 h-4" />
                                 <span>Choose Image File (Strictly Max 200 KB)</span>
                                 <input
@@ -876,7 +876,7 @@ export default function AddProfessionalClient() {
                                 href="https://mb2kb.com/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-blue-600 hover:text-blue-800 font-bold underline inline-flex items-center gap-1"
+                                className="text-emerald-600 hover:text-emerald-800 font-bold underline inline-flex items-center gap-1"
                               >
                                 <span>Reduce image size at MB2KB.com ↗</span>
                               </a>
@@ -896,7 +896,7 @@ export default function AddProfessionalClient() {
                                 href="https://mb2kb.com/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="px-3 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl inline-flex items-center gap-1.5 shadow-xs transition-colors"
+                                className="px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl inline-flex items-center gap-1.5 shadow-xs transition-colors"
                               >
                                 <span>Reduce Size at MB2KB.com</span>
                                 <ExternalLink className="w-3 h-3" />
@@ -909,8 +909,8 @@ export default function AddProfessionalClient() {
                     </div>
 
                     {/* HR Recruiter Tip Banner */}
-                    <div className="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/60 flex items-start gap-2 text-xs text-slate-600">
-                      <Award className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                    <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/60 flex items-start gap-2 text-xs text-slate-600">
+                      <Award className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <span>
                         <strong>HR &amp; Client Hiring Tip:</strong> Profiles with clear, well-lit professional headshots make a stronger first impression on companies across the United States.
                       </span>
@@ -923,7 +923,7 @@ export default function AddProfessionalClient() {
                       <select
                         value={formData.profession}
                         onChange={(e) => setFormData(p => ({ ...p, profession: e.target.value }))}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       >
                         <option value="">Select your profession</option>
                         {POPULAR_PROFESSIONS.map(prof => (
@@ -939,7 +939,7 @@ export default function AddProfessionalClient() {
                         value={formData.specialization}
                         onChange={(e) => setFormData(p => ({ ...p, specialization: e.target.value }))}
                         placeholder="e.g. Dermatology, Full Stack Web, Solar Wiring"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
                   </div>
@@ -952,7 +952,7 @@ export default function AddProfessionalClient() {
                         value={formData.currentCompany}
                         onChange={(e) => setFormData(p => ({ ...p, currentCompany: e.target.value }))}
                         placeholder="e.g. Self-Employed or Tech Firm"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
 
@@ -961,7 +961,7 @@ export default function AddProfessionalClient() {
                       <select
                         value={formData.availability}
                         onChange={(e) => setFormData(p => ({ ...p, availability: e.target.value }))}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       >
                         <option value="">Select your availability</option>
                         {AVAILABILITY_OPTIONS.map(opt => (
@@ -979,7 +979,7 @@ export default function AddProfessionalClient() {
                       value={formData.shortBio}
                       onChange={(e) => setFormData(p => ({ ...p, shortBio: e.target.value }))}
                       placeholder="Briefly describe your expertise, key skills, and what you offer to clients or employers..."
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                     />
                     {errors.shortBio && <p className="text-red-500 text-xs mt-1">{errors.shortBio}</p>}
                   </div>
@@ -991,7 +991,7 @@ export default function AddProfessionalClient() {
                       value={formData.about}
                       onChange={(e) => setFormData(p => ({ ...p, about: e.target.value }))}
                       placeholder="Write your detailed background, career history, approach to work, major accomplishments, and mission..."
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
                 </div>
@@ -1001,7 +1001,7 @@ export default function AddProfessionalClient() {
               {currentStep === 2 && (
                 <div className="space-y-6 animate-in fade-in-50">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200 mb-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200 mb-2">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>{formData.profession} Specific Fields</span>
                     </span>
@@ -1011,9 +1011,9 @@ export default function AddProfessionalClient() {
 
                   {/* Doctor Template */}
                   {formData.profession.toLowerCase().includes('doctor') || formData.profession.toLowerCase().includes('dentist') ? (
-                    <div className="p-5 bg-blue-50/60 rounded-2xl border border-blue-200 space-y-4">
-                      <div className="flex items-center gap-2 text-blue-900 font-extrabold text-sm">
-                        <Stethoscope className="w-5 h-5 text-blue-600" />
+                    <div className="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-200 space-y-4">
+                      <div className="flex items-center gap-2 text-emerald-900 font-extrabold text-sm">
+                        <Stethoscope className="w-5 h-5 text-emerald-600" />
                         <span>Medical Doctor & Healthcare Credentials</span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1256,12 +1256,12 @@ export default function AddProfessionalClient() {
                         onChange={(e) => setSkillInput(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addSkill())}
                         placeholder="Type a skill and press Enter (e.g. Next.js, Clinical Dermatology, Solar Wiring)..."
-                        className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       <button
                         type="button"
                         onClick={addSkill}
-                        className="px-4 py-3 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700"
+                        className="px-4 py-3 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700"
                       >
                         Add Skill
                       </button>
@@ -1270,7 +1270,7 @@ export default function AddProfessionalClient() {
 
                     <div className="flex flex-wrap gap-2 pt-1">
                       {formData.skills.map((s) => (
-                        <span key={s} className="px-3 py-1 bg-blue-50 text-blue-800 rounded-lg border border-blue-200 text-xs font-semibold flex items-center gap-1.5">
+                        <span key={s} className="px-3 py-1 bg-emerald-50 text-emerald-800 rounded-lg border border-emerald-200 text-xs font-semibold flex items-center gap-1.5">
                           <span>{s}</span>
                           <button type="button" onClick={() => removeSkill(s)} className="hover:text-red-600 cursor-pointer">✕</button>
                         </span>
@@ -1282,7 +1282,7 @@ export default function AddProfessionalClient() {
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
                       <h3 className="font-extrabold text-slate-900 text-sm">Education & Degrees</h3>
-                      <button type="button" onClick={addEdu} className="text-xs text-blue-600 font-bold flex items-center gap-1">
+                      <button type="button" onClick={addEdu} className="text-xs text-emerald-600 font-bold flex items-center gap-1">
                         <Plus className="w-3.5 h-3.5" /> Add Degree
                       </button>
                     </div>
@@ -1351,7 +1351,7 @@ export default function AddProfessionalClient() {
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
                       <h3 className="font-extrabold text-slate-900 text-sm">Certifications & Licenses</h3>
-                      <button type="button" onClick={addCert} className="text-xs text-blue-600 font-bold flex items-center gap-1">
+                      <button type="button" onClick={addCert} className="text-xs text-emerald-600 font-bold flex items-center gap-1">
                         <Plus className="w-3.5 h-3.5" /> Add Certification
                       </button>
                     </div>
@@ -1442,7 +1442,7 @@ export default function AddProfessionalClient() {
                         }}
                         placeholder={formData.province ? 'Search city in selected state...' : 'Select a state first'}
                         disabled={!formData.province}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city}</p>}
                       {citiesLoading && formData.province && (
@@ -1461,7 +1461,7 @@ export default function AddProfessionalClient() {
                                 setFormData(p => ({ ...p, city: c }))
                                 setIsCityDropdownOpen(false)
                               }}
-                              className="px-3 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer"
+                              className="px-3 py-2 text-xs text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer"
                             >
                               {c}
                             </div>
@@ -1475,7 +1475,7 @@ export default function AddProfessionalClient() {
                       <select
                         value={formData.province}
                         onChange={(e) => setFormData(p => ({ ...p, province: e.target.value, city: '' }))}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       >
                         <option value="">Select a state</option>
                         {(geoStates ? geoStates.map(s => s.name) : US_STATES).map(state => <option key={state} value={state}>{state}</option>)}
@@ -1502,7 +1502,7 @@ export default function AddProfessionalClient() {
                         value={formData.email}
                         onChange={(e) => setFormData(p => ({ ...p, email: e.target.value }))}
                         placeholder="you@domain.com"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
                     </div>
@@ -1516,7 +1516,7 @@ export default function AddProfessionalClient() {
                         value={formData.phone}
                         onChange={(e) => setFormData(p => ({ ...p, phone: formatUsPhone(e.target.value) }))}
                         placeholder="+1 (555) 123-4567"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.phone ? (
                         <p className="text-red-500 text-xs mt-1">{errors.phone}</p>
@@ -1533,7 +1533,7 @@ export default function AddProfessionalClient() {
                         value={formData.whatsapp}
                         onChange={(e) => setFormData(p => ({ ...p, whatsapp: formatUsPhone(e.target.value) }))}
                         placeholder="+1 (555) 123-4567"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.whatsapp ? (
                         <p className="text-red-500 text-xs mt-1">{errors.whatsapp}</p>
@@ -1550,8 +1550,8 @@ export default function AddProfessionalClient() {
                       <p className="font-extrabold text-xs text-amber-900">Sign in to submit your profile</p>
                       <p className="text-xs text-amber-800 leading-relaxed">You need a signed-in account with a verified email to submit. Your profile will be reviewed before it goes public.</p>
                       <div className="flex gap-3 pt-1">
-                        <Link href="/login?role=professional" className="text-xs font-bold text-blue-700 underline">Log in</Link>
-                        <Link href="/register" className="text-xs font-bold text-blue-700 underline">Create an account</Link>
+                        <Link href="/login?role=professional" className="text-xs font-bold text-emerald-700 underline">Log in</Link>
+                        <Link href="/register" className="text-xs font-bold text-emerald-700 underline">Create an account</Link>
                       </div>
                     </div>
                   )}
@@ -1559,7 +1559,7 @@ export default function AddProfessionalClient() {
                     <div className="p-4 bg-amber-50 border border-amber-200 rounded-2xl space-y-2">
                       <p className="font-extrabold text-xs text-amber-900">Verify your email to submit</p>
                       <p className="text-xs text-amber-800 leading-relaxed">We sent a verification link to {authUser.email}. Your profile can only be submitted after you verify.</p>
-                      <button type="button" onClick={handleResendVerification} disabled={resendingVerification} className="text-xs font-bold text-blue-700 underline disabled:opacity-50 cursor-pointer">
+                      <button type="button" onClick={handleResendVerification} disabled={resendingVerification} className="text-xs font-bold text-emerald-700 underline disabled:opacity-50 cursor-pointer">
                         {resendingVerification ? 'Sending…' : 'Resend verification email'}
                       </button>
                     </div>
@@ -1578,7 +1578,7 @@ export default function AddProfessionalClient() {
                         value={formData.website}
                         onChange={(e) => setFormData(p => ({ ...p, website: e.target.value }))}
                         placeholder="https://yourname.com"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
 
@@ -1589,7 +1589,7 @@ export default function AddProfessionalClient() {
                         value={formData.resumeUrl}
                         onChange={(e) => setFormData(p => ({ ...p, resumeUrl: e.target.value }))}
                         placeholder="https://drive.google.com/file/..."
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
                   </div>
@@ -1612,8 +1612,8 @@ export default function AddProfessionalClient() {
                   </div>
 
                   {/* Optional Notice Banner */}
-                  <div className="p-3.5 bg-blue-50/70 border border-blue-200/80 rounded-2xl flex items-center gap-2.5 text-xs text-blue-900">
-                    <Sparkles className="w-4 h-4 text-blue-600 shrink-0" />
+                  <div className="p-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl flex items-center gap-2.5 text-xs text-emerald-900">
+                    <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>
                       <strong>No links? No problem!</strong> You can leave all fields blank and click <strong>&quot;Submit Profile for Verification&quot;</strong> below.
                     </span>
@@ -1633,7 +1633,7 @@ export default function AddProfessionalClient() {
                       value={formData.linkedin}
                       onChange={(e) => setFormData(p => ({ ...p, linkedin: e.target.value }))}
                       placeholder="https://linkedin.com/in/yourusername"
-                      className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 font-medium"
+                      className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 font-medium"
                     />
                   </div>
 
@@ -1755,7 +1755,7 @@ export default function AddProfessionalClient() {
                       <div className="space-y-1 pt-1">
                         {formData.customSocialLinks.map((link, idx) => (
                           <div key={idx} className="flex justify-between items-center p-2 bg-slate-100 rounded-lg text-xs">
-                            <span className="font-bold text-slate-800">{link.name}: <a href={link.url} target="_blank" className="text-blue-600 underline font-normal">{link.url}</a></span>
+                            <span className="font-bold text-slate-800">{link.name}: <a href={link.url} target="_blank" className="text-emerald-600 underline font-normal">{link.url}</a></span>
                             <button type="button" onClick={() => removeCustomSocialLink(idx)} className="text-red-600 hover:underline">Remove</button>
                           </div>
                         ))}
@@ -1785,7 +1785,7 @@ export default function AddProfessionalClient() {
                   <button
                     type="button"
                     onClick={handleNextStep}
-                    className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md shadow-blue-600/20 cursor-pointer"
+                    className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md shadow-emerald-600/20 cursor-pointer"
                   >
                     <span>Continue to Step {currentStep + 1}</span>
                     <ArrowRight className="w-4 h-4" />

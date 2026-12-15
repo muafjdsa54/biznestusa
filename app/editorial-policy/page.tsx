@@ -97,7 +97,7 @@ export default function EditorialPolicyPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-slate-900">5. Corrections Policy &amp; Public Accountability</h2>
               <p>
-                We are committed to correcting factual errors swiftly and transparently. If a business profile contains obsolete contact information, or an editorial article contains an inaccurate statutory citation, readers and business representatives may submit a correction request through our <a href="/contact" className="text-blue-600 underline">Contact Desk</a> or by emailing <a href="mailto:editor@biznestusa.com" className="text-blue-600 underline">editor@biznestusa.com</a>.
+                We are committed to correcting factual errors swiftly and transparently. If a business profile contains obsolete contact information, or an editorial article contains an inaccurate statutory citation, readers and business representatives may submit a correction request through our <a href="/contact" className="text-emerald-600 underline">Contact Desk</a> or by emailing <a href="mailto:editor@biznestusa.com" className="text-emerald-600 underline">editor@biznestusa.com</a>.
               </p>
               <p>
                 Confirmed errors are corrected within 24 to 48 hours, accompanied by a public correction note on significant updates.

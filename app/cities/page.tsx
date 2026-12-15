@@ -24,7 +24,7 @@ export default function CitiesIndexPage() {
 
       <section className="bg-white border-b border-slate-200 py-12 px-4 sm:px-6 lg:px-8 text-center">
         <div className="max-w-3xl mx-auto space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-100">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-100">
             <MapPin className="w-3.5 h-3.5" />
             <span>United States Geographic Directory</span>
           </span>
@@ -40,7 +40,7 @@ export default function CitiesIndexPage() {
         {/* Top Metropolitan Hubs */}
         <div className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
-            <MapPin className="w-5 h-5 text-blue-600" />
+            <MapPin className="w-5 h-5 text-emerald-600" />
             <span>Top Metropolitan Hubs</span>
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -50,10 +50,10 @@ export default function CitiesIndexPage() {
                 href={`/city/${city.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                 className="bg-white rounded-xl p-4 border border-slate-200 shadow-xs hover:border-slate-300 transition-all text-center space-y-2 group"
               >
-                <div className="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mx-auto group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                   <Building2 className="w-4 h-4" />
                 </div>
-                <h3 className="font-bold text-slate-900 text-xs sm:text-sm group-hover:text-blue-600 transition-colors truncate">
+                <h3 className="font-bold text-slate-900 text-xs sm:text-sm group-hover:text-emerald-600 transition-colors truncate">
                   {city}
                 </h3>
                 <span className="text-[11px] font-medium text-emerald-600 block">Explore city &rarr;</span>
@@ -65,7 +65,7 @@ export default function CitiesIndexPage() {
         {/* Directory by All 50 US States */}
         <div className="space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
-            <Building2 className="w-5 h-5 text-indigo-600" />
+            <Building2 className="w-5 h-5 text-emerald-600" />
             <span>Directory by US State</span>
           </h2>
           
@@ -78,7 +78,7 @@ export default function CitiesIndexPage() {
                     <h3 className="font-bold text-slate-900 text-sm">{state}</h3>
                     <Link
                       href={`/search?location=${encodeURIComponent(state)}`}
-                      className="text-xs text-blue-600 hover:underline font-medium"
+                      className="text-xs text-emerald-600 hover:underline font-medium"
                     >
                       View All
                     </Link>

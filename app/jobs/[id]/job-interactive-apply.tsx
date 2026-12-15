@@ -231,7 +231,7 @@ export default function JobInteractiveApply({
               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
                       <ExternalLink className="w-4 h-4" />
                     </div>
                     <div>
@@ -243,7 +243,7 @@ export default function JobInteractiveApply({
                     href={applicationWebsite}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Go to Website</span>
                     <ExternalLink className="w-3 h-3" />
@@ -414,12 +414,12 @@ export default function JobInteractiveApply({
 
                   {/* CASE 2: REGISTERED BUT UNVERIFIED */}
                   {profileUnverified && (
-                    <div className="p-4 bg-blue-50 rounded-2xl border border-blue-200 text-xs space-y-3 animate-in fade-in-50">
-                      <div className="flex items-start gap-2.5 text-blue-900">
-                        <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                    <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs space-y-3 animate-in fade-in-50">
+                      <div className="flex items-start gap-2.5 text-emerald-900">
+                        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                         <div>
                           <strong className="block font-bold">Profile Verification Required</strong>
-                          <p className="text-[11px] text-blue-800 mt-0.5 leading-relaxed">
+                          <p className="text-[11px] text-emerald-800 mt-0.5 leading-relaxed">
                             Your profile has been created, but it is not verified yet. Please verify your profile to activate verified job applications and send your credentials to hiring employers.
                           </p>
                         </div>
@@ -428,7 +428,7 @@ export default function JobInteractiveApply({
                       <div>
                         <Link
                           href="/dashboard/professional"
-                          className="w-full px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs transition-all"
+                          className="w-full px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs transition-all"
                         >
                           <ShieldCheck className="w-4 h-4" />
                           <span>Go to Professional Dashboard</span>

@@ -72,7 +72,7 @@ export default function ReportListingPage() {
 
               <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
                 <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
-                  <Phone className="w-4 h-4 text-blue-600" />
+                  <Phone className="w-4 h-4 text-emerald-600" />
                   <span>Disconnected or Wrong Telephone</span>
                 </div>
                 <p className="text-xs leading-relaxed text-slate-600">
@@ -116,7 +116,7 @@ export default function ReportListingPage() {
             <div className="pt-6 text-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-colors"
+                className="inline-flex items-center gap-2 px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-colors"
               >
                 <span>Submit Listing Correction Report</span>
               </Link>

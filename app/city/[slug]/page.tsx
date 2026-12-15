@@ -275,20 +275,20 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
       <section className="bg-white text-slate-900 py-10 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
         <div className="max-w-7xl mx-auto space-y-3">
           <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex items-center flex-wrap gap-1.5">
-            <Link href="/" className="hover:text-blue-600 underline">Home</Link>
+            <Link href="/" className="hover:text-emerald-600 underline">Home</Link>
             <span>/</span>
-            <Link href="/cities" className="hover:text-blue-600 underline">Locations</Link>
+            <Link href="/cities" className="hover:text-emerald-600 underline">Locations</Link>
             <span>/</span>
             <span className="text-slate-800 font-medium">{cityName}</span>
           </nav>
           
-          <Link href="/cities" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-600 transition-colors">
+          <Link href="/cities" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-emerald-600 transition-colors">
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>All US Locations</span>
           </Link>
 
           <div className="flex items-center gap-3.5 pt-1">
-            <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
               <MapPin className="w-5 h-5" />
             </div>
             <div>
@@ -319,7 +319,7 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
             <p className="text-xs text-slate-600 leading-relaxed">{seoCopy.guidance}</p>
             <nav aria-label="Related BizNest USA guides" className="flex flex-wrap gap-2">
               {seoCopy.links.map((link) => (
-                <Link key={link.href} href={link.href} className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100">
+                <Link key={link.href} href={link.href} className="rounded-lg bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-100">
                   {link.label}
                 </Link>
               ))}
@@ -332,7 +332,7 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
           <section className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-4 shadow-xs">
             <div className="flex justify-between items-center">
               <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-blue-600" />
+                <Building2 className="w-4 h-4 text-emerald-600" />
                 <span>Popular Categories in {cityName}</span>
               </h2>
               <span className="text-xs text-slate-500">{activeCategories.length} Active Categories</span>
@@ -342,7 +342,7 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
                 <Link
                   key={cat.categorySlug}
                   href={`/category/${cat.categorySlug}/${citySlug}`}
-                  className="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:bg-blue-50 hover:border-blue-200 hover:text-blue-700 transition-all flex items-center justify-between text-xs font-bold text-slate-800"
+                  className="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-700 transition-all flex items-center justify-between text-xs font-bold text-slate-800"
                 >
                   <span>{cat.categoryName}</span>
                   <span className="text-[11px] text-slate-400 bg-white px-2 py-0.5 rounded-md border">
@@ -358,10 +358,10 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
         <div className="space-y-4">
           <div className="flex justify-between items-center">
             <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-blue-600" />
+              <Building2 className="w-5 h-5 text-emerald-600" />
               <span>Businesses in {cityName} ({cityBusinesses.length})</span>
             </h2>
-            <Link href={`/search?city=${encodeURIComponent(cityName)}`} className="text-xs font-bold text-blue-600 hover:underline">
+            <Link href={`/search?city=${encodeURIComponent(cityName)}`} className="text-xs font-bold text-emerald-600 hover:underline">
               Advanced Search in {cityName} &rarr;
             </Link>
           </div>
@@ -395,7 +395,7 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
               {cityJobs.map((job) => (
                 <div key={job.id} className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row justify-between sm:items-center gap-3">
                   <div>
-                    <Link href={getPublicJobPath(job)} className="font-bold text-slate-900 text-base hover:text-blue-600 transition-colors">
+                    <Link href={getPublicJobPath(job)} className="font-bold text-slate-900 text-base hover:text-emerald-600 transition-colors">
                       {job.title}
                     </Link>
                     <p className="text-xs text-slate-500 mt-0.5">{job.company} • {job.salary} • {job.type}</p>
@@ -417,7 +417,7 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
         {cityPros.length > 0 && (
           <div className="space-y-4">
             <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-              <Users className="w-5 h-5 text-indigo-600" />
+              <Users className="w-5 h-5 text-emerald-600" />
               <span>Professionals in {cityName} ({cityPros.length})</span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -434,7 +434,7 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
                     <div>
                       <Link
                         href={`/professionals/${pro.username || pro.slug}`}
-                        className="font-bold text-slate-900 text-sm hover:text-blue-600 transition-colors flex items-center gap-1"
+                        className="font-bold text-slate-900 text-sm hover:text-emerald-600 transition-colors flex items-center gap-1"
                       >
                         <span>{pro.name}</span>
                         {pro.verified && <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />}
@@ -444,7 +444,7 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
                   </div>
                   <Link
                     href={`/professionals/${pro.username || pro.slug}`}
-                    className="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
+                    className="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
                   >
                     <span>Profile</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -458,7 +458,7 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
         {/* Local Economic & Business Ecosystem Overview */}
         <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-6 shadow-xs">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 inline-block">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 inline-block">
               City Business Ecosystem
             </span>
             <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
@@ -471,7 +471,7 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-              <div className="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
                 <BadgeCheck className="w-4 h-4" />
               </div>
               <h3 className="text-sm font-bold text-slate-900">Local Licensing Boards</h3>
@@ -506,7 +506,7 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
         <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-5 shadow-xs">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-blue-600" />
+              <HelpCircle className="w-5 h-5 text-emerald-600" />
               <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
                 Frequently Asked Questions about {cityName} Businesses
               </h2>
@@ -550,19 +550,19 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
         <div className="flex flex-wrap gap-3 pt-4 justify-center text-xs">
           <Link
             href="/cities"
-            className="px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+            className="px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
           >
             ← View All US Cities
           </Link>
           <Link
             href="/categories"
-            className="px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+            className="px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
           >
             Browse Business Categories
           </Link>
           <Link
             href="/jobs"
-            className="px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+            className="px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
           >
             Find Jobs in the USA
           </Link>

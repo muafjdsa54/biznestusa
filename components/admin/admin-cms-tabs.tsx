@@ -268,7 +268,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
   if (loading) {
     return (
       <div className="bg-white rounded-3xl p-12 text-center border border-slate-200 shadow-xs space-y-3">
-        <RefreshCw className="w-6 h-6 animate-spin text-blue-600 mx-auto" />
+        <RefreshCw className="w-6 h-6 animate-spin text-emerald-600 mx-auto" />
         <p className="text-xs font-bold text-slate-600">Loading {activeTab} from database...</p>
       </div>
     )
@@ -282,7 +282,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
             <div>
               <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-                <Tag className="w-5 h-5 text-blue-600" />
+                <Tag className="w-5 h-5 text-emerald-600" />
                 <span>Directory Categories ({categories.length})</span>
               </h2>
               <p className="text-xs text-slate-500 mt-1">
@@ -291,7 +291,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
             </div>
             <button
               onClick={() => handleOpenCategoryModal()}
-              className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
+              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add New Category</span>
@@ -306,7 +306,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
               >
                 <div className="space-y-2">
                   <div className="flex justify-between items-start">
-                    <span className="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-200">
+                    <span className="text-xs font-mono font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200">
                       /{cat.slug}
                     </span>
                     <div className="flex items-center gap-1">
@@ -354,7 +354,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                     href={`/category/${cat.slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-700 font-bold flex items-center gap-1 text-[11px]"
+                    className="text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1 text-[11px]"
                   >
                     <span>View Public Page</span>
                     <ExternalLink className="w-3 h-3" />
@@ -375,7 +375,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
             <div>
               <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-indigo-600" />
+                <MapPin className="w-5 h-5 text-emerald-600" />
                 <span>Metro &amp; City Hubs ({locations.length})</span>
               </h2>
               <p className="text-xs text-slate-500 mt-1">
@@ -384,7 +384,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
             </div>
             <button
               onClick={() => handleOpenLocationModal()}
-              className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
+              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add Metro City</span>
@@ -399,7 +399,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
               >
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-start">
-                    <span className="text-xs font-mono font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200">
+                    <span className="text-xs font-mono font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                       /city/{loc.slug}
                     </span>
                     <button
@@ -422,7 +422,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                     href={`/city/${loc.slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-indigo-600 hover:text-indigo-700 font-bold flex items-center gap-1 text-[11px]"
+                    className="text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1 text-[11px]"
                   >
                     <span>View City Directory</span>
                     <ExternalLink className="w-3 h-3" />
@@ -504,7 +504,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
           <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
             <div>
               <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-                <Settings className="w-5 h-5 text-blue-600" />
+                <Settings className="w-5 h-5 text-emerald-600" />
                 <span>General Platform Settings</span>
               </h2>
               <p className="text-xs text-slate-500 mt-1">
@@ -521,7 +521,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                     required
                     value={settings.siteName}
                     onChange={(e) => setSettings({ ...settings, siteName: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -532,7 +532,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                     required
                     value={settings.supportEmail}
                     onChange={(e) => setSettings({ ...settings, supportEmail: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
               </div>
@@ -544,7 +544,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                     type="text"
                     value={settings.supportPhone}
                     onChange={(e) => setSettings({ ...settings, supportPhone: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -554,7 +554,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                     type="text"
                     value={settings.officeAddress}
                     onChange={(e) => setSettings({ ...settings, officeAddress: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
               </div>
@@ -568,7 +568,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                       type="checkbox"
                       checked={settings.announcementEnabled}
                       onChange={(e) => setSettings({ ...settings, announcementEnabled: e.target.checked })}
-                      className="rounded text-blue-600 focus:ring-blue-500"
+                      className="rounded text-emerald-600 focus:ring-emerald-500"
                     />
                     <span>Enable Banner</span>
                   </label>
@@ -578,7 +578,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                   value={settings.announcementText}
                   onChange={(e) => setSettings({ ...settings, announcementText: e.target.value })}
                   placeholder="e.g. Listings start at $1 for US small businesses and independent contractors."
-                  className="w-full px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -590,7 +590,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                     type="text"
                     value={settings.defaultMetaTitle}
                     onChange={(e) => setSettings({ ...settings, defaultMetaTitle: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -600,7 +600,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                     rows={2}
                     value={settings.defaultMetaDescription}
                     onChange={(e) => setSettings({ ...settings, defaultMetaDescription: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
               </div>
@@ -609,7 +609,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                 <button
                   type="submit"
                   disabled={isSavingSettings}
-                  className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-md transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
                   <span>{isSavingSettings ? 'Saving to Database...' : 'Save Settings'}</span>
@@ -787,7 +787,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-xl shadow-xs"
+                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow-xs"
                 >
                   Save Category
                 </button>
@@ -881,7 +881,7 @@ export default function AdminCmsTabs({ activeTab }: AdminCmsTabsProps) {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl shadow-xs"
+                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow-xs"
                 >
                   Save Location
                 </button>

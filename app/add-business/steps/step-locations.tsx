@@ -43,7 +43,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                           <div className="space-y-6">
                             <div className="flex justify-between items-center border-b border-slate-100 pb-2">
                               <span className="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                                <MapPin className="w-4 h-4 text-blue-600" />
+                                <MapPin className="w-4 h-4 text-emerald-600" />
                                 Business Locations ({formData.locations.length} {formData.locations.length === 1 ? 'Location' : 'Locations'})
                               </span>
                               <span className="text-xs font-medium text-slate-500">
@@ -69,7 +69,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                   key={index}
                                   className={`p-5 rounded-2xl border transition-all space-y-4 ${
                                     loc.isPrimary 
-                                      ? 'bg-blue-50/40 border-blue-200 shadow-xs' 
+                                      ? 'bg-emerald-50/40 border-emerald-200 shadow-xs' 
                                       : 'bg-slate-50/60 border-slate-200'
                                   }`}
                                 >
@@ -82,14 +82,14 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                         Location {index + 1}
                                       </h4>
                                       {loc.isPrimary ? (
-                                        <span className="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-xs font-bold shadow-xs">
+                                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-xs">
                                           Primary Location
                                         </span>
                                       ) : (
                                         <button
                                           type="button"
                                           onClick={() => handleSetPrimaryLocation(index)}
-                                          className="text-xs text-blue-600 hover:text-blue-800 font-bold underline cursor-pointer"
+                                          className="text-xs text-emerald-600 hover:text-emerald-800 font-bold underline cursor-pointer"
                                         >
                                           Set as Primary
                                         </button>
@@ -133,7 +133,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                             })
                                           }
                                         }}
-                                        className={`w-full px-4 py-3 bg-white border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+                                        className={`w-full px-4 py-3 bg-white border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 ${
                                           errors[`location_${index}_state`] ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-slate-200'
                                         }`}
                                       >
@@ -158,7 +158,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                           onClick={() => toggleLocationCityDropdown(index)}
                                           disabled={!loc.state}
                                           aria-disabled={!loc.state}
-                                          className={`w-full px-4 py-3 bg-white border rounded-2xl text-sm flex items-center justify-between text-left focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition disabled:cursor-not-allowed disabled:bg-slate-50 ${
+                                          className={`w-full px-4 py-3 bg-white border rounded-2xl text-sm flex items-center justify-between text-left focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition disabled:cursor-not-allowed disabled:bg-slate-50 ${
                                             errors[`location_${index}_city`] ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-slate-200 hover:border-slate-300'
                                           }`}
                                         >
@@ -181,7 +181,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                                 value={loc.citySearchQuery || ''}
                                                 onChange={(e) => handleLocationCitySearch(index, e.target.value)}
                                                 placeholder="Search city..."
-                                                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                                className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                                                 autoFocus
                                               />
                                             </div>
@@ -194,11 +194,11 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                                     type="button"
                                                     onClick={() => handleLocationCitySelect(index, city)}
                                                     className={`w-full px-3 py-2 text-left text-xs rounded-xl flex items-center justify-between transition ${
-                                                      loc.city === city ? 'bg-blue-50 text-blue-700 font-bold' : 'hover:bg-slate-50 text-slate-700'
+                                                      loc.city === city ? 'bg-emerald-50 text-emerald-700 font-bold' : 'hover:bg-slate-50 text-slate-700'
                                                     }`}
                                                   >
                                                     <span>{city}</span>
-                                                    {loc.city === city && <Check className="w-3.5 h-3.5 text-blue-600" />}
+                                                    {loc.city === city && <Check className="w-3.5 h-3.5 text-emerald-600" />}
                                                   </button>
                                                 ))
                                               ) : (
@@ -210,7 +210,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                                       handleCustomCityNameChange(index, loc.citySearchQuery || '')
                                                       handleLocationOtherCitySelect(index)
                                                     }}
-                                                    className="min-h-[44px] px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                                                    className="min-h-[44px] px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
                                                   >
                                                     <Plus className="w-3.5 h-3.5" />
                                                     <span>Use &ldquo;{loc.citySearchQuery || 'Custom City'}&rdquo;</span>
@@ -225,14 +225,14 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                                 type="button"
                                                 onClick={() => handleLocationOtherCitySelect(index)}
                                                 className={`w-full px-3 py-2 text-left text-xs rounded-xl flex items-center justify-between transition font-bold cursor-pointer ${
-                                                  loc.isCustomCity ? 'bg-blue-100 text-blue-700' : 'text-blue-600 hover:bg-blue-50'
+                                                  loc.isCustomCity ? 'bg-emerald-100 text-emerald-700' : 'text-emerald-600 hover:bg-emerald-50'
                                                 }`}
                                               >
                                                 <span className="flex items-center gap-1.5">
                                                   <Plus className="w-3.5 h-3.5" />
                                                   <span>Other City (Not Listed)</span>
                                                 </span>
-                                                <span className="text-xs px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 font-semibold">
+                                                <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold">
                                                   Specify custom
                                                 </span>
                                               </button>
@@ -243,9 +243,9 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
 
                                       {/* Custom City Input when Other City is selected */}
                                       {loc.isCustomCity && (
-                                        <div className="mt-2.5 p-3 rounded-2xl bg-blue-50/70 border border-blue-200 animate-in fade-in-50 duration-200">
+                                        <div className="mt-2.5 p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 animate-in fade-in-50 duration-200">
                                           <div className="flex items-center justify-between mb-1">
-                                            <label className="block text-xs font-bold text-blue-900">
+                                            <label className="block text-xs font-bold text-emerald-900">
                                               Specify City Name *
                                             </label>
                                             <button
@@ -257,7 +257,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                                   return { ...prev, locations: updated }
                                                 })
                                               }}
-                                              className="text-xs text-blue-600 hover:underline font-semibold cursor-pointer"
+                                              className="text-xs text-emerald-600 hover:underline font-semibold cursor-pointer"
                                             >
                                               Back to list
                                             </button>
@@ -268,8 +268,8 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                             value={loc.customCityName || ''}
                                             onChange={(e) => handleCustomCityNameChange(index, e.target.value)}
                                             placeholder="Enter your city name (e.g. Arlington, Plano, Scottsdale)..."
-                                            className={`w-full px-3.5 py-2.5 bg-white border rounded-xl text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
-                                              errors[`location_${index}_city`] ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-blue-300'
+                                            className={`w-full px-3.5 py-2.5 bg-white border rounded-xl text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 ${
+                                              errors[`location_${index}_city`] ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-emerald-300'
                                             }`}
                                             autoFocus
                                           />
@@ -294,7 +294,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                         onChange={(e) => handleLocationAddressChange(index, e.target.value)}
                                         onKeyDown={(e) => handleAddressKeyDown(e, index)}
                                         placeholder="e.g. Suite 400, 1200 Broadway"
-                                        className={`w-full px-4 py-3 bg-white border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+                                        className={`w-full px-4 py-3 bg-white border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 ${
                                           errors[`location_${index}_address`] ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-slate-200'
                                         }`}
                                       />
@@ -318,7 +318,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                         maxLength={10}
                                         onChange={(e) => handleLocationZipChange(index, e.target.value)}
                                         placeholder="e.g. 90210"
-                                        className={`w-full px-4 py-3 bg-white border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+                                        className={`w-full px-4 py-3 bg-white border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 ${
                                           errors[`location_${index}_zip`] ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-slate-200'
                                         }`}
                                       />
@@ -336,9 +336,9 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                             <button
                               type="button"
                               onClick={handleAddLocation}
-                              className="w-full py-3 bg-blue-50/70 hover:bg-blue-100/70 text-blue-700 border-2 border-dashed border-blue-200 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                              className="w-full py-3 bg-emerald-50/70 hover:bg-emerald-100/70 text-emerald-700 border-2 border-dashed border-emerald-200 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                             >
-                              <MapPin className="w-4 h-4 text-blue-600" />
+                              <MapPin className="w-4 h-4 text-emerald-600" />
                               <span>+ Add Another Branch / City Location</span>
                             </button>
                           </div>
@@ -367,7 +367,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                     }
                                   }}
                                   placeholder="+1 (555) 123-4567"
-                                  className={`w-full pl-10 pr-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+                                  className={`w-full pl-10 pr-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 ${
                                     errors.phone ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-slate-200'
                                   }`}
                                 />
@@ -401,7 +401,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                     }
                                   }}
                                   placeholder="+1 (555) 123-4567"
-                                  className={`w-full pl-10 pr-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+                                  className={`w-full pl-10 pr-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 ${
                                     errors.whatsapp ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-slate-200'
                                   }`}
                                 />
@@ -434,7 +434,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                     }
                                   }}
                                   placeholder="info@yourcompany.com"
-                                  className={`w-full pl-10 pr-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+                                  className={`w-full pl-10 pr-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 ${
                                     errors.email ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-slate-200'
                                   }`}
                                 />
@@ -468,7 +468,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                     }
                                   }}
                                   placeholder="e.g. John Miller (Letters only)"
-                                  className={`w-full pl-10 pr-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 ${
+                                  className={`w-full pl-10 pr-4 py-3 bg-slate-50/80 border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 ${
                                     errors.ownerName ? 'border-red-500 bg-red-50/30 ring-2 ring-red-400/20' : 'border-slate-200'
                                   }`}
                                 />
@@ -492,7 +492,7 @@ export default function StepLocationsPanel({ ensureStateCities, errors, formData
                                   value={formData.website}
                                   onChange={(e) => setFormData({ ...formData, website: e.target.value })}
                                   placeholder="https://yourcompany.com"
-                                  className="w-full pl-10 pr-4 py-3 bg-slate-50/80 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                  className="w-full pl-10 pr-4 py-3 bg-slate-50/80 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                                 />
                               </div>
                             </div>

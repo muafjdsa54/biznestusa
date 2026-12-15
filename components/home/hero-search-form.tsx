@@ -47,7 +47,7 @@ export default function HeroSearchForm() {
           onClick={() => setActiveTab('businesses')}
           className={`px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
             activeTab === 'businesses'
-              ? 'bg-blue-600 text-white shadow-md'
+              ? 'bg-emerald-600 text-white shadow-md'
               : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
           }`}
         >
@@ -62,7 +62,7 @@ export default function HeroSearchForm() {
           onClick={() => setActiveTab('professionals')}
           className={`px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
             activeTab === 'professionals'
-              ? 'bg-blue-600 text-white shadow-md'
+              ? 'bg-emerald-600 text-white shadow-md'
               : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
           }`}
         >
@@ -77,7 +77,7 @@ export default function HeroSearchForm() {
           onClick={() => setActiveTab('jobs')}
           className={`px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
             activeTab === 'jobs'
-              ? 'bg-blue-600 text-white shadow-md'
+              ? 'bg-emerald-600 text-white shadow-md'
               : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
           }`}
         >
@@ -89,11 +89,11 @@ export default function HeroSearchForm() {
       {/* Main Search Bar */}
       <form
         onSubmit={handleSearch}
-        className="bg-white rounded-2xl shadow-xl shadow-slate-900/5 border border-slate-200 p-2.5 sm:p-3.5 flex flex-col sm:flex-row gap-2.5"
+        className="bg-white rounded-3xl shadow-xl shadow-slate-900/5 border border-slate-200/90 p-3 sm:p-4 flex flex-col sm:flex-row gap-2.5"
         role="search"
         aria-label={`Search ${activeTab}`}
       >
-        <div className="flex items-center gap-2.5 flex-1 px-3 py-1 bg-slate-50/80 rounded-xl border border-slate-100 focus-within:border-blue-300 focus-within:bg-white transition-all">
+        <div className="flex items-center gap-2.5 flex-1 px-3 py-1 bg-slate-50/80 rounded-xl border border-slate-100 focus-within:border-emerald-300 focus-within:bg-white transition-all">
           <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 shrink-0" aria-hidden="true" />
           <input
             id="search-query-input"
@@ -107,7 +107,7 @@ export default function HeroSearchForm() {
           />
         </div>
 
-        <div className="flex items-center gap-2 sm:w-60 px-3 py-1 bg-slate-50/80 rounded-xl border border-slate-100 focus-within:border-blue-300 focus-within:bg-white transition-all">
+        <div className="flex items-center gap-2 sm:w-60 px-3 py-1 bg-slate-50/80 rounded-xl border border-slate-100 focus-within:border-emerald-300 focus-within:bg-white transition-all">
           <CitySearchDropdown
             value={city}
             onChange={setCity}
@@ -120,7 +120,7 @@ export default function HeroSearchForm() {
         <button
           id="hero-search-submit"
           type="submit"
-          className="bg-blue-600 hover:bg-blue-700 text-white font-extrabold px-6 py-3 rounded-xl transition-all shadow-md hover:shadow-lg text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0"
+          className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-bold px-6 py-3.5 rounded-2xl transition-all shadow-lg shadow-emerald-600/20 text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0"
           aria-label={`Submit ${activeTab} search`}
         >
           <Search className="w-4 h-4" />

@@ -60,7 +60,7 @@ export default function AboutPage() {
         {/* HERO SECTION */}
         <section className="bg-white border-b border-slate-200 py-16 sm:py-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Our Mission</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Our Mission</span>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
               Connecting American Businesses, Professionals & Careers
             </h1>
@@ -79,28 +79,28 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <Building2 className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 text-base">1. Business Directory</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Brick-and-mortar storefronts, commercial contractors, and local service providers create dedicated public listings complete with multiple branch locations, services, operating hours, and direct customer contact options.
               </p>
-              <Link href="/search" className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline pt-2">
+              <Link href="/search" className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:underline pt-2">
                 <span>Explore businesses</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <Users className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 text-base">2. Professional Portfolios</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Individual people—developers, designers, accountants, medical specialists, and skilled tradespeople—publish their personal public portfolio page with verifiable skills, portfolio links, credentials, and open-to-work status.
               </p>
-              <Link href="/professionals" className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline pt-2">
+              <Link href="/professionals" className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 hover:underline pt-2">
                 <span>Browse professionals</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -126,7 +126,7 @@ export default function AboutPage() {
         <section className="py-14 bg-white border-y border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mx-auto text-center mb-10 space-y-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Platform Standards</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Platform Standards</span>
               <h2 className="text-2xl font-bold text-slate-900">Built on Trust & Transparency</h2>
               <p className="text-xs text-slate-500">We prioritize genuine directory data over artificial vanity metrics.</p>
             </div>
@@ -137,7 +137,7 @@ export default function AboutPage() {
                 return (
                   <div key={val.title} className="p-6 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-white border border-slate-200 text-blue-600 flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-white border border-slate-200 text-emerald-600 flex items-center justify-center shrink-0">
                         <Icon className="w-4.5 h-4.5" />
                       </div>
                       <h4 className="font-bold text-slate-900 text-sm">{val.title}</h4>
@@ -160,7 +160,7 @@ export default function AboutPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
               href="/add-business"
-              className="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-lg transition-colors shadow-xs"
+              className="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-lg transition-colors shadow-xs"
             >
               List Your Business
             </Link>

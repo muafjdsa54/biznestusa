@@ -38,7 +38,7 @@ export default function SupportPage() {
         {/* Header */}
         <section className="bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white py-16 text-center border-b border-slate-800">
           <div className="max-w-4xl mx-auto px-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold border border-blue-500/30 mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30 mb-4">
               <Headphones className="w-3.5 h-3.5" />
               <span>Dedicated Customer Assistance</span>
             </span>
@@ -55,11 +55,11 @@ export default function SupportPage() {
           {/* Direct Communication Channels */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="p-6 bg-white rounded-3xl border border-slate-200/90 shadow-sm text-center space-y-2">
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-2">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-2">
                 <Mail className="w-6 h-6" />
               </div>
               <h3 className="font-bold text-slate-900 text-sm">Email Helpdesk</h3>
-              <p className="text-sm text-blue-600 font-bold">support@biznestusa.com</p>
+              <p className="text-sm text-emerald-600 font-bold">support@biznestusa.com</p>
               <p className="text-xs text-slate-500">We aim to respond within 24 hours</p>
             </div>
 
@@ -87,7 +87,7 @@ export default function SupportPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-slate-600">
               <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
                 <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-blue-600" />
+                  <FileText className="w-4 h-4 text-emerald-600" />
                   <span>Merchant &amp; Listing Onboarding Desk</span>
                 </h3>
                 <p className="text-xs leading-relaxed text-slate-600">
@@ -142,7 +142,7 @@ export default function SupportPage() {
               </p>
               <Link
                 href="/contact"
-                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors shrink-0"
+                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors shrink-0"
               >
                 Open Support Ticket
               </Link>

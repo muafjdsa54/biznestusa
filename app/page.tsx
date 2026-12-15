@@ -88,7 +88,7 @@ const POPULAR_SEARCH_TERMS = [
 
 function getBusinessCategoryIcon(catId: string) {
   switch (catId) {
-    case 'home-services': return <Wrench className="w-4 h-4 text-sky-600" />
+    case 'home-services': return <Wrench className="w-4 h-4 text-emerald-600" />
     case 'professional-services': return <Briefcase className="w-4 h-4 text-emerald-600" />
     case 'health-wellness': return <HeartPulse className="w-4 h-4 text-rose-600" />
     case 'restaurants-food': return <UtensilsCrossed className="w-4 h-4 text-amber-600" />

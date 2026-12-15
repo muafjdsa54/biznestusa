@@ -45,12 +45,12 @@ export default function NotFound() {
       <main className="bg-[#f8fafc] min-h-[75vh] flex items-center justify-center py-16 px-4">
         <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-[0_20px_50px_rgba(15,43,61,0.08)] border border-slate-100 max-w-2xl w-full text-center flex flex-col items-center relative overflow-hidden">
           {/* Decorative Glow Background */}
-          <div className="absolute -top-24 -left-24 w-48 h-48 rounded-full bg-blue-500/5 blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -left-24 w-48 h-48 rounded-full bg-emerald-500/5 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-24 -right-24 w-48 h-48 rounded-full bg-emerald-500/5 blur-3xl pointer-events-none" />
 
           {/* 404 Badge */}
-          <div className="w-20 h-20 rounded-2xl bg-blue-50/80 flex items-center justify-center mb-6 relative">
-            <FileQuestion className="w-10 h-10 text-blue-600" />
+          <div className="w-20 h-20 rounded-2xl bg-emerald-50/80 flex items-center justify-center mb-6 relative">
+            <FileQuestion className="w-10 h-10 text-emerald-600" />
           </div>
 
           {/* Heading */}
@@ -72,7 +72,7 @@ export default function NotFound() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search businesses, services, or locations..."
-                className="w-full pl-10 pr-24 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                className="w-full pl-10 pr-24 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
               />
               <button
                 type="submit"
@@ -94,7 +94,7 @@ export default function NotFound() {
             </Link>
             <Link
               href="/add-business/"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition-all duration-200 shadow-sm"
             >
               <PlusCircle className="w-4 h-4" />
               Add Your Business
@@ -113,7 +113,7 @@ export default function NotFound() {
             {/* Top USA Categories */}
             <div>
               <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-                <Building2 className="w-3.5 h-3.5 text-blue-600" />
+                <Building2 className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Top USA Categories</span>
               </div>
               <ul className="space-y-1.5">
@@ -121,7 +121,7 @@ export default function NotFound() {
                   <li key={cat.href}>
                     <Link
                       href={cat.href}
-                      className="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors"
+                      className="text-xs font-medium text-slate-600 hover:text-emerald-600 transition-colors"
                     >
                       {cat.name}
                     </Link>

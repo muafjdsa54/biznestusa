@@ -154,7 +154,7 @@ export default function AdminLogin({ onLoginSuccess }: { onLoginSuccess: () => v
       <div className="max-w-md w-full mx-4">
         <div className="bg-white rounded-2xl shadow-2xl p-8">
           <div className="flex items-center justify-center mb-8">
-            <Shield className="w-12 h-12 text-blue-600" />
+            <Shield className="w-12 h-12 text-emerald-600" />
             <h1 className="text-2xl font-bold text-gray-900 ml-3">Admin Login</h1>
           </div>
           
@@ -169,7 +169,7 @@ export default function AdminLogin({ onLoginSuccess }: { onLoginSuccess: () => v
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                   placeholder="admin@example.com"
                   required
                 />
@@ -186,7 +186,7 @@ export default function AdminLogin({ onLoginSuccess }: { onLoginSuccess: () => v
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none"
                   placeholder="Enter your password"
                   required
                 />
@@ -205,7 +205,7 @@ export default function AdminLogin({ onLoginSuccess }: { onLoginSuccess: () => v
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+              className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -221,7 +221,7 @@ export default function AdminLogin({ onLoginSuccess }: { onLoginSuccess: () => v
           <div className="mt-6 text-center">
             <a
               href="/"
-              className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+              className="text-emerald-600 hover:text-emerald-700 text-sm font-medium"
             >
               ← Back to Website
             </a>

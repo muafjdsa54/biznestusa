@@ -31,10 +31,10 @@ export default function PrivacyPage() {
 
         <div className="prose prose-blue max-w-none text-gray-700 leading-relaxed space-y-6">
           <p>
-            At <strong>BizNestUSA</strong> (accessible via <a href="https://www.biznestusa.com/" className="text-blue-600 hover:underline">https://www.biznestusa.com/</a>), the privacy and protection of our users, business owners, professionals, and visitors is of paramount importance. This Privacy Policy describes the types of personal and business information collected, recorded, and utilized by BizNestUSA, as well as the safeguards and rights available to you.
+            At <strong>BizNestUSA</strong> (accessible via <a href="https://www.biznestusa.com/" className="text-emerald-600 hover:underline">https://www.biznestusa.com/</a>), the privacy and protection of our users, business owners, professionals, and visitors is of paramount importance. This Privacy Policy describes the types of personal and business information collected, recorded, and utilized by BizNestUSA, as well as the safeguards and rights available to you.
           </p>
           <p>
-            If you have questions or require more information about our Privacy Policy, please contact our administrative team at <a href="mailto:privacy@biznestusa.com" className="text-blue-600 hover:underline">privacy@biznestusa.com</a>.
+            If you have questions or require more information about our Privacy Policy, please contact our administrative team at <a href="mailto:privacy@biznestusa.com" className="text-emerald-600 hover:underline">privacy@biznestusa.com</a>.
           </p>
           
           <h2 className="text-xl font-bold text-[#0f2b3d] pt-4">1. Information We Collect</h2>
@@ -68,14 +68,14 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-5 space-y-2">
               <li><strong>Third-Party Vendor Cookies:</strong> Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to your website or other websites.</li>
               <li><strong>Google Advertising Cookies:</strong> Google&apos;s use of advertising cookies enables it and its partners to serve ads to your users based on their visit to your sites and/or other sites on the Internet.</li>
-              <li><strong>Personalized Ads Opt-Out:</strong> Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline font-semibold">Google Ads Settings</a>.</li>
-              <li><strong>Industry Opt-Out Portals:</strong> Alternatively, you can opt out of a third-party vendor&apos;s use of cookies for personalized advertising by visiting the <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline font-semibold">www.aboutads.info</a> consumer choice page or the <a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer" className="text-blue-600 underline font-semibold">Your Online Choices</a> portal.</li>
+              <li><strong>Personalized Ads Opt-Out:</strong> Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-emerald-600 underline font-semibold">Google Ads Settings</a>.</li>
+              <li><strong>Industry Opt-Out Portals:</strong> Alternatively, you can opt out of a third-party vendor&apos;s use of cookies for personalized advertising by visiting the <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-emerald-600 underline font-semibold">www.aboutads.info</a> consumer choice page or the <a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer" className="text-emerald-600 underline font-semibold">Your Online Choices</a> portal.</li>
             </ul>
           </div>
 
           <h2 className="text-xl font-bold text-[#0f2b3d] pt-4">4. Cookies &amp; Web Beacons</h2>
           <p>
-            BizNestUSA uses essential session cookies and user preference cookies. You can configure your web browser to refuse all or some browser cookies, or to alert you when websites set or access cookies. For detailed technical information regarding the specific cookie categories utilized across our platform, please consult our dedicated <Link href="/cookie-policy" className="text-blue-600 underline">Cookie Policy</Link>.
+            BizNestUSA uses essential session cookies and user preference cookies. You can configure your web browser to refuse all or some browser cookies, or to alert you when websites set or access cookies. For detailed technical information regarding the specific cookie categories utilized across our platform, please consult our dedicated <Link href="/cookie-policy" className="text-emerald-600 underline">Cookie Policy</Link>.
           </p>
 
           <h2 className="text-xl font-bold text-[#0f2b3d] pt-4">5. California Consumer Privacy Act (CCPA) &amp; Global Rights</h2>
@@ -95,8 +95,8 @@ export default function PrivacyPage() {
           </p>
           <ul className="list-disc pl-5 space-y-2 text-sm text-gray-600">
             <li>Click the &quot;Claim Business&quot; button on your business profile to verify ownership.</li>
-            <li>Submit a ticket through our <Link href="/report-listing" className="text-blue-600 underline">Report Listing Portal</Link>.</li>
-            <li>Email our compliance desk directly at <a href="mailto:privacy@biznestusa.com" className="text-blue-600 underline">privacy@biznestusa.com</a> for prompt review within 24–48 business hours.</li>
+            <li>Submit a ticket through our <Link href="/report-listing" className="text-emerald-600 underline">Report Listing Portal</Link>.</li>
+            <li>Email our compliance desk directly at <a href="mailto:privacy@biznestusa.com" className="text-emerald-600 underline">privacy@biznestusa.com</a> for prompt review within 24–48 business hours.</li>
           </ul>
 
           <h2 className="text-xl font-bold text-[#0f2b3d] pt-4">7. Data Security Safeguards</h2>
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
 
           <h2 className="text-xl font-bold text-[#0f2b3d] pt-4">8. Policy for Children</h2>
           <p>
-            BizNestUSA does not knowingly collect or solicit personal identifiable information from children under the age of 13. If you believe a child under 13 has submitted personal information on our website, please notify us immediately at <a href="mailto:privacy@biznestusa.com" className="text-blue-600 underline">privacy@biznestusa.com</a> and we will swiftly remove such data.
+            BizNestUSA does not knowingly collect or solicit personal identifiable information from children under the age of 13. If you believe a child under 13 has submitted personal information on our website, please notify us immediately at <a href="mailto:privacy@biznestusa.com" className="text-emerald-600 underline">privacy@biznestusa.com</a> and we will swiftly remove such data.
           </p>
 
           <h2 className="text-xl font-bold text-[#0f2b3d] pt-4">9. Contact Information</h2>
@@ -115,8 +115,8 @@ export default function PrivacyPage() {
           </p>
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 text-sm space-y-1 text-slate-800">
             <p className="font-bold text-slate-900">BizNestUSA Administration &amp; Data Compliance</p>
-            <p>Email: <a href="mailto:privacy@biznestusa.com" className="text-blue-600 underline">privacy@biznestusa.com</a></p>
-            <p>Support Desk: <a href="mailto:support@biznestusa.com" className="text-blue-600 underline">support@biznestusa.com</a></p>
+            <p>Email: <a href="mailto:privacy@biznestusa.com" className="text-emerald-600 underline">privacy@biznestusa.com</a></p>
+            <p>Support Desk: <a href="mailto:support@biznestusa.com" className="text-emerald-600 underline">support@biznestusa.com</a></p>
             <p>United States Business &amp; Professional Directory</p>
           </div>
         </div>

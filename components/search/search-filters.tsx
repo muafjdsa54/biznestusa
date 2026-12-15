@@ -38,7 +38,7 @@ export default function SearchFilters({
     <aside className="bg-white rounded-xl p-5 border border-slate-200 shadow-xs space-y-5">
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
-          <Filter className="w-4 h-4 text-blue-600" />
+          <Filter className="w-4 h-4 text-emerald-600" />
           <span>Filters</span>
           <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
             {totalCount} results
@@ -46,7 +46,7 @@ export default function SearchFilters({
         </div>
         <button
           onClick={onReset}
-          className="text-xs font-semibold text-slate-500 hover:text-blue-600 flex items-center gap-1 transition-colors cursor-pointer"
+          className="text-xs font-semibold text-slate-500 hover:text-emerald-600 flex items-center gap-1 transition-colors cursor-pointer"
         >
           <RotateCcw className="w-3 h-3" />
           <span>Reset</span>
@@ -64,7 +64,7 @@ export default function SearchFilters({
             type="checkbox"
             checked={onlyVerified}
             onChange={(e) => onVerifiedChange(e.target.checked)}
-            className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300"
+            className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300"
           />
         </label>
       </div>
@@ -77,7 +77,7 @@ export default function SearchFilters({
         <select
           value={selectedLocation}
           onChange={(e) => onLocationChange(e.target.value)}
-          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
         >
           <option value="">All US Locations</option>
           <optgroup label="Top Metros">
@@ -105,7 +105,7 @@ export default function SearchFilters({
         <select
           value={selectedCategory}
           onChange={(e) => onCategoryChange(e.target.value)}
-          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
         >
           <option value="">All Categories</option>
           {categoryOptions.map((name) => (
@@ -129,7 +129,7 @@ export default function SearchFilters({
                 onClick={() => onRatingChange(rating)}
                 className={`py-1.5 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1 border transition-all cursor-pointer ${
                   minRating === rating
-                    ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                 }`}
               >

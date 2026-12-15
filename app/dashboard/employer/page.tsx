@@ -55,7 +55,7 @@ export default function EmployerDashboardPage() {
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold border border-blue-500/30 mb-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30 mb-2">
                 <Building2 className="w-3.5 h-3.5" />
                 <span>Employer Recruitment Dashboard</span>
               </span>
@@ -92,7 +92,7 @@ export default function EmployerDashboardPage() {
                   <h2 className="text-lg font-extrabold text-slate-900">{company.name}</h2>
                   {company.verified && <ShieldCheck className="w-4.5 h-4.5 text-emerald-500 shrink-0" />}
                 </div>
-                <p className="text-xs font-bold text-blue-600">{company.industry} • {company.companySize}</p>
+                <p className="text-xs font-bold text-emerald-600">{company.industry} • {company.companySize}</p>
                 <p className="text-[11px] text-slate-500">📍 {company.city} • HR: {company.hrName || company.companyEmail}</p>
               </div>
             </div>
@@ -110,7 +110,7 @@ export default function EmployerDashboardPage() {
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
           <div className="flex justify-between items-center pb-2 border-b border-slate-100">
             <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-              <Briefcase className="w-5 h-5 text-blue-600" />
+              <Briefcase className="w-5 h-5 text-emerald-600" />
               <span>Published Job Vacancies ({companyJobs.length})</span>
             </h2>
           </div>
@@ -118,7 +118,7 @@ export default function EmployerDashboardPage() {
           {companyJobs.length === 0 ? (
             <div className="py-8 text-center space-y-2">
               <p className="text-xs text-slate-500 italic">No jobs published yet for your company profile.</p>
-              <Link href="/post-job" className="inline-block px-4 py-2 bg-blue-600 text-white font-bold text-xs rounded-xl">Post First Job</Link>
+              <Link href="/post-job" className="inline-block px-4 py-2 bg-emerald-600 text-white font-bold text-xs rounded-xl">Post First Job</Link>
             </div>
           ) : (
             <div className="space-y-3">
@@ -149,11 +149,11 @@ export default function EmployerDashboardPage() {
 
         {/* Candidate Matching Suggestions Engine */}
         {candidateMatches.length > 0 && (
-          <div className="bg-gradient-to-br from-blue-50/80 via-slate-50 to-indigo-50/80 rounded-3xl p-6 sm:p-8 border border-blue-200 shadow-xs space-y-4">
+          <div className="bg-gradient-to-br from-emerald-50/80 via-slate-50 to-emerald-50/80 rounded-3xl p-6 sm:p-8 border border-emerald-200 shadow-xs space-y-4">
             <div className="flex justify-between items-center">
               <div>
                 <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-blue-600" />
+                  <Sparkles className="w-5 h-5 text-emerald-600" />
                   <span>Candidate Match Recommendations ({candidateMatches.length})</span>
                 </h2>
                 <p className="text-xs text-slate-500">Candidates matched from the Professional network based on job skill requirements and city.</p>
@@ -162,19 +162,19 @@ export default function EmployerDashboardPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {candidateMatches.map(({ candidate, matchScore, matchReasons }) => (
-                <div key={candidate.username} className="p-5 bg-white rounded-2xl border border-blue-100 shadow-xs space-y-3">
+                <div key={candidate.username} className="p-5 bg-white rounded-2xl border border-emerald-100 shadow-xs space-y-3">
                   <div className="flex items-center gap-4">
                     <img src={candidate.avatar} alt={candidate.name} className="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0" />
                     <div className="space-y-1 min-w-0 flex-1">
                       <div className="flex justify-between items-start">
-                        <Link href={`/professionals/${candidate.username}`} className="font-extrabold text-sm text-slate-900 hover:text-blue-600 truncate">
+                        <Link href={`/professionals/${candidate.username}`} className="font-extrabold text-sm text-slate-900 hover:text-emerald-600 truncate">
                           {candidate.name}
                         </Link>
                         <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
                           {matchScore}% Match
                         </span>
                       </div>
-                      <p className="text-xs font-bold text-blue-600">{candidate.title}</p>
+                      <p className="text-xs font-bold text-emerald-600">{candidate.title}</p>
                       <p className="text-[11px] text-slate-500">📍 {candidate.city} • {candidate.experienceYears}y Exp</p>
                     </div>
                   </div>
@@ -191,7 +191,7 @@ export default function EmployerDashboardPage() {
                   <div className="pt-1 flex justify-end">
                     <Link
                       href={`/professionals/${candidate.username}`}
-                      className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-colors inline-flex items-center gap-1"
+                      className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition-colors inline-flex items-center gap-1"
                     >
                       <span>Inspect Candidate Profile</span>
                       <ArrowRight className="w-3.5 h-3.5" />

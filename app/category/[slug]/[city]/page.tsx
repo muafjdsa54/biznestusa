@@ -451,11 +451,11 @@ export default async function CategorySubcategoryOrCityPage(props: {
         <section className="bg-white border-b border-slate-200/80 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto space-y-4">
             <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex items-center flex-wrap gap-1.5 font-medium">
-              <Link href="/" className="hover:text-blue-600">Home</Link>
+              <Link href="/" className="hover:text-emerald-600">Home</Link>
               <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" />
-              <Link href="/categories" className="hover:text-blue-600">Categories</Link>
+              <Link href="/categories" className="hover:text-emerald-600">Categories</Link>
               <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" />
-              <Link href={`/category/${catSlug}`} className="hover:text-blue-600">{subDef.categoryName}</Link>
+              <Link href={`/category/${catSlug}`} className="hover:text-emerald-600">{subDef.categoryName}</Link>
               <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" />
               <span className="text-slate-900 font-semibold">{subDef.name}</span>
             </nav>
@@ -463,7 +463,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pt-2">
               <div className="space-y-3 max-w-3xl">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
                     <Wrench className="w-3.5 h-3.5" />
                     <span>{subDef.categoryName} Specialty</span>
                   </span>
@@ -484,14 +484,14 @@ export default async function CategorySubcategoryOrCityPage(props: {
               <div className="shrink-0 flex flex-col gap-2">
                 <Link
                   href="/add-business"
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold rounded-xl shadow-md transition-all self-start lg:self-auto cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold rounded-xl shadow-md transition-all self-start lg:self-auto cursor-pointer"
                 >
                   <span>List Your {subDef.name} Business</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href={`/category/${catSlug}`}
-                  className="text-xs text-blue-600 hover:underline flex items-center gap-1"
+                  className="text-xs text-emerald-600 hover:underline flex items-center gap-1"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back to {subDef.categoryName} Overview</span>
@@ -528,7 +528,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
           {/* Comprehensive Industry Guidance Section */}
           <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-6 shadow-xs">
             <div className="space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 inline-block">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 inline-block">
                 Hiring Guide &amp; Industry Standards
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -541,7 +541,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
               <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
                   <BadgeCheck className="w-5 h-5" />
                 </div>
                 <h3 className="text-base font-bold text-slate-900">Licensing &amp; Certification</h3>
@@ -571,9 +571,9 @@ export default async function CategorySubcategoryOrCityPage(props: {
               </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-blue-50/50 border border-blue-200/80 space-y-3">
+            <div className="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 space-y-3">
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <FileText className="w-4 h-4 text-blue-600" />
+                <FileText className="w-4 h-4 text-emerald-600" />
                 <span>Scope of Services for {subDef.name} in the United States</span>
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -586,7 +586,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
           {siblingSubcategories.length > 0 && (
             <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-4 shadow-xs">
               <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-                <Briefcase className="w-5 h-5 text-blue-600" />
+                <Briefcase className="w-5 h-5 text-emerald-600" />
                 <span>Related {subDef.categoryName} Specialties</span>
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-1">
@@ -596,10 +596,10 @@ export default async function CategorySubcategoryOrCityPage(props: {
                     <Link
                       key={s}
                       href={`/category/${catSlug}/${sSlug}`}
-                      className="group p-3 rounded-xl border border-slate-200 hover:border-blue-400 bg-slate-50/50 hover:bg-blue-50/30 transition text-xs font-bold text-slate-800 hover:text-blue-700 flex items-center justify-between"
+                      className="group p-3 rounded-xl border border-slate-200 hover:border-emerald-400 bg-slate-50/50 hover:bg-emerald-50/30 transition text-xs font-bold text-slate-800 hover:text-emerald-700 flex items-center justify-between"
                     >
                       <span className="truncate">{s}</span>
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 shrink-0" />
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 shrink-0" />
                     </Link>
                   )
                 })}
@@ -611,7 +611,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
           <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-5 shadow-xs">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
+                <HelpCircle className="w-5 h-5 text-emerald-600" />
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
                   Frequently Asked Questions
                 </h2>
@@ -795,11 +795,11 @@ export default async function CategorySubcategoryOrCityPage(props: {
       <section className="bg-white border-b border-slate-200/80 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-4">
           <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex items-center flex-wrap gap-1.5 font-medium">
-            <Link href="/" className="hover:text-blue-600">Home</Link>
+            <Link href="/" className="hover:text-emerald-600">Home</Link>
             <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" />
-            <Link href="/categories" className="hover:text-blue-600">Categories</Link>
+            <Link href="/categories" className="hover:text-emerald-600">Categories</Link>
             <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" />
-            <Link href={`/category/${catSlug}`} className="hover:text-blue-600">{categoryName}</Link>
+            <Link href={`/category/${catSlug}`} className="hover:text-emerald-600">{categoryName}</Link>
             <ChevronRight className="w-3 h-3 text-slate-400 shrink-0" />
             <span className="text-slate-900 font-semibold">{cityName}</span>
           </nav>
@@ -807,7 +807,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pt-2">
             <div className="space-y-3 max-w-3xl">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>{cityName}, USA</span>
                 </span>
@@ -825,7 +825,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
 
             <Link
               href="/add-business"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold rounded-xl shadow-md transition-all self-start lg:self-auto cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold rounded-xl shadow-md transition-all self-start lg:self-auto cursor-pointer shrink-0"
             >
               <span>List Your {cityName} Business</span>
               <ArrowRight className="w-4 h-4" />
@@ -861,7 +861,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
         {/* Local Market Context & Consumer Guide */}
         <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-6 shadow-xs">
           <div className="space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 inline-block">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 inline-block">
               Local Metro Insights
             </span>
             <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
@@ -885,7 +885,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
 
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
               <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-blue-600" />
+                <DollarSign className="w-4 h-4 text-emerald-600" />
                 <span>Comparing Quotes &amp; Service Estimates</span>
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -899,7 +899,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
         <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-5 shadow-xs">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-blue-600" />
+              <HelpCircle className="w-5 h-5 text-emerald-600" />
               <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
                 Frequently Asked Questions about {categoryName} in {cityName}
               </h2>
@@ -944,7 +944,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
           {otherCategoriesInCity.length > 0 && (
             <div className="bg-white rounded-3xl border border-slate-200/90 p-6 space-y-3 shadow-xs">
               <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-blue-600" />
+                <Building2 className="w-4 h-4 text-emerald-600" />
                 <span>Other Business Categories in {cityName}</span>
               </h3>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -952,7 +952,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
                   <Link
                     key={c.categorySlug}
                     href={`/category/${c.categorySlug}/${citySlug}`}
-                    className="text-xs px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition font-medium"
+                    className="text-xs px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 border border-slate-200 transition font-medium"
                   >
                     {c.categoryName} ({c.count})
                   </Link>
@@ -964,7 +964,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
           {otherCitiesForCategory.length > 0 && (
             <div className="bg-white rounded-3xl border border-slate-200/90 p-6 space-y-3 shadow-xs">
               <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-blue-600" />
+                <MapPin className="w-4 h-4 text-emerald-600" />
                 <span>{categoryName} in Other US Cities</span>
               </h3>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -972,7 +972,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
                   <Link
                     key={c.citySlug}
                     href={`/category/${catSlug}/${c.citySlug}`}
-                    className="text-xs px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 hover:text-blue-700 text-slate-700 border border-slate-200 transition font-medium"
+                    className="text-xs px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 border border-slate-200 transition font-medium"
                   >
                     {c.cityName} ({c.count})
                   </Link>

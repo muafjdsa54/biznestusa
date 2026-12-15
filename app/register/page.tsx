@@ -11,6 +11,7 @@ import { auth } from '@/lib/firebase'
 import { checkClientRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 import { createUserWithEmailAndPassword, updateProfile, sendEmailVerification, signOut } from 'firebase/auth'
 import { EMAIL_VERIFICATION_REQUIRED } from '@/lib/feature-flags'
+import PasswordChecklist from '@/components/password-checklist'
 
 export default function RegisterPage() {
   const [name, setName] = useState('')
@@ -73,7 +74,7 @@ export default function RegisterPage() {
     }
 
     if (!isValidPassword(password)) {
-      const err = 'Password must be at least 6 characters long.'
+      const err = 'Password must be at least 8 characters with uppercase, lowercase, number and symbol.'
       setErrorMsg(err)
       toast.error(err)
       return
@@ -253,7 +254,7 @@ export default function RegisterPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Create password (min 6 characters)"
+                  placeholder="Create a strong password"
                   className="w-full pl-10 pr-11 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-600"
                 />
                 <button
@@ -265,11 +266,12 @@ export default function RegisterPage() {
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
+              <PasswordChecklist password={password} />
             </div>
 
             <button
               type="submit"
-              disabled={isLoading}
+              disabled={isLoading || !isValidPassword(password)}
               className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <span>{isLoading ? 'Creating Account...' : 'Register Free Account'}</span>

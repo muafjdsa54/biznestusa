@@ -264,7 +264,7 @@ export default function ProfessionalDashboardPage() {
       <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
         <Navbar />
         <main className="max-w-6xl mx-auto px-4 py-16 flex-1 flex flex-col items-center justify-center text-center space-y-4">
-          <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div className="w-12 h-12 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
           <h2 className="text-lg font-bold text-slate-800">Loading Your Professional Dashboard...</h2>
         </main>
         <Footer />
@@ -280,10 +280,10 @@ export default function ProfessionalDashboardPage() {
       <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
         <Navbar />
         <main className="max-w-md mx-auto px-4 py-16 flex-1 flex flex-col items-center justify-center text-center space-y-4">
-          <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div className="w-12 h-12 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
           <h2 className="text-lg font-bold text-slate-800">Redirecting to Sign In...</h2>
           <p className="text-xs text-slate-500">
-            <Link href="/login?role=professional" className="text-blue-600 font-bold hover:underline">Click here to sign in</Link>
+            <Link href="/login?role=professional" className="text-emerald-600 font-bold hover:underline">Click here to sign in</Link>
           </p>
         </main>
         <Footer />
@@ -311,7 +311,7 @@ export default function ProfessionalDashboardPage() {
             <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/add-professional"
-                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl shadow-md flex items-center justify-center gap-2"
+                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-md flex items-center justify-center gap-2"
               >
                 <span>Create Professional Profile Now</span>
                 <ArrowRight className="w-4 h-4" />
@@ -363,7 +363,7 @@ export default function ProfessionalDashboardPage() {
               </div>
               <Link
                 href="/dashboard/professional/verify"
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl shrink-0 shadow-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shrink-0 shadow-xs flex items-center gap-1.5 cursor-pointer"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>Verify Profile</span>
@@ -432,7 +432,7 @@ export default function ProfessionalDashboardPage() {
                     </span>
                   )}
                 </div>
-                <p className="text-xs sm:text-sm text-blue-600 font-bold">{profile.title}</p>
+                <p className="text-xs sm:text-sm text-emerald-600 font-bold">{profile.title}</p>
                 <div className="flex items-center gap-2 text-[11px] text-slate-500 font-mono bg-slate-100/90 px-2.5 py-1 rounded-lg border border-slate-200/70 w-fit">
                   <span>/professionals/{profile.username}</span>
                   <button
@@ -453,7 +453,7 @@ export default function ProfessionalDashboardPage() {
                   target="_blank"
                   className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl border border-slate-200 flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
                 >
-                  <Eye className="w-4 h-4 text-blue-600" />
+                  <Eye className="w-4 h-4 text-emerald-600" />
                   <span>View Public Profile</span>
                 </Link>
               )}
@@ -620,13 +620,13 @@ export default function ProfessionalDashboardPage() {
 
         {/* 🌐 FREE PORTFOLIO WEBSITE NOTIFICATION BANNER */}
         {(!pro.website || !pro.portfolio || isVerified) && (
-          <div className="bg-gradient-to-r from-blue-900 via-slate-900 to-indigo-950 border border-blue-400/40 rounded-3xl p-6 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-white relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+          <div className="bg-gradient-to-r from-emerald-900 via-slate-900 to-emerald-950 border border-emerald-400/40 rounded-3xl p-6 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-white relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
 
             <div className="space-y-2 max-w-2xl relative z-10">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2.5 py-1 rounded-xl bg-blue-500/30 text-blue-200 border border-blue-400/40 text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow-xs">
-                  <Globe className="w-3.5 h-3.5 text-blue-300" />
+                <span className="px-2.5 py-1 rounded-xl bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow-xs">
+                  <Globe className="w-3.5 h-3.5 text-emerald-300" />
                   <span>BizNest USA Career Booster</span>
                 </span>
                 <span className="px-2.5 py-1 rounded-xl bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 text-[11px] font-extrabold uppercase tracking-wider shadow-xs">
@@ -663,7 +663,7 @@ export default function ProfessionalDashboardPage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 relative z-10 shrink-0 w-full lg:w-auto">
               <a
                 href="/contact"
-                className="px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 hover:scale-105 cursor-pointer"
+                className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 hover:scale-105 cursor-pointer"
               >
                 <Mail className="w-4 h-4 text-white" />
                 <span>Contact Tech Support</span>
@@ -690,7 +690,7 @@ export default function ProfessionalDashboardPage() {
                 }
               }}
               className={`px-4 py-2.5 rounded-xl transition-all cursor-pointer shrink-0 ${activeTab === tab.id
-                  ? 'bg-blue-600 text-white shadow-md'
+                  ? 'bg-emerald-600 text-white shadow-md'
                   : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
                 }`}
             >
@@ -870,7 +870,7 @@ export default function ProfessionalDashboardPage() {
                     placeholder="e.g. Next.js, Clinical Dermatology..."
                     className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"
                   />
-                  <button onClick={addSkill} className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold cursor-pointer">
+                  <button onClick={addSkill} className="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold cursor-pointer">
                     Add
                   </button>
                 </div>
@@ -913,14 +913,14 @@ export default function ProfessionalDashboardPage() {
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
             <h2 className="text-lg font-extrabold text-slate-900">Manage Social Links</h2>
 
-            <div className="p-4 bg-blue-50 rounded-2xl border border-blue-200">
-              <label className="block font-bold text-blue-900 text-xs mb-1">LinkedIn Profile (Highlighted)</label>
+            <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-200">
+              <label className="block font-bold text-emerald-900 text-xs mb-1">LinkedIn Profile (Highlighted)</label>
               <input
                 type="url"
                 disabled={!isVerified}
                 value={pro.linkedin || ''}
                 onChange={(e) => setProfile(p => p ? ({ ...p, linkedin: e.target.value }) : null)}
-                className="w-full px-4 py-2 bg-white border border-blue-300 rounded-xl text-xs disabled:bg-slate-100 disabled:cursor-not-allowed"
+                className="w-full px-4 py-2 bg-white border border-emerald-300 rounded-xl text-xs disabled:bg-slate-100 disabled:cursor-not-allowed"
               />
             </div>
 
@@ -951,9 +951,9 @@ export default function ProfessionalDashboardPage() {
 
             {/* Free Website Callout in Tab */}
             {(!pro.portfolio || !pro.website) && (
-              <div className="p-4 rounded-2xl bg-blue-50/80 border border-blue-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div className="flex items-start gap-2.5">
-                  <Globe className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                  <Globe className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-slate-900 font-extrabold">Need a professional portfolio profile?</strong>
                     <span className="text-slate-600">Our design &amp; tech team assists BizNest USA registered professionals with modern online portfolios.</span>
@@ -961,7 +961,7 @@ export default function ProfessionalDashboardPage() {
                 </div>
                 <a
                   href="/contact"
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-extrabold rounded-xl shadow-xs flex items-center justify-center gap-1.5 shrink-0 transition-all cursor-pointer"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow-xs flex items-center justify-center gap-1.5 shrink-0 transition-all cursor-pointer"
                 >
                   <Mail className="w-4 h-4 text-white" />
                   <span>Support Inquiries</span>
@@ -1012,7 +1012,7 @@ export default function ProfessionalDashboardPage() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                  <Inbox className="w-5 h-5 text-blue-600" />
+                  <Inbox className="w-5 h-5 text-emerald-600" />
                   <span>Client Messages &amp; Project Inquiries</span>
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -1032,7 +1032,7 @@ export default function ProfessionalDashboardPage() {
 
             {inquiries.length === 0 ? (
               <div className="py-12 text-center space-y-3 bg-slate-50 rounded-2xl border border-slate-200/80 p-6">
-                <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                   <MessageCircle className="w-6 h-6" />
                 </div>
                 <h3 className="font-extrabold text-slate-900 text-sm">No Client Inquiries Received Yet</h3>
@@ -1043,7 +1043,7 @@ export default function ProfessionalDashboardPage() {
                   <Link
                     href={`/professionals/${pro.username}`}
                     target="_blank"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>View Your Live Profile Page</span>
@@ -1065,7 +1065,7 @@ export default function ProfessionalDashboardPage() {
                     >
                       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-200/60 pb-3">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-xs">
+                          <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-xs">
                             {inq.senderName ? inq.senderName[0].toUpperCase() : 'C'}
                           </div>
                           <div>
@@ -1125,14 +1125,14 @@ export default function ProfessionalDashboardPage() {
 
       {/* FLOATING SIDE NOTIFICATION: FREE PORTFOLIO WEBSITE NOTIFICATION (FOR ALL / UNVERIFIED USERS) */}
       {showVerifySideAlert && (
-        <div className="fixed bottom-6 right-6 z-50 max-w-sm w-[calc(100%-3rem)] bg-slate-900/95 backdrop-blur-md border border-blue-500/50 rounded-3xl p-4 shadow-2xl shadow-blue-950/60 text-white animate-in slide-in-from-bottom-5 duration-300">
+        <div className="fixed bottom-6 right-6 z-50 max-w-sm w-[calc(100%-3rem)] bg-slate-900/95 backdrop-blur-md border border-emerald-500/50 rounded-3xl p-4 shadow-2xl shadow-emerald-950/60 text-white animate-in slide-in-from-bottom-5 duration-300">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="relative flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-md shadow-blue-500/30 shrink-0">
+              <div className="relative flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-md shadow-emerald-500/30 shrink-0">
                 <Globe className="w-5 h-5" />
                 <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-blue-400 border-2 border-slate-900"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 border-2 border-slate-900"></span>
                 </span>
               </div>
               <div>

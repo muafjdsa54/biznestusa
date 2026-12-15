@@ -120,8 +120,8 @@ export default function PostJobPage() {
           <p className="font-extrabold">Sign in to post a job</p>
           <p className="text-amber-800 leading-relaxed">Posting requires a signed-in account with a verified email. Your job is reviewed before it goes public.</p>
           <p className="pt-1">
-            <Link href="/login" className="font-bold text-blue-700 underline mr-3">Log in</Link>
-            <Link href="/register" className="font-bold text-blue-700 underline">Create an account</Link>
+            <Link href="/login" className="font-bold text-emerald-700 underline mr-3">Log in</Link>
+            <Link href="/register" className="font-bold text-emerald-700 underline">Create an account</Link>
           </p>
         </div>
       )}
@@ -129,7 +129,7 @@ export default function PostJobPage() {
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-1">
           <p className="font-extrabold">Verify your email to post a job</p>
           <p className="text-amber-800 leading-relaxed">We sent a verification link to {authUser.email}. Your job can only be submitted after you verify.</p>
-          <button type="button" onClick={handleResendVerification} disabled={resendingVerification} className="font-bold text-blue-700 underline disabled:opacity-50 cursor-pointer">
+          <button type="button" onClick={handleResendVerification} disabled={resendingVerification} className="font-bold text-emerald-700 underline disabled:opacity-50 cursor-pointer">
             {resendingVerification ? 'Sending…' : 'Resend verification email'}
           </button>
         </div>
@@ -342,7 +342,7 @@ export default function PostJobPage() {
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
       <Navbar />
 
-      <section className="bg-gradient-to-b from-blue-50/70 via-slate-50 to-[#F8FAFC] text-slate-900 py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 text-center">
+      <section className="bg-gradient-to-b from-emerald-50/70 via-slate-50 to-[#F8FAFC] text-slate-900 py-12 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 text-center">
         <div className="max-w-3xl mx-auto space-y-3">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">
             <Briefcase className="w-3.5 h-3.5 text-emerald-600" />
@@ -370,7 +370,7 @@ export default function PostJobPage() {
                 <span className="font-bold text-slate-700 block mb-1">Offered Job Locations / Branch Cities:</span>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedCities.map(c => (
-                    <span key={c} className="px-2.5 py-0.5 bg-blue-100 text-blue-800 rounded-full font-bold text-xs">📍 {c}</span>
+                    <span key={c} className="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-full font-bold text-xs">📍 {c}</span>
                   ))}
                 </div>
               </div>
@@ -379,7 +379,7 @@ export default function PostJobPage() {
                 {applicationWebsite && (
                   <div className="text-slate-600">
                     <span>Website: </span>
-                    <a href={applicationWebsite} target="_blank" className="text-blue-600 font-bold underline">{applicationWebsite}</a>
+                    <a href={applicationWebsite} target="_blank" className="text-emerald-600 font-bold underline">{applicationWebsite}</a>
                   </div>
                 )}
                 {applicationEmail && (
@@ -393,7 +393,7 @@ export default function PostJobPage() {
             <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href="/jobs"
-                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <span>Browse Jobs</span>
                 <ArrowRight className="w-4 h-4" />
@@ -422,7 +422,7 @@ export default function PostJobPage() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="e.g. Senior React Developer, HR Manager"
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -434,17 +434,17 @@ export default function PostJobPage() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="e.g. Acme Home Services"
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
               </div>
 
               {/* Job Locations / Multiple Cities Selection */}
-              <div className="p-4 bg-blue-50/50 rounded-2xl border border-blue-100 space-y-3">
+              <div className="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-100 space-y-3">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                   <div>
                     <label className="block text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-blue-600" />
+                      <MapPin className="w-4 h-4 text-emerald-600" />
                       <span>Job Locations / Branch Cities *</span>
                     </label>
                     <p className="text-xs text-slate-500">
@@ -454,7 +454,7 @@ export default function PostJobPage() {
                   <button
                     type="button"
                     onClick={selectAllMajorHubs}
-                    className="px-3 py-1 bg-blue-600/10 hover:bg-blue-600/20 text-blue-700 text-xs font-bold rounded-lg transition-colors border border-blue-200/60 shrink-0"
+                    className="px-3 py-1 bg-emerald-600/10 hover:bg-emerald-600/20 text-emerald-700 text-xs font-bold rounded-lg transition-colors border border-emerald-200/60 shrink-0"
                   >
                     + Select Major Tech Hubs
                   </button>
@@ -466,7 +466,7 @@ export default function PostJobPage() {
                     <span className="text-xs text-slate-500">No cities selected yet — add at least one city below.</span>
                   )}
                   {selectedCities.map(c => (
-                    <span key={c} className="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs">
+                    <span key={c} className="px-3 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs">
                       <span>📍 {c}</span>
                       <button
                         type="button"
@@ -499,8 +499,8 @@ export default function PostJobPage() {
                           onClick={() => toggleCity(c)}
                           className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
                             isSelected
-                              ? 'bg-blue-600 text-white font-bold border border-blue-600 shadow-xs'
-                              : 'bg-white text-slate-700 border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50'
+                              ? 'bg-emerald-600 text-white font-bold border border-emerald-600 shadow-xs'
+                              : 'bg-white text-slate-700 border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50'
                           }`}
                         >
                           {isSelected ? '✓ ' : '+ '}{c}
@@ -515,7 +515,7 @@ export default function PostJobPage() {
                   <select
                     value={jobState}
                     onChange={(e) => setJobState(e.target.value)}
-                    className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 text-slate-800"
+                    className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 text-slate-800"
                   >
                     <option value="">-- All states --</option>
                     {(geoStates ? geoStates.map(s => s.name) : US_STATES).map(s => (
@@ -527,7 +527,7 @@ export default function PostJobPage() {
                     onChange={(e) => {
                       addCity(e.target.value)
                     }}
-                    className="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 text-slate-800"
+                    className="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 text-slate-800"
                   >
                     <option value="">{jobState ? `-- Add a city in ${jobState} --` : '-- Add another city in the USA --'}</option>
                     {stateCityNames.filter(c => !selectedCities.includes(c)).map(c => (
@@ -550,7 +550,7 @@ export default function PostJobPage() {
                       value={zipCode}
                       onChange={(e) => setZipCode(e.target.value)}
                       placeholder="e.g. 10001"
-                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 text-slate-800"
+                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 text-slate-800"
                     />
                   </div>
                 </div>
@@ -562,7 +562,7 @@ export default function PostJobPage() {
                   <select
                     value={type}
                     onChange={(e) => setType(e.target.value)}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   >
                     <option value="Full-time">Full-time</option>
                     <option value="Part-time">Part-time</option>
@@ -581,7 +581,7 @@ export default function PostJobPage() {
                     value={salary}
                     onChange={(e) => setSalary(e.target.value)}
                     placeholder="e.g. $75,000 - $125,000 / year"
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
               </div>
@@ -594,7 +594,7 @@ export default function PostJobPage() {
                     value={experience}
                     onChange={(e) => setExperience(e.target.value)}
                     placeholder="e.g. 2 - 4 Years"
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -606,7 +606,7 @@ export default function PostJobPage() {
                     value={vacancies}
                     onChange={(e) => setVacancies(e.target.value)}
                     placeholder="e.g. 3"
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
               </div>
@@ -621,11 +621,11 @@ export default function PostJobPage() {
                     placeholder="Add required skill (e.g. Next.js, Node.js)..."
                     className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"
                   />
-                  <button type="button" onClick={addSkill} className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">Add</button>
+                  <button type="button" onClick={addSkill} className="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold">Add</button>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {skills.map(s => (
-                    <span key={s} className="px-3 py-1 bg-blue-50 text-blue-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-blue-200">
+                    <span key={s} className="px-3 py-1 bg-emerald-50 text-emerald-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-emerald-200">
                       <span>{s}</span>
                       <button type="button" onClick={() => removeSkill(s)} className="text-red-600">✕</button>
                     </span>
@@ -641,7 +641,7 @@ export default function PostJobPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Provide an overview of the role, team environment, and daily objectives..."
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                 />
                 <p className="text-xs text-slate-500 mt-1">{descriptionWordCount} / 30 words minimum</p>
               </div>
@@ -659,11 +659,11 @@ export default function PostJobPage() {
                     placeholder="Add a responsibility (e.g. Own the checkout flow end to end)..."
                     className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"
                   />
-                  <button type="button" onClick={addResp} className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">Add</button>
+                  <button type="button" onClick={addResp} className="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold">Add</button>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {responsibilities.map(r => (
-                    <span key={r} className="px-3 py-1 bg-blue-50 text-blue-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-blue-200">
+                    <span key={r} className="px-3 py-1 bg-emerald-50 text-emerald-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-emerald-200">
                       <span>{r}</span>
                       <button type="button" onClick={() => removeResp(r)} className="text-red-600">✕</button>
                     </span>
@@ -682,11 +682,11 @@ export default function PostJobPage() {
                     placeholder="Add a requirement (e.g. 3+ years with React and TypeScript)..."
                     className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"
                   />
-                  <button type="button" onClick={addReq} className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold">Add</button>
+                  <button type="button" onClick={addReq} className="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold">Add</button>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {requirements.map(r => (
-                    <span key={r} className="px-3 py-1 bg-blue-50 text-blue-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-blue-200">
+                    <span key={r} className="px-3 py-1 bg-emerald-50 text-emerald-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-emerald-200">
                       <span>{r}</span>
                       <button type="button" onClick={() => removeReq(r)} className="text-red-600">✕</button>
                     </span>
@@ -744,7 +744,7 @@ export default function PostJobPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>{isSubmitting ? 'Submitting Job...' : 'Submit Job for Review'}</span>

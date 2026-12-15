@@ -18,7 +18,7 @@ export default function CityListingsGrid({ businesses }: { businesses: PublicBus
               <div className="flex items-center gap-3">
                 <ListingLogo name={biz.name} src={biz.logo} size={48} className="w-12 h-12 rounded-xl object-cover border border-slate-100 shrink-0" />
                 <div>
-                  <Link href={`/business/${biz.slug}`} className="font-bold text-slate-900 text-base flex items-center gap-1.5 hover:text-blue-600 transition-colors">
+                  <Link href={`/business/${biz.slug}`} className="font-bold text-slate-900 text-base flex items-center gap-1.5 hover:text-emerald-600 transition-colors">
                     <span>{biz.name}</span>
                     {biz.verified && (
                       <span title="Verified Business">
@@ -50,7 +50,7 @@ export default function CityListingsGrid({ businesses }: { businesses: PublicBus
             ) : (
               <span></span>
             )}
-            <Link href={`/business/${biz.slug}`} className="text-xs font-bold text-blue-600 flex items-center gap-1 hover:text-blue-700">
+            <Link href={`/business/${biz.slug}`} className="text-xs font-bold text-emerald-600 flex items-center gap-1 hover:text-emerald-700">
               <span>View Listing</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>

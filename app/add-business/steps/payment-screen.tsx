@@ -46,7 +46,7 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                               stays indexable. It renders ONLY after the user fills the whole
                               form and initiates submit — never as a gate to the form. */}
                           <div>
-                            <span className="text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
+                            <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                               Free Business Submission
                             </span>
                             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
@@ -183,21 +183,21 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                               onClick={() => setSelectedPlan('priority_5')}
                               className={`p-5 rounded-2xl border-2 transition-all cursor-pointer relative flex flex-col justify-between ${
                                 selectedPlan === 'priority_5'
-                                  ? 'border-blue-600 bg-blue-50/40 shadow-lg ring-2 ring-blue-500/20'
+                                  ? 'border-emerald-600 bg-emerald-50/40 shadow-lg ring-2 ring-emerald-500/20'
                                   : 'border-slate-200 hover:border-slate-300 bg-white'
                               }`}
                             >
-                              <div className="absolute -top-3 right-4 px-3 py-0.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-full shadow-xs">
+                              <div className="absolute -top-3 right-4 px-3 py-0.5 bg-gradient-to-r from-emerald-600 to-emerald-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-full shadow-xs">
                                 Recommended
                               </div>
 
                               <div className="space-y-3">
                                 <div className="flex items-center justify-between">
-                                  <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-100 text-blue-800">
+                                  <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">
                                     Standard Plan
                                   </span>
                                   <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                                    selectedPlan === 'priority_5' ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300'
+                                    selectedPlan === 'priority_5' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300'
                                   }`}>
                                     {selectedPlan === 'priority_5' && <Check className="w-3 h-3 stroke-[3]" />}
                                   </div>
@@ -206,7 +206,7 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                                 <div>
                                   <h3 className="text-lg font-extrabold text-slate-900">$5 Standard Plan</h3>
                                   <div className="mt-1 flex items-baseline gap-1">
-                                    <span className="text-2xl font-black text-blue-600">$5.00</span>
+                                    <span className="text-2xl font-black text-emerald-600">$5.00</span>
                                     <span className="text-xs text-slate-500">/ one-time review</span>
                                   </div>
                                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -216,11 +216,11 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
 
                                 <ul className="space-y-2 pt-2 border-t border-slate-200/80 text-xs text-slate-700">
                                   <li className="flex items-start gap-2">
-                                    <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                                     <span><strong>Dedicated Single Page Created:</strong> Permanent company ownership URL (/business/[slug])</span>
                                   </li>
                                   <li className="flex items-start gap-2">
-                                    <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                                     <span><strong>Category List &amp; Grid View:</strong> Shows with "View Full Profile" action</span>
                                   </li>
                                   <li className="flex items-start gap-2">
@@ -244,21 +244,21 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                               onClick={() => setSelectedPlan('authoritative_10')}
                               className={`p-5 rounded-2xl border-2 transition-all cursor-pointer relative flex flex-col justify-between ${
                                 selectedPlan === 'authoritative_10'
-                                  ? 'border-indigo-600 bg-indigo-50/40 shadow-lg ring-2 ring-indigo-500/20'
+                                  ? 'border-emerald-600 bg-emerald-50/40 shadow-lg ring-2 ring-emerald-500/20'
                                   : 'border-slate-200 hover:border-slate-300 bg-white'
                               }`}
                             >
-                              <div className="absolute -top-3 right-4 px-3 py-0.5 bg-gradient-to-r from-amber-500 to-indigo-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-full shadow-xs">
+                              <div className="absolute -top-3 right-4 px-3 py-0.5 bg-gradient-to-r from-amber-500 to-emerald-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-full shadow-xs">
                                 VIP Authority
                               </div>
 
                               <div className="space-y-3">
                                 <div className="flex items-center justify-between">
-                                  <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">
+                                  <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">
                                     Authoritative Plan
                                   </span>
                                   <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                                    selectedPlan === 'authoritative_10' ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-300'
+                                    selectedPlan === 'authoritative_10' ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300'
                                   }`}>
                                     {selectedPlan === 'authoritative_10' && <Check className="w-3 h-3 stroke-[3]" />}
                                   </div>
@@ -267,7 +267,7 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                                 <div>
                                   <h3 className="text-lg font-extrabold text-slate-900">$10 Authoritative Plan</h3>
                                   <div className="mt-1 flex items-baseline gap-1">
-                                    <span className="text-2xl font-black text-indigo-600">$10.00</span>
+                                    <span className="text-2xl font-black text-emerald-600">$10.00</span>
                                     <span className="text-xs text-slate-500">/ one-time review</span>
                                   </div>
                                   <p className="text-xs text-slate-600 mt-2 leading-relaxed">
@@ -277,11 +277,11 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
 
                                 <ul className="space-y-2 pt-2 border-t border-slate-200/80 text-xs text-slate-700">
                                   <li className="flex items-start gap-2">
-                                    <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                                     <span><strong>Dedicated Single Page Created:</strong> High-authority standalone profile</span>
                                   </li>
                                   <li className="flex items-start gap-2">
-                                    <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                                     <span><strong>10 Blog Posts per 60 Days:</strong> Rolling cycle quota (e.g. 7 created = 3 left; refreshes to 10 after 60 days)</span>
                                   </li>
                                   <li className="flex items-start gap-2">
@@ -306,7 +306,7 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                           {/* TRUTHFUL STATEMENT DISCLAIMER */}
                           <div className="p-4 bg-slate-100 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
                             <div className="flex items-center gap-1.5 font-bold text-slate-800">
-                              <Info className="w-4 h-4 text-blue-600 shrink-0" />
+                              <Info className="w-4 h-4 text-emerald-600 shrink-0" />
                               <span>Platform Truthful Disclosure &amp; Search Engine Compliance</span>
                             </div>
                             <p className="text-xs leading-relaxed">
@@ -320,13 +320,13 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                             {/* Header */}
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
                               <div>
-                                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 mb-1.5">
-                                  <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
+                                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 mb-1.5">
+                                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                                   <span>Secure payment processed through Payoneer</span>
                                 </span>
                                 <h4 className="font-extrabold text-slate-900 text-lg">Complete Your Payment</h4>
                                 <p className="text-xs text-slate-600 mt-0.5">
-                                  You selected <strong>{selectedPlanConfig.name}</strong> — <strong className="text-blue-600">${selectedPlanConfig.price.toFixed(2)} USD</strong>.
+                                  You selected <strong>{selectedPlanConfig.name}</strong> — <strong className="text-emerald-600">${selectedPlanConfig.price.toFixed(2)} USD</strong>.
                                 </p>
                               </div>
                               <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 text-right self-start sm:self-auto">
@@ -338,12 +338,12 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                             </div>
 
                             {/* UNIQUE PAYMENT REFERENCE CARD */}
-                            <div className="p-4 bg-gradient-to-br from-slate-50 to-blue-50/30 rounded-2xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="p-4 bg-gradient-to-br from-slate-50 to-emerald-50/30 rounded-2xl border border-emerald-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                               <div className="space-y-0.5">
                                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                                   BizNestUSA Payment Reference
                                 </span>
-                                <p className="text-base sm:text-lg font-mono font-black text-blue-700 tracking-wider">
+                                <p className="text-base sm:text-lg font-mono font-black text-emerald-700 tracking-wider">
                                   {payoneerReference}
                                 </p>
                                 <p className="text-xs text-slate-500">
@@ -380,7 +380,7 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
                               <div className="flex items-center justify-between">
                                 <span className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
-                                  <span className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">1</span>
+                                  <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">1</span>
                                   <span>Complete payment securely through Payoneer</span>
                                 </span>
                                 <span className="text-xs font-bold text-slate-500">Official Checkout Link</span>
@@ -396,7 +396,7 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => setHasClickedCompletedPayment(true)}
-                                    className="flex-1 py-3 px-5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-extrabold rounded-xl shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 text-center"
+                                    className="flex-1 py-3 px-5 bg-gradient-to-r from-emerald-600 to-emerald-600 hover:from-emerald-700 hover:to-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 text-center"
                                   >
                                     <ExternalLink className="w-4 h-4" />
                                     <span>Pay Securely with Payoneer (${selectedPlanConfig.price.toFixed(2)})</span>
@@ -426,13 +426,13 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
 
                             {/* STEP 2: CONFIRMATION & SCREENSHOT FORM (REVEALED WHEN USER HAS PAID OR READY) */}
                             {hasClickedCompletedPayment && (
-                              <div className="p-5 bg-blue-50/40 rounded-2xl border border-blue-200 space-y-4 animate-in fade-in-50">
-                                <div className="flex items-center justify-between pb-2 border-b border-blue-100">
+                              <div className="p-5 bg-emerald-50/40 rounded-2xl border border-emerald-200 space-y-4 animate-in fade-in-50">
+                                <div className="flex items-center justify-between pb-2 border-b border-emerald-100">
                                   <span className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
-                                    <span className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">2</span>
+                                    <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">2</span>
                                     <span>Upload Payment Confirmation &amp; Details</span>
                                   </span>
-                                  <span className="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">
+                                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
                                     Manual Verification Queue
                                   </span>
                                 </div>
@@ -451,7 +451,7 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                                     value={payoneerTxId}
                                     onChange={(e) => setPayoneerTxId(e.target.value)}
                                     placeholder="e.g. 192837465 or Payoneer payment reference"
-                                    className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-mono"
+                                    className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-mono"
                                   />
                                 </div>
 
@@ -465,7 +465,7 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                                     value={customerNote}
                                     onChange={(e) => setCustomerNote(e.target.value)}
                                     placeholder="e.g. Payment sent from company account or payer name"
-                                    className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                                    className="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                                   />
                                 </div>
 
@@ -505,8 +505,8 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                                       </button>
                                     </div>
                                   ) : (
-                                    <label className="p-5 border-2 border-dashed border-amber-300 hover:border-blue-500 bg-amber-50/40 hover:bg-blue-50/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors text-center group">
-                                      <div className="w-10 h-10 rounded-full bg-amber-100 group-hover:bg-blue-100 flex items-center justify-center text-amber-700 group-hover:text-blue-600 transition">
+                                    <label className="p-5 border-2 border-dashed border-amber-300 hover:border-emerald-500 bg-amber-50/40 hover:bg-emerald-50/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors text-center group">
+                                      <div className="w-10 h-10 rounded-full bg-amber-100 group-hover:bg-emerald-100 flex items-center justify-center text-amber-700 group-hover:text-emerald-600 transition">
                                         <Upload className="w-5 h-5" />
                                       </div>
                                       <span className="text-xs font-extrabold text-slate-800">
@@ -559,7 +559,7 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                                 className={`px-8 py-3.5 min-h-[44px] text-white font-extrabold text-sm rounded-xl shadow-xl transition-all inline-flex items-center gap-2 cursor-pointer ${
                                   selectedPlan !== 'free' && !paymentScreenshotBase64
                                     ? 'bg-slate-400 opacity-60 cursor-not-allowed'
-                                    : 'bg-blue-600 hover:bg-blue-700 shadow-blue-600/20'
+                                    : 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/20'
                                 }`}
                               >
                                 <CheckCircle2 className="w-5 h-5" />

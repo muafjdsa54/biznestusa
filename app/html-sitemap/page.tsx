@@ -45,36 +45,36 @@ export default async function HTMLSitemapPage() {
           {/* Core App Pages */}
           <div>
             <h2 className="text-xl font-bold text-slate-900 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-blue-600" />
+              <Building2 className="w-5 h-5 text-emerald-600" />
               <span>Main Portal Sections</span>
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-semibold text-slate-700">
-              <Link href="/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Homepage</Link>
-              <Link href="/about/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">About Us</Link>
-              <Link href="/contact/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Contact Us</Link>
-              <Link href="/business-directory/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Business Search</Link>
-              <Link href="/add-business/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Add Business</Link>
-              <Link href="/categories/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Categories Index</Link>
-              <Link href="/cities/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Cities Index</Link>
-              <Link href="/jobs/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Jobs Portal</Link>
-              <Link href="/post-job/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Post a Job</Link>
-              <Link href="/professionals/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Professionals</Link>
-              <Link href="/blog/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Business Blog</Link>
-              <Link href="/login/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Login</Link>
-              <Link href="/register/" className="p-2.5 bg-slate-50 rounded-xl hover:text-blue-600 border border-slate-100">Register Account</Link>
+              <Link href="/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Homepage</Link>
+              <Link href="/about/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">About Us</Link>
+              <Link href="/contact/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Contact Us</Link>
+              <Link href="/business-directory/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Business Search</Link>
+              <Link href="/add-business/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Add Business</Link>
+              <Link href="/categories/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Categories Index</Link>
+              <Link href="/cities/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Cities Index</Link>
+              <Link href="/jobs/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Jobs Portal</Link>
+              <Link href="/post-job/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Post a Job</Link>
+              <Link href="/professionals/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Professionals</Link>
+              <Link href="/blog/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Business Blog</Link>
+              <Link href="/login/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Login</Link>
+              <Link href="/register/" className="p-2.5 bg-slate-50 rounded-xl hover:text-emerald-600 border border-slate-100">Register Account</Link>
             </div>
           </div>
 
           {/* Verified Business Listings Index */}
           <div>
             <h2 className="text-xl font-bold text-slate-900 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
-              <Store className="w-5 h-5 text-blue-600" />
+              <Store className="w-5 h-5 text-emerald-600" />
               <span>Verified Business Listings Index ({approvedBusinesses.length})</span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs text-slate-600">
               {approvedBusinesses.map((biz) => (
-                <Link key={biz.id || biz.slug} href={`/business/${biz.slug}/`} className="hover:text-blue-600 hover:underline flex items-center gap-1.5 p-1.5 bg-slate-50/50 rounded-lg border border-slate-100">
-                  <span className="text-blue-500 font-bold">•</span>
+                <Link key={biz.id || biz.slug} href={`/business/${biz.slug}/`} className="hover:text-emerald-600 hover:underline flex items-center gap-1.5 p-1.5 bg-slate-50/50 rounded-lg border border-slate-100">
+                  <span className="text-emerald-500 font-bold">•</span>
                   <span className="font-semibold text-slate-800 truncate">{biz.name}</span>
                   <span className="text-slate-400 text-[10px]">({biz.city})</span>
                 </Link>
@@ -90,10 +90,10 @@ export default async function HTMLSitemapPage() {
                 <span>Industry Categories &amp; Sub-Services ({BUSINESS_CATEGORIES.length} Categories, 160 Sub-Services)</span>
               </h2>
               <div className="flex items-center gap-3 text-xs font-semibold">
-                <Link href="/categories/" className="text-blue-600 hover:underline">
+                <Link href="/categories/" className="text-emerald-600 hover:underline">
                   All Categories Hub →
                 </Link>
-                <Link href="/services/" className="text-blue-600 hover:underline">
+                <Link href="/services/" className="text-emerald-600 hover:underline">
                   All Services Hub →
                 </Link>
               </div>
@@ -103,7 +103,7 @@ export default async function HTMLSitemapPage() {
               {BUSINESS_CATEGORIES.map(cat => (
                 <div key={cat.id} className="p-4 bg-slate-50/70 rounded-2xl border border-slate-200/80 space-y-2.5">
                   <div className="flex items-center justify-between pb-1 border-b border-slate-200">
-                    <Link href={`/category/${cat.id}/`} className="font-bold text-slate-900 hover:text-blue-600 text-sm">
+                    <Link href={`/category/${cat.id}/`} className="font-bold text-slate-900 hover:text-emerald-600 text-sm">
                       {cat.name}
                     </Link>
                     <span className="text-[11px] font-semibold text-slate-400">
@@ -114,8 +114,8 @@ export default async function HTMLSitemapPage() {
                   <ul className="space-y-1 text-xs text-slate-600">
                     {cat.subcategories.map(sub => (
                       <li key={sub}>
-                        <Link href={getSubcategoryHref(sub, cat.id)} className="hover:text-blue-600 hover:underline flex items-center gap-1.5">
-                          <span className="text-blue-400">•</span>
+                        <Link href={getSubcategoryHref(sub, cat.id)} className="hover:text-emerald-600 hover:underline flex items-center gap-1.5">
+                          <span className="text-emerald-400">•</span>
                           <span>{sub}</span>
                         </Link>
                       </li>

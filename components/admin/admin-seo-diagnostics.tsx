@@ -54,7 +54,7 @@ export default function AdminSeoDiagnostics() {
   if (loading || !report) {
     return (
       <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center shadow-sm">
-        <RefreshCw className="w-10 h-10 text-blue-600 animate-spin mx-auto mb-4" />
+        <RefreshCw className="w-10 h-10 text-emerald-600 animate-spin mx-auto mb-4" />
         <h3 className="text-lg font-bold text-slate-900">Running Full-Stack SEO Audit...</h3>
         <p className="text-sm text-slate-500 mt-1 max-w-md mx-auto">
           Scanning categories, entity pages, schemas, indexability rules, and topical depth across the ecosystem.
@@ -100,13 +100,13 @@ export default function AdminSeoDiagnostics() {
         </div>
         <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Indexable</p>
-          <p className="text-2xl font-black text-blue-600 mt-1">{report.summary.indexablePages}</p>
+          <p className="text-2xl font-black text-emerald-600 mt-1">{report.summary.indexablePages}</p>
           <span className="text-[10px] text-slate-500 font-medium">Canonical matches</span>
         </div>
         <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Topical Coverage</p>
-          <p className="text-2xl font-black text-indigo-600 mt-1">{report.summary.topicalCoveragePercentage}%</p>
-          <span className="text-[10px] text-indigo-600 font-medium">26 Core Industries</span>
+          <p className="text-2xl font-black text-emerald-600 mt-1">{report.summary.topicalCoveragePercentage}%</p>
+          <span className="text-[10px] text-emerald-600 font-medium">26 Core Industries</span>
         </div>
         <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Orphan Pages</p>
@@ -131,7 +131,7 @@ export default function AdminSeoDiagnostics() {
           onClick={() => setActiveSubTab('topical')}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
             activeSubTab === 'topical'
-              ? 'bg-blue-600 text-white shadow-sm'
+              ? 'bg-emerald-600 text-white shadow-sm'
               : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
           }`}
         >
@@ -196,7 +196,7 @@ export default function AdminSeoDiagnostics() {
                 value={categoryFilter}
                 onChange={e => setCategoryFilter(e.target.value)}
                 placeholder="Filter categories..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
           </div>
@@ -224,7 +224,7 @@ export default function AdminSeoDiagnostics() {
                         href={`/category/${item.categoryId}/`}
                         target="_blank"
                         rel="noreferrer"
-                        className="hover:text-blue-600 flex items-center gap-1"
+                        className="hover:text-emerald-600 flex items-center gap-1"
                       >
                         {item.categoryName} <ArrowUpRight className="w-3 h-3 text-slate-400" />
                       </a>
@@ -240,7 +240,7 @@ export default function AdminSeoDiagnostics() {
                         <div className="w-12 bg-slate-100 rounded-full h-2 overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
-                              item.qualityScore >= 70 ? 'bg-emerald-500' : item.qualityScore >= 40 ? 'bg-blue-500' : 'bg-amber-500'
+                              item.qualityScore >= 70 ? 'bg-emerald-500' : item.qualityScore >= 40 ? 'bg-emerald-500' : 'bg-amber-500'
                             }`}
                             style={{ width: `${item.qualityScore}%` }}
                           />
@@ -254,7 +254,7 @@ export default function AdminSeoDiagnostics() {
                           item.status === 'INDEX'
                             ? 'bg-emerald-100 text-emerald-800'
                             : item.status === 'NEEDS_CONTENT'
-                            ? 'bg-blue-100 text-blue-800'
+                            ? 'bg-emerald-100 text-emerald-800'
                             : item.status === 'NEEDS_LISTINGS'
                             ? 'bg-amber-100 text-amber-800'
                             : 'bg-rose-100 text-rose-800'
@@ -354,7 +354,7 @@ export default function AdminSeoDiagnostics() {
                     {flag.occurrences.map((occ, oIdx) => (
                       <div key={oIdx} className="flex items-center gap-2 text-[11px] text-slate-600">
                         <span className="font-medium text-slate-800">{occ.title}</span>
-                        <a href={occ.url} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline font-mono">
+                        <a href={occ.url} target="_blank" rel="noreferrer" className="text-emerald-600 hover:underline font-mono">
                           {occ.url}
                         </a>
                       </div>
@@ -394,7 +394,7 @@ export default function AdminSeoDiagnostics() {
                 {report.sampleDiagnostics.map((p, idx) => (
                   <tr key={idx} className="hover:bg-slate-50/60 transition">
                     <td className="py-3 px-4">
-                      <a href={p.url} target="_blank" rel="noreferrer" className="font-semibold text-slate-900 hover:text-blue-600 flex items-center gap-1">
+                      <a href={p.url} target="_blank" rel="noreferrer" className="font-semibold text-slate-900 hover:text-emerald-600 flex items-center gap-1">
                         {p.url.replace('https://biznestusa.com', '') || '/'} <ArrowUpRight className="w-3 h-3 text-slate-400" />
                       </a>
                       <span className="text-[10px] text-slate-400 truncate max-w-xs block">{p.title}</span>
@@ -426,7 +426,7 @@ export default function AdminSeoDiagnostics() {
                     <td className="py-3 px-3">
                       <div className="flex flex-wrap gap-1">
                         {p.schemaTypes.map((schema, sIdx) => (
-                          <span key={sIdx} className="px-1.5 py-0.5 bg-blue-50 text-blue-700 border border-blue-200/60 rounded text-[10px] font-mono">
+                          <span key={sIdx} className="px-1.5 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200/60 rounded text-[10px] font-mono">
                             {schema}
                           </span>
                         ))}
@@ -486,32 +486,32 @@ export default function AdminSeoDiagnostics() {
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
             <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <Database className="w-4 h-4 text-blue-600" /> Structured Data & Entity Graph
+              <Database className="w-4 h-4 text-emerald-600" /> Structured Data & Entity Graph
             </h3>
             <div className="space-y-3 text-xs">
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-slate-800">LocalBusiness Schema</p>
                   <p className="text-slate-500 text-[11px]">Populates addressLocality, addressRegion (US state), phone, services catalog, and multi-location departments.</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-slate-800">ProfilePage + Person Schema</p>
                   <p className="text-slate-500 text-[11px]">Conforms to single-person profile guidelines with skills, credentials, portfolio, and social sameAs links.</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-slate-800">JobPosting Schema Isolation</p>
                   <p className="text-slate-500 text-[11px]">Restricted strictly to individual vacancy URLs; excluded from list/category pages to satisfy Google rules.</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-slate-800">FAQPage Schema Integration</p>
                   <p className="text-slate-500 text-[11px]">Automatically generated on category landing pages and business profile pages with user-submitted FAQs.</p>

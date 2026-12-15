@@ -48,7 +48,7 @@ export default function CookiePolicyPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-slate-900">1. Introduction to Cookie Technologies</h2>
               <p>
-                This Cookie Policy explains how <strong>BizNestUSA</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) utilizes cookies, web beacons, pixel tags, and local storage technologies when you access our business directory, jobs platform, and professional registry at <a href="https://www.biznestusa.com/" className="text-blue-600 underline">https://www.biznestusa.com/</a>.
+                This Cookie Policy explains how <strong>BizNestUSA</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) utilizes cookies, web beacons, pixel tags, and local storage technologies when you access our business directory, jobs platform, and professional registry at <a href="https://www.biznestusa.com/" className="text-emerald-600 underline">https://www.biznestusa.com/</a>.
               </p>
               <p>
                 Cookies are compact data packets placed on your web browser or hardware device by web servers. They allow our systems to recognize your browser across sessions, maintain security defenses, authenticate merchant accounts, and record user search preferences across US metropolitan areas.
@@ -101,7 +101,7 @@ export default function CookiePolicyPage() {
                 Most modern web browsers (including Google Chrome, Apple Safari, Mozilla Firefox, and Microsoft Edge) allow users to manage cookie storage settings. You may configure your browser to block third-party cookies, alert you before receiving a cookie, or wipe existing cookies from device cache. Please be aware that blocking functional cookies may limit access to authenticated merchant dashboards and bookmarking features.
               </p>
               <p>
-                For further inquiries concerning our cookie protocols or data rights, please contact our privacy compliance officer at <a href="mailto:privacy@biznestusa.com" className="text-blue-600 underline">privacy@biznestusa.com</a> or via our <a href="/contact" className="text-blue-600 underline">Contact Desk</a>.
+                For further inquiries concerning our cookie protocols or data rights, please contact our privacy compliance officer at <a href="mailto:privacy@biznestusa.com" className="text-emerald-600 underline">privacy@biznestusa.com</a> or via our <a href="/contact" className="text-emerald-600 underline">Contact Desk</a>.
               </p>
             </section>
           </div>

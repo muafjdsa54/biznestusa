@@ -130,7 +130,7 @@ export default async function JobsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
             <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200/70 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
                 01
               </div>
               <h3 className="text-base font-bold text-slate-900">Categories With Open Roles</h3>

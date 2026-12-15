@@ -72,7 +72,7 @@ export default function FAQsPage() {
       <main className="bg-[#F8FAFC] text-slate-800 font-sans min-h-screen pb-16">
         <section className="bg-white border-b border-slate-200 py-16 text-center">
           <div className="max-w-4xl mx-auto px-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
               Help &amp; Documentation
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-4">
@@ -89,7 +89,7 @@ export default function FAQsPage() {
             {faqs.map((faq, i) => (
               <div key={i} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                 <h3 className="font-bold text-slate-900 text-base flex items-start gap-2.5">
-                  <HelpCircle className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                  <HelpCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                   <span>{faq.q}</span>
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 mt-2.5 pl-7.5 leading-relaxed">

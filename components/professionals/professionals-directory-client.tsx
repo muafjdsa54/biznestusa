@@ -167,7 +167,7 @@ export default function ProfessionalsDirectoryClient({ initialProfessionals }: P
             onClick={() => setSelectedProfession(p)}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all cursor-pointer ${
               selectedProfession === p
-                ? 'bg-blue-600 text-white shadow-md'
+                ? 'bg-emerald-600 text-white shadow-md'
                 : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
             }`}
           >
@@ -234,7 +234,7 @@ export default function ProfessionalsDirectoryClient({ initialProfessionals }: P
           <p className="text-xs text-slate-500 max-w-sm mx-auto">Try clearing search terms or selected city to view all profiles.</p>
           <button
             onClick={() => { setQuery(''); setSelectedCity(''); setSelectedProfession('All Professions'); setVerificationFilter('all') }}
-            className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold"
+            className="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold"
           >
             Reset Filters
           </button>
@@ -260,7 +260,7 @@ export default function ProfessionalsDirectoryClient({ initialProfessionals }: P
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <Link
                           href={`/professionals/${pro.username}`}
-                          className="font-extrabold text-slate-900 text-base group-hover:text-blue-600 transition-colors truncate"
+                          className="font-extrabold text-slate-900 text-base group-hover:text-emerald-600 transition-colors truncate"
                         >
                           {pro.name}
                         </Link>
@@ -278,7 +278,7 @@ export default function ProfessionalsDirectoryClient({ initialProfessionals }: P
                         )}
                       </div>
 
-                      <p className="text-xs font-bold text-blue-600 line-clamp-1">{pro.title}</p>
+                      <p className="text-xs font-bold text-emerald-600 line-clamp-1">{pro.title}</p>
                       
                       <div className="flex items-center gap-2 text-[11px] text-slate-500 pt-0.5">
                         <span className="flex items-center gap-1">
@@ -324,7 +324,7 @@ export default function ProfessionalsDirectoryClient({ initialProfessionals }: P
                         target="_blank"
                         rel="noopener noreferrer"
                         title="View LinkedIn Profile"
-                        className="p-2 rounded-xl bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-600 hover:text-white transition-all"
+                        className="p-2 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-all"
                       >
                         <Linkedin className="w-3.5 h-3.5" />
                       </a>
@@ -334,7 +334,7 @@ export default function ProfessionalsDirectoryClient({ initialProfessionals }: P
 
                   <Link
                     href={`/professionals/${pro.username}`}
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-all inline-flex items-center gap-1 shadow-xs"
+                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all inline-flex items-center gap-1 shadow-xs"
                   >
                     <span>View Profile</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -351,13 +351,13 @@ export default function ProfessionalsDirectoryClient({ initialProfessionals }: P
         <div className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-bottom-5 duration-300">
           <Link
             href="/dashboard/professional"
-            className="px-4 py-3 bg-slate-900/95 backdrop-blur-md hover:bg-slate-800 text-white text-xs font-extrabold rounded-2xl shadow-2xl border border-blue-500/40 flex items-center gap-2.5 transition-all hover:scale-105 group"
+            className="px-4 py-3 bg-slate-900/95 backdrop-blur-md hover:bg-slate-800 text-white text-xs font-extrabold rounded-2xl shadow-2xl border border-emerald-500/40 flex items-center gap-2.5 transition-all hover:scale-105 group"
           >
-            <div className="w-6 h-6 rounded-lg bg-blue-600 flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform">
+            <div className="w-6 h-6 rounded-lg bg-emerald-600 flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform">
               <LayoutDashboard className="w-3.5 h-3.5" />
             </div>
             <span>My Dashboard</span>
-            <ArrowRight className="w-3.5 h-3.5 text-blue-400 group-hover:translate-x-0.5 transition-transform" />
+            <ArrowRight className="w-3.5 h-3.5 text-emerald-400 group-hover:translate-x-0.5 transition-transform" />
           </Link>
         </div>
       )}

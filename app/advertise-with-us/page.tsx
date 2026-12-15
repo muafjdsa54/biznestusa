@@ -37,8 +37,8 @@ export default function AdvertiseWithUsPage() {
       <main className="bg-[#F8FAFC] text-slate-800 font-sans min-h-screen pb-16">
         <section className="bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white py-16 sm:py-20 text-center border-b border-slate-800">
           <div className="max-w-4xl mx-auto px-4">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30 mb-4">
-              <Megaphone className="w-3.5 h-3.5 text-blue-400" />
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-4">
+              <Megaphone className="w-3.5 h-3.5 text-emerald-400" />
               <span>High-Intent Commercial Audience</span>
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
@@ -54,7 +54,7 @@ export default function AdvertiseWithUsPage() {
           {/* Key Advantages */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm text-center space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
                 <Target className="w-6 h-6" />
               </div>
               <h3 className="font-bold text-slate-900 text-lg">Hyper-Local Geotargeting</h3>
@@ -87,7 +87,7 @@ export default function AdvertiseWithUsPage() {
           {/* In-Depth Advertising Solutions Guide (300+ words) */}
           <div className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-12 shadow-sm space-y-8">
             <div className="max-w-3xl">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Media Opportunities</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Media Opportunities</span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
                 Flexible Promotional Formats Tailored to Your Growth Strategy
               </h2>
@@ -135,7 +135,7 @@ export default function AdvertiseWithUsPage() {
               <div className="pt-2">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-colors"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-colors"
                 >
                   <span>Inquire with Media Team</span>
                   <ArrowRight className="w-4 h-4" />

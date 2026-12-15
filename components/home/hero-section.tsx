@@ -8,7 +8,7 @@ export default function HeroSection() {
       aria-labelledby="hero-heading"
     >
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p className="inline-flex items-center gap-2 text-blue-600 font-bold text-xs mb-3 tracking-wider uppercase bg-blue-50 px-3.5 py-1 rounded-full border border-blue-200">
+        <p className="inline-flex items-center gap-2 gap-2 px-4 py-1.5 rounded-full bg-emerald-100/80 text-emerald-700 border border-emerald-200 text-xs font-bold tracking-wide uppercase mb-3">
           America&apos;s Business &amp; Talent Directory
         </p>
 
@@ -30,14 +30,14 @@ export default function HeroSection() {
           <Link
             id="hero-list-business-btn"
             href="/add-business"
-            className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 sm:px-8 py-3.5 rounded-xl transition-all text-sm sm:text-base shadow-md hover:shadow-lg text-center"
+            className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-bold px-6 sm:px-8 py-3.5 rounded-2xl transition-all text-sm sm:text-base shadow-lg shadow-emerald-600/20 text-center"
           >
             List Your Business — Free
           </Link>
           <Link
             id="hero-about-btn"
             href="/about"
-            className="bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold px-6 sm:px-8 py-3.5 rounded-xl transition-all text-sm sm:text-base border border-slate-200 text-center"
+            className="bg-white hover:border-emerald-500 text-slate-700 font-bold px-6 sm:px-8 py-3.5 rounded-2xl transition-all text-sm sm:text-base border border-slate-200 text-center"
           >
             Learn More About Us
           </Link>

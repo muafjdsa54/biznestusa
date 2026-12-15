@@ -54,7 +54,7 @@ export default function AddCompanyPage() {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
         <div className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-12 shadow-sm space-y-6">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Employer Registration Standards</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Employer Registration Standards</span>
             <h2 className="text-2xl font-bold text-slate-900 mt-1">
               Corporate Onboarding Guidelines &amp; Compliance Standards
             </h2>
@@ -65,7 +65,7 @@ export default function AddCompanyPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
-              <Building2 className="w-6 h-6 text-blue-600" />
+              <Building2 className="w-6 h-6 text-emerald-600" />
               <h3 className="font-bold text-slate-900 text-sm">Entity Verification</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 We verify active commercial incorporation filings (LLC, C-Corp, S-Corp, 501(c)(3)) across relevant US state Secretary of State commercial records.
@@ -129,7 +129,7 @@ export default function AddCompanyPage() {
               {faqItems.map((item, idx) => (
                 <div key={idx} className="p-5 bg-slate-50 rounded-2xl border border-slate-200/60 space-y-1.5">
                   <h4 className="text-xs sm:text-sm font-bold text-slate-900 flex items-start gap-2">
-                    <HelpCircle className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                    <HelpCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <span>{item.q}</span>
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed pl-6">

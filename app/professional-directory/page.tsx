@@ -65,7 +65,7 @@ export default function ProfessionalDirectoryHub() {
         <section className="bg-white border-b border-slate-200/80 py-12 lg:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
                 <Users className="w-3.5 h-3.5" />
                 <span>Skilled Talent Marketplace</span>
               </div>
@@ -79,14 +79,14 @@ export default function ProfessionalDirectoryHub() {
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   href="/professionals"
-                  className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2"
+                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2"
                 >
                   <Search className="w-4 h-4" />
                   <span>Browse Professionals</span>
                 </Link>
                 <Link
                   href="/register/professional"
-                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2"
+                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2"
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>Create Your Free Profile</span>
@@ -102,10 +102,10 @@ export default function ProfessionalDirectoryHub() {
           <section className="space-y-6">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3">
               <h2 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-                <Award className="w-6 h-6 text-indigo-600" />
+                <Award className="w-6 h-6 text-emerald-600" />
                 <span>Explore Specializations</span>
               </h2>
-              <Link href="/professionals" className="text-xs font-bold text-indigo-600 hover:underline">
+              <Link href="/professionals" className="text-xs font-bold text-emerald-600 hover:underline">
                 View All Talent →
               </Link>
             </div>
@@ -135,7 +135,7 @@ export default function ProfessionalDirectoryHub() {
                   <div className="pt-3">
                     <Link
                       href={`/professionals?profession=${encodeURIComponent(cat.professions[0])}`}
-                      className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+                      className="text-xs font-bold text-emerald-600 hover:text-emerald-800 flex items-center gap-1"
                     >
                       <span>Find {cat.name} Specialists</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -149,14 +149,14 @@ export default function ProfessionalDirectoryHub() {
           {/* Dedicated Profile Value Proposition */}
           <section className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-xs space-y-6">
             <div className="max-w-2xl space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
                 Self-Service Profile Advantage
               </span>
               <h3 className="text-2xl font-extrabold text-slate-900">
                 A Dedicated Public Portfolio Page Built for Direct Client Inquiries
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                When you create your profile, BizNest USA generates a dedicated, permanent public URL (e.g., <code className="text-indigo-600 font-mono text-xs">/professionals/your-name/</code>) that acts as your online portfolio.
+                When you create your profile, BizNest USA generates a dedicated, permanent public URL (e.g., <code className="text-emerald-600 font-mono text-xs">/professionals/your-name/</code>) that acts as your online portfolio.
               </p>
             </div>
 
@@ -189,7 +189,7 @@ export default function ProfessionalDirectoryHub() {
             <div className="pt-2">
               <Link
                 href="/register/professional"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-xs transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-xs transition-colors"
               >
                 <span>Create Your Professional Profile Now</span>
                 <ArrowRight className="w-4 h-4" />

@@ -38,13 +38,13 @@ export default function StickyWebsiteBanner({ businessName, className = '' }: St
         <div className="flex items-center justify-between gap-3">
           {/* Left info badge & message */}
           <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 shadow-xs">
               <Globe className="w-5 h-5" />
             </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
                   <Sparkles className="w-2.5 h-2.5" />
                   <span>Free Consultation</span>
                 </span>
@@ -65,7 +65,7 @@ export default function StickyWebsiteBanner({ businessName, className = '' }: St
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href={contactUrl}
-              className="px-3.5 sm:px-4 py-2 sm:py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 sm:px-4 py-2 sm:py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <span>Get Website Help</span>
               <MessageSquare className="w-3.5 h-3.5" />

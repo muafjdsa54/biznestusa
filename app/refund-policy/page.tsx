@@ -86,14 +86,14 @@ export default function RefundPolicyPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-slate-900">4. Subscription Cancellations &amp; Renewals</h2>
               <p>
-                Recurring sponsorships or monthly featured listing subscriptions may be cancelled at any time by the account administrator through their merchant dashboard or by emailing <a href="mailto:billing@biznestusa.com" className="text-blue-600 underline">billing@biznestusa.com</a> at least 3 business days prior to the next scheduled renewal date. Upon cancellation, your promotional features will remain active until the end of the current paid billing cycle without additional charges.
+                Recurring sponsorships or monthly featured listing subscriptions may be cancelled at any time by the account administrator through their merchant dashboard or by emailing <a href="mailto:billing@biznestusa.com" className="text-emerald-600 underline">billing@biznestusa.com</a> at least 3 business days prior to the next scheduled renewal date. Upon cancellation, your promotional features will remain active until the end of the current paid billing cycle without additional charges.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-slate-900">5. Billing Dispute Procedures &amp; Processing Timelines</h2>
               <p>
-                To request a refund or dispute an invoice charge, please contact our accounting department at <a href="mailto:billing@biznestusa.com" className="text-blue-600 underline">billing@biznestusa.com</a> with your company name, account email, transaction ID, and explanation. We review all claims within 3 business days. Approved refunds are credited to the original payment method within 5 to 10 business days depending on your financial institution.
+                To request a refund or dispute an invoice charge, please contact our accounting department at <a href="mailto:billing@biznestusa.com" className="text-emerald-600 underline">billing@biznestusa.com</a> with your company name, account email, transaction ID, and explanation. We review all claims within 3 business days. Approved refunds are credited to the original payment method within 5 to 10 business days depending on your financial institution.
               </p>
             </section>
           </div>

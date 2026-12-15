@@ -9,12 +9,12 @@ const features = [
   {
     title: "Nationwide Reach",
     description: "Explore businesses, skilled professionals, and job opportunities across neighborhoods and communities throughout the United States on BizNest USA.",
-    icon: <Users className="w-8 h-8 text-blue-500" />
+    icon: <Users className="w-8 h-8 text-emerald-500" />
   },
   {
     title: "Direct Contact",
     description: "Connect directly via phone, corporate websites, and business emails without registration walls or hidden paywalls.",
-    icon: <ShieldCheck className="w-8 h-8 text-indigo-500" />
+    icon: <ShieldCheck className="w-8 h-8 text-emerald-500" />
   },
   {
     title: "Fast & Mobile First",

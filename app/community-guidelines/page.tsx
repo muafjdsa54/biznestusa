@@ -101,7 +101,7 @@ export default function CommunityGuidelinesPage() {
                 Violations of these guidelines are addressed through progressive sanctions, which include content removal, verified badge revocation, profile suspension, or permanent domain blacklisting. Suspected legal infractions or fraudulent commercial activities are referred to appropriate municipal or federal enforcement agencies.
               </p>
               <p>
-                To report suspected violations, please submit a report through our <a href="/report-abuse" className="text-blue-600 underline">Report Abuse</a> center or email our Trust &amp; Safety officers at <a href="mailto:safety@biznestusa.com" className="text-blue-600 underline">safety@biznestusa.com</a>.
+                To report suspected violations, please submit a report through our <a href="/report-abuse" className="text-emerald-600 underline">Report Abuse</a> center or email our Trust &amp; Safety officers at <a href="mailto:safety@biznestusa.com" className="text-emerald-600 underline">safety@biznestusa.com</a>.
               </p>
             </section>
           </div>

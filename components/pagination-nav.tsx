@@ -42,9 +42,9 @@ export default function PaginationNav({
   const end = Math.min(page * pageSize, total)
 
   const prevClass =
-    'px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors disabled:opacity-50'
+    'px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors disabled:opacity-50'
   const nextClass =
-    'px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors disabled:opacity-50'
+    'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors disabled:opacity-50'
   const disabledClass =
     'px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-400'
 

@@ -240,23 +240,28 @@ export function isValidEmail(email?: string | null): boolean {
 }
 
 /**
- * Validates Password strength (at least 6 characters).
+ * Password policy (2026-12-15 user order): minimum 8 characters with
+ * uppercase, lowercase, number and symbol. Enforced in every account
+ * creation flow (register, professional register, add-business signup).
  */
+export interface PasswordRule { id: string; label: string; test: (pw: string) => boolean }
+export const PASSWORD_RULES: PasswordRule[] = [
+  { id: 'length', label: 'At least 8 characters', test: (pw) => pw.length >= 8 },
+  { id: 'uppercase', label: 'One uppercase letter (A-Z)', test: (pw) => /[A-Z]/.test(pw) },
+  { id: 'lowercase', label: 'One lowercase letter (a-z)', test: (pw) => /[a-z]/.test(pw) },
+  { id: 'number', label: 'One number (0-9)', test: (pw) => /[0-9]/.test(pw) },
+  { id: 'symbol', label: 'One symbol (e.g. ! @ # $ %)', test: (pw) => /[^A-Za-z0-9]/.test(pw) },
+]
+export function passwordRuleResults(password?: string | null) {
+  const pw = password || ''
+  return PASSWORD_RULES.map((r) => ({ id: r.id, label: r.label, passed: r.test(pw) }))
+}
 export function validatePassword(password?: string | null): ValidationResult {
-  if (!password || typeof password !== 'string') {
-    return { isValid: false, error: 'Password is required.' }
-  }
-
-  if (password.length < 6) {
-    return { isValid: false, error: 'Password must be at least 6 characters long.' }
-  }
-
+  if (!password || typeof password !== 'string') return { isValid: false, error: 'Password is required.' }
+  const failed = passwordRuleResults(password).filter((r) => !r.passed)
+  if (failed.length) return { isValid: false, error: `Password must include: ${failed.map((r) => r.label.toLowerCase()).join(', ')}.` }
   return { isValid: true }
 }
-
-/**
- * Returns true if password has minimum required length.
- */
 export function isValidPassword(password?: string | null): boolean {
   return validatePassword(password).isValid
 }

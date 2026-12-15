@@ -81,7 +81,7 @@ export default async function ProfessionalsPage() {
         <div className="max-w-7xl mx-auto space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold border border-blue-500/30">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">
                 <Users className="w-3.5 h-3.5" />
                 <span>Hire Freelance Professionals Across the United States</span>
               </span>
@@ -96,7 +96,7 @@ export default async function ProfessionalsPage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <Link
                 href="/register/professional"
-                className="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-105"
+                className="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-105"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>Create Professional Profile</span>
@@ -105,7 +105,7 @@ export default async function ProfessionalsPage() {
                 href="/login?role=professional"
                 className="px-4 py-3 bg-slate-800/90 hover:bg-slate-800 text-slate-200 hover:text-white text-xs font-bold rounded-xl border border-slate-700 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <LogIn className="w-4 h-4 text-blue-400" />
+                <LogIn className="w-4 h-4 text-emerald-400" />
                 <span>Dashboard Login</span>
               </Link>
             </div>
@@ -122,7 +122,7 @@ export default async function ProfessionalsPage() {
         {/* In-Depth Editorial & Professional Standards Guide (350+ words of real content) */}
         <section className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-12 shadow-sm space-y-8">
           <div className="max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Professional Directory Guide</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Professional Directory Guide</span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
               How to Hire a Freelancer or Independent Professional in the USA
             </h2>
@@ -133,7 +133,7 @@ export default async function ProfessionalsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
             <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200/70 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
                 01
               </div>
               <h3 className="text-base font-bold text-slate-900">State Licensure &amp; Boards</h3>
@@ -163,12 +163,12 @@ export default async function ProfessionalsPage() {
             </div>
           </div>
 
-          <div className="p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-200/80 space-y-3">
-            <div className="flex items-center gap-2 text-blue-800 font-bold text-sm">
-              <ShieldCheck className="w-5 h-5 text-blue-600" />
+          <div className="p-6 bg-gradient-to-r from-emerald-50 to-emerald-50 rounded-2xl border border-emerald-200/80 space-y-3">
+            <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+              <ShieldCheck className="w-5 h-5 text-emerald-600" />
               <span>BizNestUSA Practitioner Verification Standard</span>
             </div>
-            <p className="text-xs text-blue-950/80 leading-relaxed">
+            <p className="text-xs text-emerald-950/80 leading-relaxed">
               The green Verified badge is awarded by an administrator only after our team reviews the evidence a professional submits, such as a license number or verification document. Not every profile is verified — check the badge on each profile, and always confirm a license directly with the issuing authority before hiring.
             </p>
           </div>
@@ -182,7 +182,7 @@ export default async function ProfessionalsPage() {
               {faqItems.map((item, idx) => (
                 <div key={idx} className="p-5 bg-slate-50 rounded-2xl border border-slate-200/60 space-y-2">
                   <h4 className="text-xs sm:text-sm font-bold text-slate-900 flex items-start gap-2">
-                    <HelpCircle className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                    <HelpCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <span>{item.q}</span>
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed pl-6">

@@ -13,6 +13,7 @@ import {
 import { toast } from 'sonner'
 import { ProfessionalItem } from '@/lib/data'
 import { getProfessionalForDashboard, submitVerificationRequest } from '@/lib/professional-service'
+import { auth } from '@/lib/firebase'
 
 function ProfessionalVerificationContent() {
   const router = useRouter()
@@ -37,14 +38,10 @@ function ProfessionalVerificationContent() {
       setLoading(true)
       try {
         const urlUsername = searchParams.get('username') || ''
-        let userIdentifier = urlUsername
-        if (!userIdentifier) {
-          const session = sessionStorage.getItem('biznestusa_user_session') || localStorage.getItem('biznestusa_user_session') || sessionStorage.getItem('listpak_user_session') || localStorage.getItem('listpak_user_session')
-          if (session) {
-            const parsed = JSON.parse(session)
-            userIdentifier = parsed.username || parsed.email || ''
-          }
-        }
+        // Identity ONLY from Firebase Auth (dashboard layout AuthGuard
+        // already redirects unauthenticated users); stored sessions are
+        // never trusted.
+        const userIdentifier = urlUsername || auth.currentUser?.email || ''
 
         const pro = await getProfessionalForDashboard(userIdentifier)
         setProfile(pro)
@@ -119,7 +116,7 @@ function ProfessionalVerificationContent() {
       <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
         <Navbar />
         <main className="max-w-3xl mx-auto px-4 py-20 flex-1 flex flex-col items-center justify-center">
-          <div className="w-12 h-12 rounded-full border-4 border-blue-600 border-t-transparent animate-spin mb-4" />
+          <div className="w-12 h-12 rounded-full border-4 border-emerald-600 border-t-transparent animate-spin mb-4" />
           <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Loading verification details...</p>
         </main>
         <Footer />
@@ -146,10 +143,10 @@ function ProfessionalVerificationContent() {
         </div>
 
         {/* Hero Banner */}
-        <div className="bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-blue-800 shadow-xl space-y-4">
+        <div className="bg-gradient-to-r from-emerald-900 via-emerald-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-emerald-800 shadow-xl space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold border border-blue-500/30">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>Official Verified Professional Status</span>
               </span>
@@ -162,7 +159,7 @@ function ProfessionalVerificationContent() {
             </div>
             
             <div className="px-4 py-3 bg-white/10 rounded-2xl border border-white/20 backdrop-blur-xs text-center shrink-0">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block">Verification Fee</span>
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 block">Verification Fee</span>
               <span className="text-2xl font-extrabold text-white">Free</span>
             </div>
           </div>
@@ -184,9 +181,9 @@ function ProfessionalVerificationContent() {
               </p>
             </div>
 
-            <div className="p-5 bg-gradient-to-br from-blue-50 to-indigo-50/50 rounded-2xl border border-blue-200 text-left max-w-md mx-auto space-y-2 text-xs text-slate-700">
+            <div className="p-5 bg-gradient-to-br from-emerald-50 to-emerald-50/50 rounded-2xl border border-emerald-200 text-left max-w-md mx-auto space-y-2 text-xs text-slate-700">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-blue-600 shrink-0" />
+                <Clock className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span><strong>Review Timeline:</strong> 1 to 2 business days</span>
               </div>
               <div className="flex items-center gap-2">
@@ -198,7 +195,7 @@ function ProfessionalVerificationContent() {
             <div className="pt-2 flex flex-wrap justify-center gap-3">
               <Link
                 href="/dashboard/professional"
-                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md transition"
+                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition"
               >
                 Back to Dashboard
               </Link>
@@ -239,7 +236,7 @@ function ProfessionalVerificationContent() {
                 <select
                   value={credentialType}
                   onChange={(e) => setCredentialType(e.target.value)}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 >
                   <option value="State Professional License">State Professional License (Medical, Legal, Engineering, Contractor)</option>
                   <option value="Board Certification / Registry">Board Certification / National Registry</option>
@@ -258,7 +255,7 @@ function ProfessionalVerificationContent() {
                     value={licenseNumber}
                     onChange={(e) => setLicenseNumber(e.target.value)}
                     placeholder="e.g. CA-MD-982341 or NY-BAR-77123"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-mono"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-mono"
                   />
                 </div>
 
@@ -269,7 +266,7 @@ function ProfessionalVerificationContent() {
                     value={issuingState}
                     onChange={(e) => setIssuingState(e.target.value)}
                     placeholder="e.g. California, New York, Texas"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
               </div>
@@ -284,7 +281,7 @@ function ProfessionalVerificationContent() {
                   value={verificationUrl}
                   onChange={(e) => setVerificationUrl(e.target.value)}
                   placeholder="https://search.dca.ca.gov/... or official state board registry link"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
@@ -297,7 +294,7 @@ function ProfessionalVerificationContent() {
                 {docBase64 ? (
                   <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 text-xs">
-                      <FileText className="w-5 h-5 text-blue-600 shrink-0" />
+                      <FileText className="w-5 h-5 text-emerald-600 shrink-0" />
                       <span className="font-bold text-slate-800 truncate">{docFileName || 'Credential Document Attached'}</span>
                     </div>
                     <button
@@ -310,8 +307,8 @@ function ProfessionalVerificationContent() {
                     </button>
                   </div>
                 ) : (
-                  <label className="p-6 border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50/70 hover:bg-blue-50/30 rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer transition text-center">
-                    <Upload className="w-6 h-6 text-blue-600" />
+                  <label className="p-6 border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-slate-50/70 hover:bg-emerald-50/30 rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer transition text-center">
+                    <Upload className="w-6 h-6 text-emerald-600" />
                     <span className="text-xs font-bold text-slate-800">
                       Click to upload license certificate, diploma, or business card
                     </span>
@@ -329,7 +326,7 @@ function ProfessionalVerificationContent() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs rounded-2xl shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-2xl shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>{isSubmitting ? 'Submitting...' : 'Submit Verification Credentials'}</span>
@@ -380,7 +377,7 @@ export default function ProfessionalVerificationPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin" />
       </div>
     }>
       <ProfessionalVerificationContent />

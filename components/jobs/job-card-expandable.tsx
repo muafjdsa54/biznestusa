@@ -111,13 +111,13 @@ export default function JobCardExpandable({ job }: JobCardExpandableProps) {
                 {job.type}
               </span>
               {job.cities && job.cities.length > 1 && (
-                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">
+                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                   {job.cities.length} Cities
                 </span>
               )}
             </div>
 
-            <h3 className="font-extrabold text-slate-900 text-base sm:text-lg group-hover:text-blue-600 transition-colors leading-snug">
+            <h3 className="font-extrabold text-slate-900 text-base sm:text-lg group-hover:text-emerald-600 transition-colors leading-snug">
               {job.title}
             </h3>
 
@@ -125,7 +125,7 @@ export default function JobCardExpandable({ job }: JobCardExpandableProps) {
               {job.companySlug ? (
                 <Link
                   href={`/companies/${job.companySlug}`}
-                  className="font-bold text-blue-600 hover:underline flex items-center gap-1"
+                  className="font-bold text-emerald-600 hover:underline flex items-center gap-1"
                 >
                   <Building2 className="w-3.5 h-3.5" />
                   <span>{job.company}</span>
@@ -170,14 +170,14 @@ export default function JobCardExpandable({ job }: JobCardExpandableProps) {
             
             {/* Multi-branch list if applicable */}
             {job.cities && job.cities.length > 1 && (
-              <div className="p-3 bg-blue-50/70 rounded-2xl border border-blue-200/60 text-xs space-y-1.5">
-                <span className="font-bold text-blue-900 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-blue-600" />
+              <div className="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-200/60 text-xs space-y-1.5">
+                <span className="font-bold text-emerald-900 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-emerald-600" />
                   <span>Available Across {job.cities.length} Cities:</span>
                 </span>
                 <div className="flex flex-wrap gap-1.5 pt-0.5">
                   {job.cities.map(c => (
-                    <span key={c} className="px-2 py-0.5 bg-white text-blue-800 rounded-lg text-[11px] font-bold border border-blue-100 shadow-2xs">
+                    <span key={c} className="px-2 py-0.5 bg-white text-emerald-800 rounded-lg text-[11px] font-bold border border-emerald-100 shadow-2xs">
                       📍 {c}
                     </span>
                   ))}
@@ -215,7 +215,7 @@ export default function JobCardExpandable({ job }: JobCardExpandableProps) {
                 <div className="space-y-1.5">
                   {job.requirements.map((req, i) => (
                     <div key={i} className="flex items-start gap-2 text-slate-700">
-                      <Check className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
+                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                       <span>{req}</span>
                     </div>
                   ))}
@@ -279,7 +279,7 @@ export default function JobCardExpandable({ job }: JobCardExpandableProps) {
               setApplicationSubmitted(false)
               setShowApplyModal(true)
             }}
-            className="px-5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-extrabold rounded-xl shadow-md shadow-blue-500/20 transition-all flex items-center gap-1.5 cursor-pointer hover:scale-102"
+            className="px-5 py-2 bg-gradient-to-r from-emerald-600 to-emerald-600 hover:from-emerald-700 hover:to-emerald-700 text-white text-xs font-extrabold rounded-xl shadow-md shadow-emerald-500/20 transition-all flex items-center gap-1.5 cursor-pointer hover:scale-102"
           >
             <span>Apply Now</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -298,7 +298,7 @@ export default function JobCardExpandable({ job }: JobCardExpandableProps) {
             {/* Modal Header */}
             <div className="flex justify-between items-start border-b border-slate-100 pb-4">
               <div className="space-y-0.5">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
                   Choose Application Method
                 </span>
                 <h3 className="font-extrabold text-slate-900 text-lg sm:text-xl">{job.title}</h3>
@@ -317,7 +317,7 @@ export default function JobCardExpandable({ job }: JobCardExpandableProps) {
               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
                 <div className="flex justify-between items-center">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
                       <ExternalLink className="w-4 h-4" />
                     </div>
                     <div>
@@ -329,7 +329,7 @@ export default function JobCardExpandable({ job }: JobCardExpandableProps) {
                     href={careerSiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Go to Website</span>
                     <ExternalLink className="w-3 h-3" />
@@ -436,12 +436,12 @@ export default function JobCardExpandable({ job }: JobCardExpandableProps) {
 
                   {/* CASE 2: REGISTERED BUT UNVERIFIED */}
                   {profileUnverified && (
-                    <div className="p-4 bg-blue-50 rounded-2xl border border-blue-200 text-xs space-y-3 animate-in fade-in-50">
-                      <div className="flex items-start gap-2.5 text-blue-900">
-                        <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                    <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-200 text-xs space-y-3 animate-in fade-in-50">
+                      <div className="flex items-start gap-2.5 text-emerald-900">
+                        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                         <div>
                           <strong className="block font-bold">Profile Verification Required</strong>
-                          <p className="text-[11px] text-blue-800 mt-0.5 leading-relaxed">
+                          <p className="text-[11px] text-emerald-800 mt-0.5 leading-relaxed">
                             Your profile has been created, but it is not verified yet. Please verify your profile to activate verified job applications and send your credentials to hiring employers.
                           </p>
                         </div>
@@ -450,7 +450,7 @@ export default function JobCardExpandable({ job }: JobCardExpandableProps) {
                       <div>
                         <Link
                           href="/dashboard/professional/verify"
-                          className="w-full px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs transition-all"
+                          className="w-full px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-xs transition-all"
                         >
                           <ShieldCheck className="w-4 h-4" />
                           <span>Verify Profile Now</span>

@@ -140,7 +140,7 @@ function LoginForm() {
   return (
     <div className="max-w-md w-full bg-white border border-slate-200 rounded-3xl p-8 sm:p-10 shadow-xl space-y-6">
       <div className="text-center space-y-2">
-        <div className="inline-flex p-3.5 rounded-2xl bg-blue-50 text-blue-600 shadow-inner">
+        <div className="inline-flex p-3.5 rounded-2xl bg-emerald-50 text-emerald-600 shadow-inner">
           <LogIn className="w-8 h-8" />
         </div>
         <h1 className="text-2xl font-extrabold text-slate-900">Sign In to BizNest USA</h1>
@@ -155,7 +155,7 @@ function LoginForm() {
           type="button"
           onClick={() => setAccountType('professional')}
           className={`py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-            accountType === 'professional' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:text-slate-900'
+            accountType === 'professional' ? 'bg-emerald-600 text-white shadow-md' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           <User className="w-3.5 h-3.5" />
@@ -214,7 +214,7 @@ function LoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder={accountType === 'professional' ? 'john@professional.com' : 'owner@company.com'}
-              className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-600"
+              className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-600"
             />
           </div>
         </div>
@@ -229,7 +229,7 @@ function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full pl-10 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-blue-600"
+              className="w-full pl-10 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-emerald-600"
             />
             <button
               type="button"
@@ -244,7 +244,7 @@ function LoginForm() {
             <button
               type="button"
               onClick={() => { setShowForgot(!showForgot); setResetSent(false); setErrorMsg(''); setInfoMsg('') }}
-              className="text-xs text-blue-600 font-bold hover:underline cursor-pointer"
+              className="text-xs text-emerald-600 font-bold hover:underline cursor-pointer"
             >
               Forgot password?
             </button>
@@ -252,15 +252,15 @@ function LoginForm() {
         </div>
 
         {showForgot && (
-          <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-xl space-y-2">
-            <p className="text-xs text-blue-900 font-medium">
+          <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
+            <p className="text-xs text-emerald-900 font-medium">
               We will send a password reset link to the email address above.
             </p>
             <button
               type="button"
               onClick={handleForgotPassword}
               disabled={isLoading || resetSent}
-              className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+              className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition-colors cursor-pointer disabled:opacity-50"
             >
               {resetSent ? 'Reset Email Sent' : 'Send Password Reset Email'}
             </button>
@@ -271,7 +271,7 @@ function LoginForm() {
           type="submit"
           disabled={isLoading}
           className={`w-full py-3.5 text-white font-bold text-sm rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
-            accountType === 'professional' ? 'bg-blue-600 hover:bg-blue-700' : 'bg-slate-900 hover:bg-slate-800'
+            accountType === 'professional' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-slate-900 hover:bg-slate-800'
           }`}
         >
           <span>{isLoading ? 'Signing in...' : 'Sign In'}</span>
@@ -284,7 +284,7 @@ function LoginForm() {
           Don&apos;t have an account yet?{' '}
           <Link
             href={accountType === 'professional' ? '/register/professional' : '/register'}
-            className="text-blue-600 font-bold hover:underline"
+            className="text-emerald-600 font-bold hover:underline"
           >
             Create Account
           </Link>

@@ -126,7 +126,7 @@ export function ProfessionalHeroActions({ proName, proUsername }: ProfessionalHe
       {/* Contact Button Island trigger */}
       <button
         onClick={() => setShowContactModal(true)}
-        className="w-full sm:w-auto px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
+        className="w-full sm:w-auto px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
       >
         <Mail className="w-4 h-4" />
         <span>Contact Professional</span>
@@ -153,7 +153,7 @@ export function ProfessionalHeroActions({ proName, proUsername }: ProfessionalHe
                   value={senderName}
                   onChange={(e) => setSenderName(filterPersonNameInput(e.target.value))}
                   placeholder="e.g. Robert Smith"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                 />
                 <p className="text-[10px] text-slate-400 mt-0.5">Alphabetic letters only (no numbers like &quot;232&quot;).</p>
               </div>
@@ -166,7 +166,7 @@ export function ProfessionalHeroActions({ proName, proUsername }: ProfessionalHe
                   value={senderEmail}
                   onChange={(e) => setSenderEmail(e.target.value)}
                   placeholder="name@company.com"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -183,7 +183,7 @@ export function ProfessionalHeroActions({ proName, proUsername }: ProfessionalHe
                     value={senderWhatsApp}
                     onChange={(e) => setSenderWhatsApp(formatUsPhone(e.target.value))}
                     placeholder="+1 (555) 234-5678"
-                    className="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 font-mono font-semibold"
+                    className="w-full pl-9 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 font-mono font-semibold"
                   />
                   <MessageCircle className="w-4 h-4 text-[#25D366] absolute left-3 top-3" />
                 </div>
@@ -200,7 +200,7 @@ export function ProfessionalHeroActions({ proName, proUsername }: ProfessionalHe
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Describe your project scope, timeline, or requirements..."
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -215,7 +215,7 @@ export function ProfessionalHeroActions({ proName, proUsername }: ProfessionalHe
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
+                  className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
@@ -433,7 +433,7 @@ export function ProfessionalReviewsSection({ proName, proUsername: proUsernamePr
                   value={reviewerName}
                   onChange={(e) => setReviewerName(filterPersonNameInput(e.target.value))}
                   placeholder="e.g. Emily Davis"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                 />
                 <p className="text-[10px] text-slate-400 mt-0.5">Letters only (no numbers like &quot;232&quot;).</p>
               </div>
@@ -461,7 +461,7 @@ export function ProfessionalReviewsSection({ proName, proUsername: proUsernamePr
                   value={reviewerComment}
                   onChange={(e) => setReviewerComment(e.target.value)}
                   placeholder="Share your experience working with this professional..."
-                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -497,7 +497,7 @@ export function ProfessionalFaqsSection({ faqs }: { faqs: FaqItem[] }) {
   return (
     <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-4">
       <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-        <HelpCircle className="w-5 h-5 text-blue-600" />
+        <HelpCircle className="w-5 h-5 text-emerald-600" />
         <span>Frequently Asked Questions</span>
       </h2>
       <div className="space-y-3">

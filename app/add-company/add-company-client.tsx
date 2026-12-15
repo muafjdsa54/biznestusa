@@ -144,8 +144,8 @@ export default function AddCompanyClient() {
           <p className="font-extrabold">Sign in to submit your company profile</p>
           <p className="text-amber-800 leading-relaxed">Submitting requires a signed-in account with a verified email. Your profile is reviewed before it goes public.</p>
           <p className="pt-1">
-            <Link href="/login" className="font-bold text-blue-700 underline mr-3">Log in</Link>
-            <Link href="/register" className="font-bold text-blue-700 underline">Create an account</Link>
+            <Link href="/login" className="font-bold text-emerald-700 underline mr-3">Log in</Link>
+            <Link href="/register" className="font-bold text-emerald-700 underline">Create an account</Link>
           </p>
         </div>
       )}
@@ -153,7 +153,7 @@ export default function AddCompanyClient() {
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-1">
           <p className="font-extrabold">Verify your email to submit</p>
           <p className="text-amber-800 leading-relaxed">We sent a verification link to {authUser.email}. Your profile can only be submitted after you verify.</p>
-          <button type="button" onClick={handleResendVerification} disabled={resendingVerification} className="font-bold text-blue-700 underline disabled:opacity-50 cursor-pointer">
+          <button type="button" onClick={handleResendVerification} disabled={resendingVerification} className="font-bold text-emerald-700 underline disabled:opacity-50 cursor-pointer">
             {resendingVerification ? 'Sending…' : 'Resend verification email'}
           </button>
         </div>
@@ -333,7 +333,7 @@ export default function AddCompanyClient() {
 
       <section className="bg-white text-slate-900 pt-10 pb-12 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
         <div className="max-w-4xl mx-auto space-y-4 text-center sm:text-left">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
             <Briefcase className="w-3.5 h-3.5" />
             <span>Company Hiring &amp; HR Profile</span>
           </span>
@@ -347,7 +347,7 @@ export default function AddCompanyClient() {
 
           <div className="pt-2 flex flex-wrap items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs gap-2">
             <span className="text-slate-600 font-medium">Looking for individual professional registration instead?</span>
-            <Link href="/add-professional" className="text-blue-600 hover:text-blue-800 font-bold underline flex items-center gap-1 shrink-0">
+            <Link href="/add-professional" className="text-emerald-600 hover:text-emerald-800 font-bold underline flex items-center gap-1 shrink-0">
               <UserCheck className="w-3.5 h-3.5" />
               <span>Go to Professional Registration</span>
             </Link>
@@ -378,7 +378,7 @@ export default function AddCompanyClient() {
             <div className="pt-4 flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/post-job"
-                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-lg transition-colors flex items-center justify-center gap-2"
+                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-lg transition-colors flex items-center justify-center gap-2"
               >
                 <span>Post First Job Opening</span>
                 <ArrowRight className="w-4 h-4" />
@@ -407,9 +407,9 @@ export default function AddCompanyClient() {
                   onClick={() => s.num < currentStep && setCurrentStep(s.num)}
                   className={`py-2 px-1 rounded-xl transition-all font-bold ${
                     currentStep === s.num
-                      ? 'bg-blue-600 text-white shadow-md'
+                      ? 'bg-emerald-600 text-white shadow-md'
                       : currentStep > s.num
-                      ? 'bg-blue-50 text-blue-700 cursor-pointer'
+                      ? 'bg-emerald-50 text-emerald-700 cursor-pointer'
                       : 'bg-slate-50 text-slate-400'
                   }`}
                 >
@@ -438,7 +438,7 @@ export default function AddCompanyClient() {
                         value={formData.name}
                         onChange={(e) => setFormData(p => ({ ...p, name: e.target.value }))}
                         placeholder="e.g. Acme Innovations LLC"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
                     </div>
@@ -448,7 +448,7 @@ export default function AddCompanyClient() {
                       <select
                         value={formData.industry}
                         onChange={(e) => setFormData(p => ({ ...p, industry: e.target.value }))}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       >
                         <option value="">Select an industry</option>
                         {INDUSTRIES.map(ind => (
@@ -464,7 +464,7 @@ export default function AddCompanyClient() {
                       <select
                         value={formData.companySize}
                         onChange={(e) => setFormData(p => ({ ...p, companySize: e.target.value }))}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       >
                         <option value="">Select company size</option>
                         <option value="1 - 10 Employees">1 - 10 Employees (Startup)</option>
@@ -480,7 +480,7 @@ export default function AddCompanyClient() {
                       <select
                         value={formData.companyType}
                         onChange={(e: any) => setFormData(p => ({ ...p, companyType: e.target.value }))}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       >
                         <option value="">Select company type</option>
                         {COMPANY_TYPES.map(t => (
@@ -499,7 +499,7 @@ export default function AddCompanyClient() {
                         value={formData.establishedYear}
                         onChange={(e) => setFormData(p => ({ ...p, establishedYear: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
                         placeholder="e.g. 2015"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.establishedYear && <p className="text-red-500 text-xs mt-1">{errors.establishedYear}</p>}
                     </div>
@@ -521,7 +521,7 @@ export default function AddCompanyClient() {
                       <select
                         value={formData.province}
                         onChange={(e) => setFormData(p => ({ ...p, province: e.target.value, city: '' }))}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       >
                         <option value="">Select a state</option>
                         {(geoStates ? geoStates.map(s => s.name) : US_STATES).map(state => (
@@ -545,7 +545,7 @@ export default function AddCompanyClient() {
                         }}
                         placeholder={formData.province ? 'Search city in selected state...' : 'Select a state first'}
                         disabled={!formData.province}
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city}</p>}
                       {citiesLoading && formData.province && (
@@ -564,7 +564,7 @@ export default function AddCompanyClient() {
                                 setFormData(p => ({ ...p, city: c }))
                                 setIsCityDropdownOpen(false)
                               }}
-                              className="px-3 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-blue-600 cursor-pointer"
+                              className="px-3 py-2 text-xs text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer"
                             >
                               {c}
                             </div>
@@ -582,7 +582,7 @@ export default function AddCompanyClient() {
                         value={formData.address}
                         onChange={(e) => setFormData(p => ({ ...p, address: e.target.value }))}
                         placeholder="Suite #, Street, City, State ZIP..."
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
                   </div>
@@ -595,7 +595,7 @@ export default function AddCompanyClient() {
                         value={formData.website}
                         onChange={(e) => setFormData(p => ({ ...p, website: e.target.value }))}
                         placeholder="https://company.com"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
 
@@ -606,7 +606,7 @@ export default function AddCompanyClient() {
                         value={formData.careersUrl}
                         onChange={(e) => setFormData(p => ({ ...p, careersUrl: e.target.value }))}
                         placeholder="https://company.com/careers"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
                   </div>
@@ -629,7 +629,7 @@ export default function AddCompanyClient() {
                         value={formData.hrName}
                         onChange={(e) => setFormData(p => ({ ...p, hrName: filterPersonNameInput(e.target.value) }))}
                         placeholder="e.g. Sarah Jenkins"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.hrName ? (
                         <p className="text-red-500 text-xs mt-1">{errors.hrName}</p>
@@ -645,7 +645,7 @@ export default function AddCompanyClient() {
                         value={formData.hrDesignation}
                         onChange={(e) => setFormData(p => ({ ...p, hrDesignation: e.target.value }))}
                         placeholder="e.g. Head of Talent Acquisition"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                     </div>
                   </div>
@@ -659,7 +659,7 @@ export default function AddCompanyClient() {
                         value={formData.hrEmail}
                         onChange={(e) => setFormData(p => ({ ...p, hrEmail: e.target.value }))}
                         placeholder="careers@company.com"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.hrEmail && <p className="text-red-500 text-xs mt-1">{errors.hrEmail}</p>}
                     </div>
@@ -673,7 +673,7 @@ export default function AddCompanyClient() {
                         value={formData.phone}
                         onChange={(e) => setFormData(p => ({ ...p, phone: formatUsPhone(e.target.value) }))}
                         placeholder="+1 (555) 019-8000"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.phone ? (
                         <p className="text-red-500 text-xs mt-1">{errors.phone}</p>
@@ -690,7 +690,7 @@ export default function AddCompanyClient() {
                         value={formData.whatsapp}
                         onChange={(e) => setFormData(p => ({ ...p, whatsapp: formatUsPhone(e.target.value) }))}
                         placeholder="+1 (555) 019-9000"
-                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                       />
                       {errors.whatsapp ? (
                         <p className="text-red-500 text-xs mt-1">{errors.whatsapp}</p>
@@ -710,9 +710,9 @@ export default function AddCompanyClient() {
                     <p className="text-xs text-slate-500 mt-1">LinkedIn is highlighted as the primary company page.</p>
                   </div>
 
-                  <div className="p-4 bg-blue-50 rounded-2xl border border-blue-200 space-y-2">
-                    <label className="flex items-center gap-2 text-xs font-extrabold text-blue-900">
-                      <Linkedin className="w-4 h-4 text-blue-600 fill-blue-600" />
+                  <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-200 space-y-2">
+                    <label className="flex items-center gap-2 text-xs font-extrabold text-emerald-900">
+                      <Linkedin className="w-4 h-4 text-emerald-600 fill-emerald-600" />
                       <span>Company LinkedIn Page (Highest Priority)</span>
                     </label>
                     <input
@@ -720,7 +720,7 @@ export default function AddCompanyClient() {
                       value={formData.linkedin}
                       onChange={(e) => setFormData(p => ({ ...p, linkedin: e.target.value }))}
                       placeholder="https://linkedin.com/company/yourcompany"
-                      className="w-full px-4 py-2.5 bg-white border border-blue-300 rounded-xl text-xs"
+                      className="w-full px-4 py-2.5 bg-white border border-emerald-300 rounded-xl text-xs"
                     />
                   </div>
 
@@ -768,7 +768,7 @@ export default function AddCompanyClient() {
                       value={formData.description}
                       onChange={(e) => setFormData(p => ({ ...p, description: e.target.value }))}
                       placeholder="Describe your company culture, main products/services, mission, and why candidates should join your team..."
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
                     />
                     {errors.description && <p className="text-red-500 text-xs mt-1">{errors.description}</p>}
                     <p className="text-xs text-slate-500 mt-1">{descriptionWordCount} / 30 words minimum</p>
@@ -796,7 +796,7 @@ export default function AddCompanyClient() {
                   <button
                     type="button"
                     onClick={handleNextStep}
-                    className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md cursor-pointer"
+                    className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md cursor-pointer"
                   >
                     <span>Continue to Step {currentStep + 1}</span>
                     <ArrowRight className="w-4 h-4" />

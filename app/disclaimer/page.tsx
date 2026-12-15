@@ -47,7 +47,7 @@ export default function DisclaimerPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-slate-900">1. Commercial Directory &amp; Informational Scope</h2>
               <p>
-                The information published by <strong>BizNestUSA</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) on <a href="https://www.biznestusa.com/" className="text-blue-600 underline">https://www.biznestusa.com/</a> is made available exclusively for general commercial indexing, discovery, and informational purposes. While we employ rigorous multi-tier verification workflows to validate business registries, address data, telephone numbers, and licensing records, we make no express or implied representations or warranties regarding the real-time accuracy, timeliness, completeness, or suitability of third-party business submissions.
+                The information published by <strong>BizNestUSA</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) on <a href="https://www.biznestusa.com/" className="text-emerald-600 underline">https://www.biznestusa.com/</a> is made available exclusively for general commercial indexing, discovery, and informational purposes. While we employ rigorous multi-tier verification workflows to validate business registries, address data, telephone numbers, and licensing records, we make no express or implied representations or warranties regarding the real-time accuracy, timeliness, completeness, or suitability of third-party business submissions.
               </p>
             </section>
 
@@ -89,7 +89,7 @@ export default function DisclaimerPage() {
                 To the fullest extent permitted by applicable federal and state laws, BizNestUSA and its directors, officers, employees, and agents shall not be liable for any direct, indirect, incidental, special, punitive, or consequential damages resulting from your use of this directory, commercial agreements entered into with listed businesses, or reliance on information presented herein.
               </p>
               <p>
-                For questions regarding this disclaimer, please contact our compliance counsel via our <a href="/contact" className="text-blue-600 underline">Contact Desk</a>.
+                For questions regarding this disclaimer, please contact our compliance counsel via our <a href="/contact" className="text-emerald-600 underline">Contact Desk</a>.
               </p>
             </section>
           </div>

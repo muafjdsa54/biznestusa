@@ -53,15 +53,15 @@ export default function AllServicesIndexPage() {
   const getCategoryIcon = (id: string) => {
     switch (id) {
       case 'home-services':
-        return <Wrench className="w-5 h-5 text-sky-600" />
+        return <Wrench className="w-5 h-5 text-emerald-600" />
       case 'professional-services':
-        return <Briefcase className="w-5 h-5 text-indigo-600" />
+        return <Briefcase className="w-5 h-5 text-emerald-600" />
       case 'health-wellness':
         return <Stethoscope className="w-5 h-5 text-rose-600" />
       case 'automotive':
         return <Car className="w-5 h-5 text-teal-600" />
       case 'technology':
-        return <Laptop className="w-5 h-5 text-blue-600" />
+        return <Laptop className="w-5 h-5 text-emerald-600" />
       default:
         return <Building2 className="w-5 h-5 text-slate-600" />
     }
@@ -87,7 +87,7 @@ export default function AllServicesIndexPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] flex flex-col font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-[#f8fafc] flex flex-col font-sans selection:bg-emerald-600 selection:text-white">
       <Navbar />
 
       <script
@@ -103,11 +103,11 @@ export default function AllServicesIndexPage() {
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-slate-300 font-medium">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <ChevronRight className="w-3 h-3 text-slate-400" />
-            <span className="text-blue-300 font-semibold">Services</span>
+            <span className="text-emerald-300 font-semibold">Services</span>
           </nav>
 
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold backdrop-blur-sm">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>United States Specialized Contractor Hub</span>
             </div>
@@ -143,7 +143,7 @@ export default function AllServicesIndexPage() {
               </div>
               <Link
                 href={`/category/${group.id}`}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-900 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-900 transition-colors"
               >
                 View Category Hub
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -155,20 +155,20 @@ export default function AllServicesIndexPage() {
                 <Link
                   key={srv.slug}
                   href={`/services/${srv.slug}`}
-                  className="bg-white rounded-3xl border border-slate-200/90 hover:border-blue-400 hover:shadow-md p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between group space-y-4"
+                  className="bg-white rounded-3xl border border-slate-200/90 hover:border-emerald-400 hover:shadow-md p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between group space-y-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                         {srv.singularTitle}
                       </span>
-                      <span className="text-[11px] font-semibold text-slate-400 group-hover:text-blue-600 transition-colors flex items-center gap-1">
+                      <span className="text-[11px] font-semibold text-slate-400 group-hover:text-emerald-600 transition-colors flex items-center gap-1">
                         Explore
                         <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                    <h3 className="text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
                       {srv.title}
                     </h3>
 
@@ -182,7 +182,7 @@ export default function AllServicesIndexPage() {
                       <Building2 className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                       {group.name}
                     </span>
-                    <span className="text-[11px] text-blue-600 font-bold group-hover:underline">
+                    <span className="text-[11px] text-emerald-600 font-bold group-hover:underline">
                       View Page →
                     </span>
                   </div>
@@ -193,9 +193,9 @@ export default function AllServicesIndexPage() {
         ))}
 
         {/* BOTTOM CTA: ADD YOUR SERVICE */}
-        <section className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-xl relative overflow-hidden">
+        <section className="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-xl relative overflow-hidden">
           <div className="max-w-2xl mx-auto space-y-3 relative z-10">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 text-xs font-bold border border-blue-400/30">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-bold border border-emerald-400/30">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               Contractor Registration
             </span>
@@ -208,7 +208,7 @@ export default function AllServicesIndexPage() {
             <div className="pt-3">
               <Link
                 href="/add-business"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-lg shadow-blue-600/30 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-lg shadow-emerald-600/30 transition-all"
               >
                 List Your Business — Free
                 <ArrowRight className="w-4 h-4" />

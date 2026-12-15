@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import AuthGuard from '@/components/auth-guard'
 
 export const metadata: Metadata = {
   title: 'Business Dashboard | BizNest USA',
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 }
 
 export default function BusinessDashboardLayout({ children }: { children: React.ReactNode }) {
-  return children
+  return <AuthGuard>{children}</AuthGuard>
 }
