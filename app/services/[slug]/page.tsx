@@ -423,7 +423,7 @@ export default async function ServiceDetailPage(props: { params: Promise<{ slug:
                   <div className="max-w-md mx-auto space-y-1">
                     <h3 className="text-base font-bold text-slate-900">No {service.title} Listed Here Yet</h3>
                     <p className="text-xs text-slate-500">
-                      Be the first {service.singularTitle.toLowerCase()} listed on this page. Add your business from $1 and start receiving inquiries from customers searching in your city.
+                      Be the first {service.singularTitle.toLowerCase()} listed on this page. Add your business free and start receiving inquiries from customers searching in your city.
                     </p>
                   </div>
                   <Link
@@ -751,7 +751,7 @@ export default async function ServiceDetailPage(props: { params: Promise<{ slug:
                 href="/add-business"
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-blue-50 text-blue-950 text-xs font-extrabold shadow-md transition-all"
               >
-                List Your Business — from $1
+                List Your Business — Free
                 <ArrowRight className="w-4 h-4 text-blue-700" />
               </Link>
             </div>

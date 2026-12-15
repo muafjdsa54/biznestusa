@@ -54,7 +54,7 @@ export default function TrustSection() {
 
         <div className="mt-16 flex flex-wrap justify-center items-center gap-8 opacity-80">
           <div className="flex items-center gap-2 font-bold text-slate-600 text-sm">
-            <span className="text-xl">✅</span> Listings From $1
+            <span className="text-xl">✅</span> Free Business Submission
           </div>
           <div className="flex items-center gap-2 font-bold text-slate-600 text-sm">
             <span className="text-xl">🛡️</span> Verified Contact Details

@@ -279,10 +279,10 @@ export default function StepIdentityPanel({ availableSubcategories, customCatego
                               <div>
                                 <label className="block text-xs font-bold text-slate-800 flex items-center gap-1.5">
                                   <ImageIcon className="w-4 h-4 text-blue-600" />
-                                  <span>Business Photos — Gallery (Optional, up to 5) · $10 Plan Benefit</span>
+                                  <span>Business Photos — Gallery (Optional, up to 5)</span>
                                 </label>
                                 <p className="text-xs text-slate-500 mt-0.5">
-                                  Add up to 5 photos of your storefront, team, or work, in addition to your logo. The photo gallery is included with the $10 Authoritative plan — photos are only published on $10 listings.
+                                  Add up to 5 photos of your storefront, team, or work, in addition to your logo. Add photos of your storefront, team, or work to strengthen your free listing.
                                 </p>
                               </div>
 

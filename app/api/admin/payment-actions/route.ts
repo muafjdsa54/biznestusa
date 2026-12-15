@@ -126,11 +126,12 @@ export async function POST(req: NextRequest) {
         // The 'verified' badge / isApproved state does NOT lift this
         // guard — only a verified payment does.
         const storedPaymentStatus = String(bizData.paymentStatus || '').trim().toUpperCase()
-        if (storedPaymentStatus !== 'PAID' && storedPaymentStatus !== 'VERIFIED') {
+        const isFreePlan = bizData.plan === 'free' || storedPaymentStatus === 'FREE'
+        if (!isFreePlan && storedPaymentStatus !== 'PAID' && storedPaymentStatus !== 'VERIFIED') {
           return NextResponse.json(
             {
               success: false,
-              error: `Payment not verified (paymentStatus is '${bizData.paymentStatus || 'missing'}'). Approve is blocked: verify the payment first — no free listings.`
+              error: `Payment not verified (paymentStatus is '${bizData.paymentStatus || 'missing'}'). Approve is blocked: verify the payment first.`
             },
             { status: 403 }
           )

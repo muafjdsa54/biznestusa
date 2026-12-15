@@ -203,14 +203,14 @@ export default function AllServicesIndexPage() {
               Do You Offer Professional Services in the USA?
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              List your business on BizNestUSA from $1 and reach customers searching for plumbers, roofers, electricians, and local professionals in their city.
+              List your business free on BizNestUSA and reach customers searching for plumbers, roofers, electricians, and local professionals in their city.
             </p>
             <div className="pt-3">
               <Link
                 href="/add-business"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-lg shadow-blue-600/30 transition-all"
               >
-                List Your Business — from $1
+                List Your Business — Free
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

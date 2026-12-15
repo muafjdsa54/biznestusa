@@ -624,7 +624,7 @@ export default async function BusinessPage(props: { params: Promise<{ slug: stri
               </div>
             </div>
 
-            {/* Photo Gallery — $10 Authoritative benefit (up to 5 photos) */}
+            {/* Photo Gallery (up to 5 photos) */}
             {biz.gallery && biz.gallery.length > 0 && (
               <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-4">
                 <h2 className="text-xl font-extrabold text-slate-900">Photos of {biz.name}</h2>

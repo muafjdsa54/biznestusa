@@ -429,7 +429,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
           name: `Can business owners claim or update their ${subDef.name.toLowerCase()} directory listing?`,
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Yes. Owners can claim an existing profile or add a new listing from $1. Basic ($1) is submit-only, Standard ($5) adds editing and 5 posts, and Authoritative ($10) adds a gallery, 10 posts over 60 days, and featured placement.`
+            text: `Yes. Owners can claim an existing profile or add a new listing free. Submission is free and every listing is reviewed before it goes live.`
           }
         }
       ]
@@ -654,7 +654,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
                   How can business owners claim or update their {subDef.name.toLowerCase()} listing?
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Owners can claim an existing profile or add a new listing from $1. Basic ($1) is submit-only, Standard ($5) adds editing and 5 posts, and Authoritative ($10) adds a gallery, 10 posts over 60 days, and featured placement.
+                  Owners can claim an existing profile or add a new listing free. Submission is free and every listing is reviewed before it goes live.
                 </p>
               </div>
             </div>
@@ -775,7 +775,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
         name: `How can local businesses in ${cityName} add or claim their profile on BizNestUSA?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `Company owners in ${cityName} can add a listing for review via the 'List Your Business' link. Listings start at $1; Standard ($5) adds editing and 5 posts, and Authoritative ($10) adds a gallery, 10 posts over 60 days, and featured placement.`
+          text: `Company owners in ${cityName} can add a listing for review via the 'List Your Business' link. Business submission is free and every listing is reviewed before it goes live.`
         }
       }
     ]
@@ -933,7 +933,7 @@ export default async function CategorySubcategoryOrCityPage(props: {
                 How can local businesses in {cityName} add or claim their profile on BizNestUSA?
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Company owners in {cityName} can add a listing for review via the &apos;List Your Business&apos; link. Listings start at $1; Standard ($5) adds editing and 5 posts, and Authoritative ($10) adds a gallery, 10 posts over 60 days, and featured placement.
+                Company owners in {cityName} can add a listing for review via the &apos;List Your Business&apos; link. Business submission is free and every listing is reviewed before it goes live.
               </p>
             </div>
           </div>

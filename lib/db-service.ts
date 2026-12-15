@@ -231,8 +231,8 @@ export function normalizeBusinessDoc(docId: string, data: any): BusinessItem {
     updated_at: data.updated_at || data.updatedAt,
     // Plan, Payment & Entitlements
     plan: isSeed ? 'priority_5' : (data.plan || (data.amount === 10 || data.planPrice === 10 ? 'authoritative_10' : (data.amount === 5 || data.planPrice === 5 ? 'priority_5' : 'review_1'))),
-    planName: isSeed ? 'Directory Seed Listing' : (data.planName || (data.plan === 'authoritative_10' ? '$10 Authoritative Plan' : (data.plan === 'priority_5' ? '$5 Standard Plan' : '$1 Basic Plan'))),
-    planPrice: isSeed ? 0 : (data.planPrice || (data.plan === 'authoritative_10' ? 10 : (data.plan === 'priority_5' ? 5 : 1))),
+    planName: isSeed ? 'Directory Seed Listing' : (data.planName || (data.plan === 'free' ? 'Free Plan' : data.plan === 'authoritative_10' ? '$10 Authoritative Plan' : (data.plan === 'priority_5' ? '$5 Standard Plan' : '$1 Basic Plan'))),
+    planPrice: isSeed ? 0 : (data.plan === 'free' ? 0 : (data.planPrice || (data.plan === 'authoritative_10' ? 10 : (data.plan === 'priority_5' ? 5 : 1)))),
     hasSinglePage: true,
     canEditProfile: isSeed ? false : (data.canEditProfile !== undefined ? Boolean(data.canEditProfile) : (data.plan === 'priority_5' || data.plan === 'authoritative_10')),
     editRequests: Array.isArray(data.editRequests) ? data.editRequests : [],
@@ -571,7 +571,10 @@ export async function approveBusiness(id: string, adminUid: string): Promise<boo
   )
   const markClaimed = !isSeed && hasOwnerIdentity
   const claimedFields = markClaimed ? { isClaimed: true, claim_status: 'claimed' as const } : {}
-  // PRICING (b) — NO free listings: admin approves ONLY submissions with
+  // FREE tier: a 'free' plan listing (paymentStatus 'FREE') needs no
+  // payment and is approvable after editorial review. Paid plans still
+  // require verified payment (guard below).
+  // PRICING (b) — paid listings: admin approves ONLY submissions with
   // verified payment. Block while payment is unverified. The task's named
   // values 'awaiting_payment' / 'payment_rejected' and this repo's actual
   // awaiting values (PENDING, PENDING_PAYMENT, PAYMENT_VERIFICATION_PENDING,
@@ -581,7 +584,8 @@ export async function approveBusiness(id: string, adminUid: string): Promise<boo
   // Fail closed when the listing is not in cache: payment state unknown.
   const paymentStatus = String((cached as any)?.paymentStatus || '').trim().toLowerCase()
   let livePaymentStatus = paymentStatus
-  if (paymentStatus !== 'verified' && paymentStatus !== 'paid') {
+  const isFreePlan = (cached as any)?.plan === 'free' || paymentStatus === 'free'
+  if (!isFreePlan && paymentStatus !== 'verified' && paymentStatus !== 'paid') {
     // The in-memory cache can be stale: the admin may have just verified
     // the payment via /api/admin/payment-actions, which writes Firestore
     // directly. Re-check the live doc before blocking.
@@ -600,7 +604,7 @@ export async function approveBusiness(id: string, adminUid: string): Promise<boo
       console.warn('Approve payment re-check failed, using cached status:', e)
     }
   }
-  if (livePaymentStatus !== 'verified' && livePaymentStatus !== 'paid') {
+  if (!isFreePlan && livePaymentStatus !== 'free' && livePaymentStatus !== 'verified' && livePaymentStatus !== 'paid') {
     console.warn(`Approve blocked for business ${id}: payment not verified (paymentStatus: '${(cached as any)?.paymentStatus || ''}'). Verify the payment proof first.`)
     return false
   }
@@ -608,7 +612,7 @@ export async function approveBusiness(id: string, adminUid: string): Promise<boo
   const prevPaymentStatus = idx !== -1 ? (memoryBusinessesCache[idx] as any).paymentStatus : undefined
   if (idx !== -1) {
     memoryBusinessesCache[idx].status = 'approved'
-    memoryBusinessesCache[idx].paymentStatus = 'VERIFIED'
+    memoryBusinessesCache[idx].paymentStatus = isFreePlan ? 'FREE' : 'VERIFIED'
     memoryBusinessesCache[idx].approvedAt = new Date().toISOString()
     memoryBusinessesCache[idx].approvedBy = adminUid
     if (markClaimed) {
@@ -619,7 +623,7 @@ export async function approveBusiness(id: string, adminUid: string): Promise<boo
 
   updateStoredCustomBusiness(id, {
     status: 'approved',
-    paymentStatus: 'VERIFIED',
+    paymentStatus: isFreePlan ? 'FREE' : 'VERIFIED',
     approvedAt: new Date().toISOString(),
     approvedBy: adminUid,
     ...claimedFields
@@ -628,7 +632,7 @@ export async function approveBusiness(id: string, adminUid: string): Promise<boo
   try {
     await updateBusinessInFirestore(id, {
       status: 'approved',
-      paymentStatus: 'VERIFIED',
+      paymentStatus: isFreePlan ? 'FREE' : 'VERIFIED',
       approvedAt: new Date().toISOString(),
       approvedBy: adminUid,
       ...claimedFields

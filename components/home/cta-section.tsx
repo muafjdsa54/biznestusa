@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { CheckCircle } from 'lucide-react'
 
 const perks = [
-  'Listings from $1 — no hidden fees',
+  'Free business submission — no payment needed',
   'Reach local customers searching nearby',
   'Manage your business profile easily',
   'Get found on Google and other search engines',
@@ -20,7 +20,7 @@ export default function CTASection() {
         </h2>
         <p className="mt-4 text-white/65 text-lg max-w-xl mx-auto text-pretty">
           Join local businesses and professionals growing with BizNestUSA, a modern directory built for American communities.
-          Listings start at $1.
+          Business submission is free.
         </p>
 
         <ul className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-4 text-sm text-white/80">
@@ -37,7 +37,7 @@ export default function CTASection() {
             href="/add-business"
             className="px-8 py-4 bg-[#60a5fa] hover:bg-blue-400 text-white font-bold rounded-xl transition-colors duration-200 text-base shadow-lg"
           >
-            Add Your Business — From $1
+            Add Your Business — Free
           </Link>
           <Link
             href="/categories"

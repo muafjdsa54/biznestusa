@@ -106,7 +106,7 @@ export default async function BusinessDirectoryHub() {
         name: 'Is it free to search the directory?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Searching and browsing are free. Only adding a business listing is paid, from $1.',
+          text: 'Yes. Searching and browsing are free, and business submission is free.',
         },
       },
       {
@@ -114,7 +114,7 @@ export default async function BusinessDirectoryHub() {
         name: 'How do I list my business in the directory?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Basic is $1 to submit your listing. Standard is $5 and adds listing edits plus 5 blog posts. Authoritative is $10 and adds a photo gallery, 10 blog posts for 60 days, and featured placement.',
+          text: 'Business submission is currently free. Submit your listing details and our team reviews it before it goes live.',
         },
       },
       {
@@ -158,7 +158,7 @@ export default async function BusinessDirectoryHub() {
         <section className="bg-white border-b border-slate-200/80 py-12 lg:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
                 <Building2 className="w-3.5 h-3.5" />
                 <span>Business Directory USA</span>
               </div>
@@ -169,7 +169,7 @@ export default async function BusinessDirectoryHub() {
                 Find local businesses near you. BizNestUSA lists 222 businesses in 158 cities across 39 states and Washington, D.C., in 217 subcategories — from Technology and Food &amp; Restaurants to Retail &amp; Shopping and Home Services. Search by business name, service, or city.
               </p>
               <p className="text-sm text-slate-500 leading-relaxed">
-                Search and browse the directory free — business listings start at $1.
+                Search and browse the directory free — business submission is free.
               </p>
 
               <form action="/search" method="GET" role="search" aria-label="Search directory" className="flex flex-col sm:flex-row gap-2 pt-1">
@@ -178,11 +178,11 @@ export default async function BusinessDirectoryHub() {
                   name="q"
                   aria-label="Search businesses"
                   placeholder="Search businesses, services, or cities — try “restaurants in New York”"
-                  className="flex-1 px-4 py-2.5 bg-slate-50 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+                  className="flex-1 px-4 py-2.5 bg-slate-50 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2"
+                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2"
                 >
                   <Search className="w-4 h-4" />
                   <span>Search Directory</span>
@@ -192,7 +192,7 @@ export default async function BusinessDirectoryHub() {
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   href="/search"
-                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2"
+                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2"
                 >
                   <Search className="w-4 h-4" />
                   <span>Browse All Listings</span>
@@ -202,7 +202,7 @@ export default async function BusinessDirectoryHub() {
                   className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>List Your Business · From $1</span>
+                  <span>List Your Business — Free</span>
                 </Link>
               </div>
             </div>
@@ -215,10 +215,10 @@ export default async function BusinessDirectoryHub() {
           <section className="space-y-6">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3">
               <h2 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-                <Building2 className="w-6 h-6 text-blue-600" />
+                <Building2 className="w-6 h-6 text-emerald-600" />
                 <span>Recently Listed Businesses in the USA ({approvedBusinesses.length})</span>
               </h2>
-              <Link href="/search" className="text-xs font-bold text-blue-600 hover:underline">
+              <Link href="/search" className="text-xs font-bold text-emerald-600 hover:underline">
                 View All Listings →
               </Link>
             </div>
@@ -238,7 +238,7 @@ export default async function BusinessDirectoryHub() {
                         className="w-11 h-11 rounded-lg object-cover border border-slate-200 shrink-0"
                       />
                       <div className="truncate">
-                        <Link href={`/business/${biz.slug}`} className="font-bold text-slate-900 text-sm hover:text-blue-600 truncate block">
+                        <Link href={`/business/${biz.slug}`} className="font-bold text-slate-900 text-sm hover:text-emerald-600 truncate block">
                           {biz.name}
                         </Link>
                         <p className="text-xs text-slate-500 truncate">{biz.category} • {biz.city}, {biz.state || biz.province || 'USA'}</p>
@@ -247,7 +247,7 @@ export default async function BusinessDirectoryHub() {
                     <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">{biz.description}</p>
                     <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
                       <span className="text-slate-500">{biz.phone || 'Contact via profile'}</span>
-                      <Link href={`/business/${biz.slug}`} className="text-blue-600 font-semibold hover:underline">
+                      <Link href={`/business/${biz.slug}`} className="text-emerald-600 font-semibold hover:underline">
                         View Profile &rarr;
                       </Link>
                     </div>
@@ -256,13 +256,13 @@ export default async function BusinessDirectoryHub() {
               </div>
             ) : (
               <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-3">
-                <p className="text-slate-600 text-sm">No businesses match this view yet. Try a different search, or list your business from $1.</p>
+                <p className="text-slate-600 text-sm">No businesses match this view yet. Try a different search, or list your business free.</p>
                 <Link
                   href="/add-business"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs rounded-lg transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-lg transition-colors"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  <span>List Your Business · From $1</span>
+                  <span>List Your Business — Free</span>
                 </Link>
               </div>
             )}
@@ -272,10 +272,10 @@ export default async function BusinessDirectoryHub() {
           <section className="space-y-6">
             <div className="flex justify-between items-center border-b border-slate-200 pb-3">
               <h2 className="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-                <Grid className="w-6 h-6 text-blue-600" />
+                <Grid className="w-6 h-6 text-emerald-600" />
                 <span>Browse Businesses by Category</span>
               </h2>
-              <Link href="/categories" className="text-xs font-bold text-blue-600 hover:underline">
+              <Link href="/categories" className="text-xs font-bold text-emerald-600 hover:underline">
                 View All Categories →
               </Link>
             </div>
@@ -293,11 +293,11 @@ export default async function BusinessDirectoryHub() {
                 >
                   <div className="flex items-center justify-between">
                     <h3 className="font-extrabold text-base text-slate-900">
-                      <Link href={`/category/${cat.id}`} className="hover:text-blue-600">
+                      <Link href={`/category/${cat.id}`} className="hover:text-emerald-600">
                         {cat.name}
                       </Link>
                     </h3>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100 shrink-0">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 shrink-0">
                       {catCount} {catCount === 1 ? 'listing' : 'listings'}
                     </span>
                   </div>
@@ -317,7 +317,7 @@ export default async function BusinessDirectoryHub() {
                   <div className="pt-3">
                     <Link
                       href={`/category/${cat.id}`}
-                      className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+                      className="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
                     >
                       <span>Explore {cat.name} Listings</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -387,12 +387,12 @@ export default async function BusinessDirectoryHub() {
 
               <details className="bg-white p-5 rounded-2xl border border-slate-200/90">
                 <summary className="font-bold text-sm text-slate-900 cursor-pointer">Is it free to search the directory?</summary>
-                <p className="text-sm text-slate-600 leading-relaxed pt-2">Yes. Searching and browsing are free. Only adding a business listing is paid, from $1.</p>
+                <p className="text-sm text-slate-600 leading-relaxed pt-2">Yes. Searching and browsing are free, and business submission is free.</p>
               </details>
 
               <details className="bg-white p-5 rounded-2xl border border-slate-200/90">
                 <summary className="font-bold text-sm text-slate-900 cursor-pointer">How do I list my business in the directory?</summary>
-                <p className="text-sm text-slate-600 leading-relaxed pt-2">Basic is $1 to submit your listing. Standard is $5 and adds listing edits plus 5 blog posts. Authoritative is $10 and adds a photo gallery, 10 blog posts for 60 days, and featured placement.</p>
+                <p className="text-sm text-slate-600 leading-relaxed pt-2">Business submission is currently free. Submit your listing details and our team reviews it before it goes live.</p>
               </details>
 
               <details className="bg-white p-5 rounded-2xl border border-slate-200/90">
@@ -414,10 +414,10 @@ export default async function BusinessDirectoryHub() {
                 List Your Business in the USA Business Directory
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                When you list your business on BizNest USA, you get a dedicated, crawlable public page (e.g., <code className="text-blue-600 font-mono text-xs">/business/your-company-name/</code>) with your logo, phone number, address, hours, and services. Your phone number is shown as listed — customers reach you directly.
+                When you list your business on BizNest USA, you get a dedicated, crawlable public page (e.g., <code className="text-emerald-600 font-mono text-xs">/business/your-company-name/</code>) with your logo, phone number, address, hours, and services. Your phone number is shown as listed — customers reach you directly.
               </p>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Basic $1 — submit your listing. Standard $5 — edit your listing and publish 5 blog posts. Authoritative $10 — photo gallery, 10 blog posts for 60 days, and featured placement.
+                Free business submission — submit your listing details and our team reviews it before it goes live.
               </p>
             </div>
 
@@ -427,7 +427,7 @@ export default async function BusinessDirectoryHub() {
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   <span>Affordable Public Page</span>
                 </div>
-                <p className="text-xs text-slate-500">Listings start at $1 with clear one-time pricing. No contact masking — customers reach you directly.</p>
+                <p className="text-xs text-slate-500">Business submission is free. No contact masking — customers reach you directly.</p>
               </div>
 
               <div className="space-y-1">
@@ -450,9 +450,9 @@ export default async function BusinessDirectoryHub() {
             <div className="pt-2">
               <Link
                 href="/add-business"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-xs transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-xs transition-colors"
               >
-                <span>Add Your Business · From $1</span>
+                <span>Add Your Business — Free</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

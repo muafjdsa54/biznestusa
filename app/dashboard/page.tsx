@@ -25,6 +25,7 @@ import {
 } from 'firebase/auth'
 import { filterPersonNameInput, formatUsPhone } from '@/lib/validation'
 import { toast } from 'sonner'
+import { EMAIL_VERIFICATION_REQUIRED } from '@/lib/feature-flags'
 
 const US_PAYMENT_CHANNELS = [
   {
@@ -347,7 +348,7 @@ function DashboardContent() {
           role: 'business'
         }
         setCurrentUser(userObj)
-        const verified = fbUser.emailVerified === true
+        const verified = !EMAIL_VERIFICATION_REQUIRED || fbUser.emailVerified === true
         setIsEmailVerified(verified)
         if (verified) {
           fetchBusinesses(userObj.email, userObj.uid)
@@ -434,7 +435,7 @@ function DashboardContent() {
       const user = auth.currentUser
       if (!user) return
       await user.reload()
-      const verified = auth.currentUser?.emailVerified === true
+      const verified = !EMAIL_VERIFICATION_REQUIRED || auth.currentUser?.emailVerified === true
       setIsEmailVerified(verified)
       if (verified) {
         setVerifyMsg('Email verified — welcome to your dashboard.')
@@ -1076,7 +1077,9 @@ function DashboardContent() {
                         <div className="flex justify-between items-center pb-1.5 border-b border-slate-200/60">
                           <span className="font-semibold text-slate-500">Plan:</span>
                           <span className="font-extrabold text-slate-900">
-                            {biz.plan === 'authoritative_10'
+                            {biz.plan === 'free'
+                              ? 'Free'
+                              : biz.plan === 'authoritative_10'
                               ? 'Authoritative'
                               : biz.plan === 'priority_5'
                               ? 'Standard'
@@ -1088,7 +1091,7 @@ function DashboardContent() {
                         <div className="flex justify-between items-center pb-1.5 border-b border-slate-200/60">
                           <span className="font-semibold text-slate-500">Amount:</span>
                           <span className="font-bold text-blue-600">
-                            {biz.plan === 'authoritative_10' ? '$10 USD' : biz.plan === 'priority_5' ? '$5 USD' : '$1 USD'}
+                            {biz.plan === 'free' ? 'Free' : biz.plan === 'authoritative_10' ? '$10 USD' : biz.plan === 'priority_5' ? '$5 USD' : '$1 USD'}
                           </span>
                         </div>
 

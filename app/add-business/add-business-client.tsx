@@ -31,6 +31,7 @@ import { toast } from 'sonner'
 import TurnstileWidget from '@/components/turnstile-widget'
 import { isTurnstileWidgetEnabled, verifyTurnstileTokenClient } from '@/lib/turnstile'
 import dynamic from 'next/dynamic'
+import { EMAIL_VERIFICATION_REQUIRED } from '@/lib/feature-flags'
 
 // Wizard step panels are lazy-loaded: the 4,545-line add-business
 // client no longer ships every step panel in the initial bundle.
@@ -88,7 +89,7 @@ BUSINESS_CATEGORIES.forEach(c => {
 const FAQS = [
   {
     q: 'Is it free to search and browse businesses on BizNestUSA?',
-    a: 'Yes — searching and browsing the directory is completely free. Listing a business is a paid submission: choose the $1 Basic, $5 Standard, or $10 Authoritative tier, complete the payment, and upload your payment screenshot. Only listings with a verified payment are approved and published.'
+    a: 'Yes — searching and browsing the directory is completely free, and business submission is free. Submit your details and every listing is reviewed before it is published.'
   },
   {
     q: 'How long does review take?',
@@ -155,10 +156,10 @@ export default function AddBusinessClient() {
 
   // Payment & Plan Selection State
   const [activePaymentBiz, setActivePaymentBiz] = useState<BusinessItem | null>(null)
-  const [selectedPlan, setSelectedPlan] = useState<BusinessPlan>('priority_5')
+  const [selectedPlan, setSelectedPlan] = useState<BusinessPlan>('free')
   // Single source of truth for the selected tier's name/price (3 tiers).
   const selectedPlanConfig = BUSINESS_PLANS[selectedPlan]
-  const [submittedPlan, setSubmittedPlan] = useState<BusinessPlan>('priority_5')
+  const [submittedPlan, setSubmittedPlan] = useState<BusinessPlan>('free')
   const [selectedChannel, setSelectedChannel] = useState<string>('card')
   const [paymentRefNumber, setPaymentRefNumber] = useState('')
   const [paymentScreenshotBase64, setPaymentScreenshotBase64] = useState<string | null>(null)
@@ -188,6 +189,7 @@ export default function AddBusinessClient() {
   useEffect(() => {
     let isMounted = true
     const fetchPayoneerUrl = async () => {
+      if (selectedPlan === 'free') { setPayoneerUrl(''); return }
       setIsLoadingPayoneerUrl(true)
       try {
         const res = await fetch(`/api/payments/payoneer-url?plan=${selectedPlan}`)
@@ -595,7 +597,7 @@ export default function AddBusinessClient() {
           newUser.uid = userCredential.user.uid
           newUser.emailVerified = false
           try {
-            await sendEmailVerification(userCredential.user)
+            if (EMAIL_VERIFICATION_REQUIRED) await sendEmailVerification(userCredential.user)
           } catch (_) {
             // Best-effort: the user can resend it from the form's verify notice.
           }
@@ -614,7 +616,7 @@ export default function AddBusinessClient() {
       localStorage.setItem('biznestusa_user_session', JSON.stringify(newUser))
       prefillUserForm(newUser)
 
-      toast.success('Your BizNest USA account has been created! We sent a verification email — please verify your email before submitting a listing.')
+      toast.success(EMAIL_VERIFICATION_REQUIRED ? 'Your BizNest USA account has been created! We sent a verification email — please verify your email before submitting a listing.' : 'Your BizNest USA account has been created! You can submit your free listing now.')
       setActiveView('form')
     } catch (err: any) {
       console.error('Signup error:', err)
@@ -1009,11 +1011,11 @@ export default function AddBusinessClient() {
         errs.faqs = 'Please complete both the question and answer for your FAQs, or remove incomplete entries.'
       }
     } else if (step === 5) {
-      // Step 5 is the submit-time payment screen (not part of the wizard):
-      // no payment screenshot on file means no submission — no exceptions.
-      // Only submissions with a verified payment are approved.
-      if (!paymentScreenshotBase64) {
-        errs.paymentScreenshot = 'Please upload your payment screenshot to submit your business listing. Only submissions with a verified payment are approved.'
+      // Step 5 is the submit-time plan screen (not part of the wizard).
+      // Free plan: no payment, no screenshot. Paid plans: no payment
+      // screenshot on file means no submission — no exceptions.
+      if (selectedPlan !== 'free' && !paymentScreenshotBase64) {
+        errs.paymentScreenshot = 'Please upload your payment screenshot to submit your business listing on a paid plan, or choose the Free plan.'
       }
     }
 
@@ -1072,7 +1074,7 @@ export default function AddBusinessClient() {
       toast.error('Please sign in or create an account to submit your business listing.')
       return
     }
-    if (!fbUser.emailVerified) {
+    if (EMAIL_VERIFICATION_REQUIRED && !fbUser.emailVerified) {
       setShowVerifyNotice(true)
       toast.error('Please verify your email address before submitting. Check your inbox for the verification email, or resend it from the notice above the form.')
       return
@@ -1081,10 +1083,9 @@ export default function AddBusinessClient() {
     window.scrollTo({ top: 200, behavior: 'smooth' })
   }
 
-  // Handle Form Submission — runs ONLY from the submit-time payment screen,
-  // after the user has filled the form and uploaded a payment screenshot.
-  // Listing submission is PAID: the screenshot is a hard gate (validateStep 5),
-  // and only submissions with a verified payment are approved.
+  // Handle Form Submission — runs ONLY from the submit-time plan screen.
+  // Free plan submits with no payment; paid plans keep the screenshot
+  // hard gate (validateStep 5). All listings are reviewed before approval.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!validateStep(1)) {
@@ -1111,7 +1112,7 @@ export default function AddBusinessClient() {
       setTimeout(() => validateStep(4), 100)
       return
     }
-    // Step 5 = the submit-time payment screen: screenshot is a HARD gate.
+    // Step 5 = the submit-time plan screen: screenshot is a HARD gate on paid plans only.
     if (!validateStep(5)) {
       return
     }
@@ -1126,7 +1127,7 @@ export default function AddBusinessClient() {
       setShowPaymentScreen(false)
       return
     }
-    if (!fbUser.emailVerified) {
+    if (EMAIL_VERIFICATION_REQUIRED && !fbUser.emailVerified) {
       setShowVerifyNotice(true)
       toast.error('Please verify your email address before submitting. Check your inbox for the verification email, or resend it from the notice above the form.')
       return
@@ -1175,9 +1176,9 @@ export default function AddBusinessClient() {
         ? catDef.id
         : (formData.category ? formData.category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'local-services')
 
-      // All three paid tiers ($1 Basic, $5 Standard, $10 Authoritative).
-      // Price and name are both derived from the selected plan so a $1
-      // submission is never labelled as the $5 plan.
+      // Free tier ($0) plus three paid tiers ($1/$5/$10). Price and name
+      // are derived from the selected plan so tiers are never mislabelled.
+      const isFreePlan = selectedPlan === 'free'
       const isAuthoritative = selectedPlan === 'authoritative_10'
       const planPrice = BUSINESS_PLANS[selectedPlan].price
       const planName = BUSINESS_PLANS[selectedPlan].name
@@ -1227,23 +1228,23 @@ export default function AddBusinessClient() {
         planName,
         planPrice,
         hasSinglePage: true,
-        canEditProfile: true,
-        paymentStatus: 'PAYMENT_VERIFICATION_PENDING',
-        paymentScreenshot: paymentScreenshotBase64 || undefined,
+        canEditProfile: BUSINESS_PLANS[selectedPlan].canEditProfile,
+        paymentStatus: isFreePlan ? 'FREE' : 'PAYMENT_VERIFICATION_PENDING',
+        paymentScreenshot: isFreePlan ? undefined : (paymentScreenshotBase64 || undefined),
         payment_reference: finalPaymentRef,
-        payment_provider: 'payoneer',
+        payment_provider: isFreePlan ? undefined : 'payoneer',
         transactionRef: payoneerTxId.trim() || paymentRefNumber.trim() || finalPaymentRef,
         payoneer_transaction_id: payoneerTxId.trim() || undefined,
         customer_note: customerNote.trim() || undefined,
-        blog_post_entitled: true,
+        blog_post_entitled: BUSINESS_PLANS[selectedPlan].postsAllowed > 0,
         blog_posts_allowed: BUSINESS_PLANS[selectedPlan].postsAllowed,
         blog_posts_used: 0,
         blog_post_feature_enabled: false,
         paymentDetails: {
           plan: selectedPlan,
           amount: planPrice,
-          paymentMethod: 'Payoneer',
-          paymentScreenshot: paymentScreenshotBase64 ? 'ATTACHED' : '',
+          paymentMethod: isFreePlan ? 'Free' : 'Payoneer',
+          paymentScreenshot: !isFreePlan && paymentScreenshotBase64 ? 'ATTACHED' : '',
           paymentDate: new Date().toISOString(),
           transactionId: payoneerTxId.trim() || undefined,
           customerNote: customerNote.trim() || undefined
@@ -1252,8 +1253,9 @@ export default function AddBusinessClient() {
 
       const saved = await saveBusinessToDatabase(businessPayload)
 
-      // Sync to canonical payment records collection
-      try {
+      // Sync to canonical payment records collection (paid plans only;
+      // free listings have no payment record).
+      if (!isFreePlan) try {
         await fetch('/api/payments/submit-proof', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...(await getAuthHeaders()) },
@@ -1287,7 +1289,7 @@ export default function AddBusinessClient() {
         fetchUserBusinesses(targetEmail || resolvedUserId)
       }
 
-      toast.success('Listing and payment submitted! Only submissions with a verified payment are approved — our team will review it before publishing.')
+      toast.success(isFreePlan ? 'Free listing submitted! Our team will review it before publishing.' : 'Listing and payment submitted! Our team will verify your payment and review your listing before publishing.')
       window.scrollTo({ top: 200, behavior: 'smooth' })
     } catch (err) {
       console.error(err)
@@ -1629,7 +1631,7 @@ export default function AddBusinessClient() {
           </p>
 
           <p className="text-slate-500 text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto">
-            Searching and browsing the BizNestUSA directory is always free — listing a business is a paid submission: choose a $1, $5, or $10 tier when you submit.
+            Searching and browsing the BizNestUSA directory is always free — and business submission is free too.
           </p>
 
           <div className="pt-2 flex items-center justify-center gap-6 text-xs text-slate-600 font-semibold flex-wrap">
@@ -1665,7 +1667,7 @@ export default function AddBusinessClient() {
               <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
                 {authTab === 'login'
                   ? 'Sign in with your BizNest USA credentials to submit and track your business listings in real-time.'
-                  : 'Register your account in 30 seconds to submit your business for review, manage locations, and track approval status. Listing is a paid submission — plans start from $1.'}
+                  : 'Register your account in 30 seconds to submit your business for review, manage locations, and track approval status. Business submission is free.'}
               </p>
             </div>
 
@@ -1939,7 +1941,7 @@ export default function AddBusinessClient() {
             </div>
 
             {/* EMAIL-VERIFICATION NOTICE: submit is blocked until the email is verified */}
-            {(showVerifyNotice || currentUser.emailVerified === false) && (
+            {EMAIL_VERIFICATION_REQUIRED && (showVerifyNotice || currentUser.emailVerified === false) && (
               <div className="bg-amber-50 border border-amber-200 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start gap-2.5">
                   <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
@@ -1968,7 +1970,7 @@ export default function AddBusinessClient() {
                   <div>
                     <h2 className="text-xl font-extrabold text-slate-900">Your Submitted Listings & Status</h2>
                     <p className="text-xs text-slate-600 mt-1">
-                      Track your business submissions. Listing is a paid submission — only listings with a verified payment are approved. Once your payment is verified and your listing is approved by our team, it goes live.
+                      Track your business submissions. Every listing is reviewed before approval; once approved by our team, your listing goes live.
                     </p>
                   </div>
 
@@ -2022,7 +2024,8 @@ export default function AddBusinessClient() {
                       const isPending = biz.status === 'pending'
                       const isRejected = biz.status === 'rejected'
                       const hasPaymentProof = Boolean(biz.paymentScreenshot || (biz.paymentDetails && biz.paymentDetails.paymentScreenshot))
-                      const isUnpaid = !isApproved && !hasPaymentProof
+                      const isFreeBiz = biz.plan === 'free' || (biz as any).paymentStatus === 'FREE'
+                      const isUnpaid = !isApproved && !hasPaymentProof && !isFreeBiz
 
                       return (
                         <div
@@ -2050,6 +2053,11 @@ export default function AddBusinessClient() {
                                   <AlertCircle className="w-3.5 h-3.5 text-red-600" />
                                   <span>Correction Needed</span>
                                 </span>
+                              ) : isFreeBiz && isPending ? (
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-extrabold">
+                                  <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                                  <span>Free Listing Under Review</span>
+                                </span>
                               ) : hasPaymentProof ? (
                                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-extrabold">
                                   <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
@@ -2069,7 +2077,7 @@ export default function AddBusinessClient() {
                             </div>
 
                             {/* UNPAID NOTICE BANNER: SHOWN ONLY UNTIL APPROVED AND WHILE PROOF IS MISSING */}
-                            {!isApproved && !hasPaymentProof && (
+                            {isUnpaid && (
                               <div className="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 text-xs space-y-2.5">
                                 <div className="flex items-start justify-between gap-1">
                                   <div className="flex items-center gap-1.5 font-bold text-amber-900">

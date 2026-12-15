@@ -59,7 +59,7 @@ const FAQS = [
   },
   {
     question: 'How much does it cost to list a business?',
-    answer: 'Listings start at $1 for a Basic submission. Standard is $5 and adds profile edits plus 5 blog posts; Authoritative is $10 and adds a photo gallery, 10 blog posts for 60 days, and a featured spot. Every submission is reviewed before it goes live, and only paid submissions are approved.'
+    answer: 'Business submission is free. Submit your business details and every listing is reviewed before it goes live.'
   },
   {
     question: 'Are the businesses on BizNestUSA verified?',
@@ -89,22 +89,22 @@ const POPULAR_SEARCH_TERMS = [
 function getBusinessCategoryIcon(catId: string) {
   switch (catId) {
     case 'home-services': return <Wrench className="w-4 h-4 text-sky-600" />
-    case 'professional-services': return <Briefcase className="w-4 h-4 text-indigo-600" />
+    case 'professional-services': return <Briefcase className="w-4 h-4 text-emerald-600" />
     case 'health-wellness': return <HeartPulse className="w-4 h-4 text-rose-600" />
     case 'restaurants-food': return <UtensilsCrossed className="w-4 h-4 text-amber-600" />
     case 'automotive': return <Car className="w-4 h-4 text-teal-600" />
     case 'beauty-personal-care': return <Scissors className="w-4 h-4 text-fuchsia-600" />
     case 'education': return <GraduationCap className="w-4 h-4 text-violet-600" />
-    case 'technology': return <Laptop className="w-4 h-4 text-blue-600" />
+    case 'technology': return <Laptop className="w-4 h-4 text-emerald-600" />
     case 'real-estate': return <Home className="w-4 h-4 text-emerald-600" />
     case 'construction': return <HardHat className="w-4 h-4 text-orange-600" />
     case 'retail': return <ShoppingBag className="w-4 h-4 text-pink-600" />
-    case 'finance': return <DollarSign className="w-4 h-4 text-blue-700" />
+    case 'finance': return <DollarSign className="w-4 h-4 text-emerald-700" />
     case 'pets-animals': return <PawPrint className="w-4 h-4 text-emerald-600" />
-    case 'legal-services': return <Scale className="w-4 h-4 text-indigo-700" />
+    case 'legal-services': return <Scale className="w-4 h-4 text-emerald-700" />
     case 'cleaning-maintenance': return <Sparkle className="w-4 h-4 text-cyan-600" />
     case 'events-weddings': return <PartyPopper className="w-4 h-4 text-pink-600" />
-    default: return <Building2 className="w-4 h-4 text-blue-600" />
+    default: return <Building2 className="w-4 h-4 text-emerald-600" />
   }
 }
 
@@ -194,25 +194,27 @@ export default async function HomePage() {
 
       <main id="main-content" className="flex-1">
         {/* 1. HERO SECTION */}
-        <section className="bg-white border-b border-slate-200/80 pt-12 pb-16 md:pt-16 md:pb-20 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-5xl mx-auto text-center space-y-6">
+        <section className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 pt-14 pb-20 md:pt-20 md:pb-24 px-4 sm:px-6 lg:px-8">
+          <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-32 w-96 h-96 rounded-full bg-amber-400/10 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 w-96 h-96 rounded-full bg-emerald-400/10 blur-3xl" />
+          <div className="relative max-w-5xl mx-auto text-center space-y-6">
             
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-              <span>Free to search · Businesses, pros &amp; jobs in 39 states + D.C.</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-300/40 text-amber-200 text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <span>Free business submission · Businesses, pros &amp; jobs in 39 states + D.C.</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
               Find a Plumber, Dentist, or Local Business <br className="hidden sm:inline" />
-              <span className="text-blue-600">Near You</span>
+              <span className="text-amber-400">Near You</span>
             </h1>
 
-            <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+            <p className="text-emerald-100/90 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
               Search approved local businesses, skilled professionals, and open jobs in New York, Chicago, Austin, San Francisco, and Seattle — 158 cities across 39 states and Washington, D.C. Free to browse, no sign-up needed to search.
             </p>
 
             {/* Global Hero Search */}
-            <div className="max-w-3xl mx-auto bg-white rounded-2xl p-2.5 sm:p-3 shadow-sm border border-slate-200 text-left mt-8">
+            <div className="max-w-3xl mx-auto bg-white rounded-3xl p-2.5 sm:p-3 shadow-2xl shadow-emerald-950/40 border border-white/60 text-left mt-8">
               <form action="/search" method="GET" role="search" aria-label="Search directory" className="grid grid-cols-1 md:grid-cols-12 gap-2">
                 <div className="md:col-span-6 flex items-center gap-3 px-3.5 py-2.5 bg-slate-50 rounded-xl border border-slate-200">
                   <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
@@ -254,7 +256,7 @@ export default async function HomePage() {
                   <button
                     type="submit"
                     aria-label="Search Directory"
-                    className="w-full h-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full h-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl shadow-md shadow-amber-500/30 transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Search className="w-4 h-4" aria-hidden="true" />
                     <span>Search</span>
@@ -269,7 +271,7 @@ export default async function HomePage() {
                   <span key={term.label} className="inline-flex items-center gap-1.5">
                     <Link
                       href={`/search?q=${encodeURIComponent(term.query)}&location=${encodeURIComponent(term.state || '')}`}
-                      className="hover:text-blue-600 transition-colors"
+                      className="hover:text-emerald-600 transition-colors"
                     >
                       {term.label}
                     </Link>
@@ -283,40 +285,40 @@ export default async function HomePage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto pt-6">
               <Link
                 href="/add-business"
-                className="p-3.5 bg-slate-50 hover:bg-blue-50/60 border border-slate-200/80 rounded-xl transition-all text-left flex items-center gap-3 group"
+                className="p-3.5 bg-white/10 hover:bg-white/15 border border-white/20 rounded-2xl transition-all text-left flex items-center gap-3 group backdrop-blur-sm"
               >
-                <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
                   <Building2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-slate-900 group-hover:text-blue-600">List Your Business</h3>
-                  <p className="text-xs text-slate-600 font-medium">List your business from $1 — reviewed before it goes live</p>
+                  <h3 className="text-xs font-bold text-white group-hover:text-amber-300">List Your Business — Free</h3>
+                  <p className="text-xs text-emerald-100/80 font-medium">Free business submission — reviewed before it goes live</p>
                 </div>
               </Link>
 
               <Link
                 href="/add-professional"
-                className="p-3.5 bg-slate-50 hover:bg-blue-50/60 border border-slate-200/80 rounded-xl transition-all text-left flex items-center gap-3 group"
+                className="p-3.5 bg-white/10 hover:bg-white/15 border border-white/20 rounded-2xl transition-all text-left flex items-center gap-3 group backdrop-blur-sm"
               >
-                <div className="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
                   <UserPlus className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-slate-900 group-hover:text-blue-600">Create Profile</h3>
-                  <p className="text-xs text-slate-600 font-medium">Get found by clients looking for your skills</p>
+                  <h3 className="text-xs font-bold text-white group-hover:text-amber-300">Create Profile</h3>
+                  <p className="text-xs text-emerald-100/80 font-medium">Get found by clients looking for your skills</p>
                 </div>
               </Link>
 
               <Link
                 href="/post-job"
-                className="p-3.5 bg-slate-50 hover:bg-blue-50/60 border border-slate-200/80 rounded-xl transition-all text-left flex items-center gap-3 group"
+                className="p-3.5 bg-white/10 hover:bg-white/15 border border-white/20 rounded-2xl transition-all text-left flex items-center gap-3 group backdrop-blur-sm"
               >
                 <div className="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
                   <Briefcase className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-slate-900 group-hover:text-blue-600">Post a Job</h3>
-                  <p className="text-xs text-slate-600 font-medium">Reach job seekers across the USA</p>
+                  <h3 className="text-xs font-bold text-white group-hover:text-amber-300">Post a Job</h3>
+                  <p className="text-xs text-emerald-100/80 font-medium">Reach job seekers across the USA</p>
                 </div>
               </Link>
             </div>
@@ -326,23 +328,23 @@ export default async function HomePage() {
 
         {/* LIVE DIRECTORY STATS — real counts computed from the approved
             listings loaded above; nothing here is a hardcoded literal. */}
-        <section aria-label="Directory statistics" className="bg-slate-900 text-white px-4 sm:px-6 lg:px-8 py-8">
+        <section aria-label="Directory statistics" className="bg-emerald-950 text-white px-4 sm:px-6 lg:px-8 py-8 border-y border-amber-400/20">
           <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold">{businessCount.toLocaleString()}</p>
-              <p className="text-xs text-slate-300 font-medium mt-1">Approved Businesses</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-amber-400">{businessCount.toLocaleString()}</p>
+              <p className="text-xs text-emerald-100/80 font-medium mt-1">Approved Businesses</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold">{professionalCount.toLocaleString()}</p>
-              <p className="text-xs text-slate-300 font-medium mt-1">Professional Profiles</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-amber-400">{professionalCount.toLocaleString()}</p>
+              <p className="text-xs text-emerald-100/80 font-medium mt-1">Professional Profiles</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold">{jobCount.toLocaleString()}</p>
-              <p className="text-xs text-slate-300 font-medium mt-1">Open Job Postings</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-amber-400">{jobCount.toLocaleString()}</p>
+              <p className="text-xs text-emerald-100/80 font-medium mt-1">Open Job Postings</p>
             </div>
             <div>
-              <p className="text-2xl sm:text-3xl font-extrabold">{citiesCovered.toLocaleString()}</p>
-              <p className="text-xs text-slate-300 font-medium mt-1">Cities With Listings</p>
+              <p className="text-2xl sm:text-3xl font-extrabold text-amber-400">{citiesCovered.toLocaleString()}</p>
+              <p className="text-xs text-emerald-100/80 font-medium mt-1">Cities With Listings</p>
             </div>
           </div>
         </section>
@@ -350,7 +352,7 @@ export default async function HomePage() {
         {/* 2. THE THREE CONNECTED PILLARS (Business -> Jobs -> Professionals) */}
         <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-8 space-y-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Integrated Platform</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Integrated Platform</span>
             <h2 className="text-2xl font-bold text-slate-900">One Connected Ecosystem</h2>
             <p className="text-xs text-slate-600">
               Search by service and city, compare real businesses and professionals, and apply to open jobs — all in one place.
@@ -358,35 +360,35 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-emerald-300 transition-all space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <Building2 className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-slate-900">Find a Local Business</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Search plumbers, dentists, restaurants, contractors, and more by city and service. Every listing is reviewed before it goes live.
               </p>
-              <Link href="/search" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:underline pt-1">
+              <Link href="/search" className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 hover:underline pt-1">
                 <span>Find a Business Near You</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-emerald-300 transition-all space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <Users className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-slate-900">Hire a Skilled Professional</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Find developers, designers, doctors, accountants, attorneys, and tradespeople — with skills, experience, and open-to-work status.
               </p>
-              <Link href="/professionals" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:underline pt-1">
+              <Link href="/professionals" className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 hover:underline pt-1">
                 <span>Find a Professional</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs hover:shadow-lg hover:-translate-y-0.5 hover:border-emerald-300 transition-all space-y-3">
               <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <Briefcase className="w-5 h-5" />
               </div>
@@ -394,7 +396,7 @@ export default async function HomePage() {
               <p className="text-xs text-slate-600 leading-relaxed">
                 Open roles from real employers — Amazon, Walmart, Google, Pfizer, and more. Filter remote, hybrid, or on-site jobs by state and city.
               </p>
-              <Link href="/jobs" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:underline pt-1">
+              <Link href="/jobs" className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 hover:underline pt-1">
                 <span>Browse Open Jobs</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -406,12 +408,12 @@ export default async function HomePage() {
         <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 border-b border-slate-200 pb-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Local Services</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Local Services</span>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
                 Find a Business by Category
               </h2>
             </div>
-            <Link href="/categories" className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+            <Link href="/categories" className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
               <span>View All Categories</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -423,18 +425,18 @@ export default async function HomePage() {
               return (
               <div
                 key={cat.id}
-                className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition-all space-y-3"
+                className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200/80 flex items-center justify-center shrink-0">
                       {getBusinessCategoryIcon(cat.id)}
                     </div>
-                    <Link href={`/category/${cat.id}`} className="font-bold text-slate-900 text-sm hover:text-blue-600">
+                    <Link href={`/category/${cat.id}`} className="font-bold text-slate-900 text-sm hover:text-emerald-600">
                       {cat.name}
                     </Link>
                   </div>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100 shrink-0">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 shrink-0">
                     {catCount} {catCount === 1 ? 'listing' : 'listings'}
                   </span>
                 </div>
@@ -454,7 +456,7 @@ export default async function HomePage() {
                   {cat.subcategories.length > 4 && (
                     <Link
                       href={`/category/${cat.id}`}
-                      className="text-[11px] px-2 py-0.5 rounded-md text-blue-600 font-medium hover:underline"
+                      className="text-[11px] px-2 py-0.5 rounded-md text-emerald-600 font-medium hover:underline"
                     >
                       +{cat.subcategories.length - 4} more
                     </Link>
@@ -470,12 +472,12 @@ export default async function HomePage() {
         <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 border-b border-slate-200 pb-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Individual Talent</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Individual Talent</span>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
                 Hire a Professional by Skill
               </h2>
             </div>
-            <Link href="/professionals" className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+            <Link href="/professionals" className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
               <span>All Professionals</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -490,17 +492,17 @@ export default async function HomePage() {
               return (
               <div
                 key={proCat.id}
-                className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs hover:border-slate-300 transition-all space-y-3"
+                className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all space-y-3"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                     <Users className="w-4 h-4" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-bold text-slate-900 text-sm">{proCat.name}</h3>
                     <p className="text-[11px] text-slate-500">{proCat.desc}</p>
                   </div>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 shrink-0">
                     {proCount} {proCount === 1 ? 'profile' : 'profiles'}
                   </span>
                 </div>
@@ -518,7 +520,7 @@ export default async function HomePage() {
                   {proCat.professions.length > 3 && (
                     <Link
                       href={`/professionals?category=${encodeURIComponent(proCat.name)}`}
-                      className="text-[11px] px-2 py-0.5 rounded-md text-indigo-600 font-medium hover:underline"
+                      className="text-[11px] px-2 py-0.5 rounded-md text-emerald-600 font-medium hover:underline"
                     >
                       +{proCat.professions.length - 3} more
                     </Link>
@@ -539,7 +541,7 @@ export default async function HomePage() {
                 Find Businesses in Your City
               </h2>
             </div>
-            <Link href="/cities" className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+            <Link href="/cities" className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
               <span>View All Cities</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -552,13 +554,13 @@ export default async function HomePage() {
               <Link
                 key={city}
                 href={`/city/${city.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                className="p-3 bg-white hover:bg-blue-50/50 border border-slate-200 rounded-lg text-slate-700 hover:text-blue-700 transition-colors flex items-center justify-between text-xs font-medium group"
+                className="p-3 bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl text-slate-700 hover:text-emerald-800 transition-colors flex items-center justify-between text-xs font-medium group"
               >
                 <div className="flex items-center gap-2 truncate">
-                  <MapPin className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 shrink-0" />
                   <span className="truncate">{city}</span>
                 </div>
-                <span className="text-[11px] font-bold text-slate-500 group-hover:text-blue-600 shrink-0">
+                <span className="text-[11px] font-bold text-slate-500 group-hover:text-emerald-600 shrink-0">
                   {cityCount} {cityCount === 1 ? 'listing' : 'listings'}
                 </span>
               </Link>
@@ -571,13 +573,13 @@ export default async function HomePage() {
         <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 border-b border-slate-200 pb-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Live Directory</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Live Directory</span>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
                 Recently Added Businesses
               </h2>
             </div>
             {approvedBusinesses.length > 0 && (
-              <Link href="/search" className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+              <Link href="/search" className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
                 <span>View All Businesses</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -587,7 +589,7 @@ export default async function HomePage() {
           {approvedBusinesses.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {approvedBusinesses.map((biz) => (
-                <div key={biz.id} className="bg-white rounded-xl border border-slate-200 p-5 space-y-3 shadow-xs hover:border-slate-300 transition-colors">
+                <div key={biz.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-xs hover:border-emerald-300 hover:shadow-md transition-all">
                   <div className="flex items-center gap-3">
                     <ListingLogo
                       name={biz.name}
@@ -596,7 +598,7 @@ export default async function HomePage() {
                       className="w-11 h-11 rounded-lg object-cover border border-slate-200 shrink-0"
                     />
                     <div className="truncate">
-                      <Link href={`/business/${biz.slug}`} className="font-bold text-slate-900 text-sm hover:text-blue-600 truncate block">
+                      <Link href={`/business/${biz.slug}`} className="font-bold text-slate-900 text-sm hover:text-emerald-600 truncate block">
                         {biz.name}
                       </Link>
                       <p className="text-xs text-slate-500 truncate">{biz.category} • {biz.city}, {biz.state || biz.province || 'USA'}</p>
@@ -605,7 +607,7 @@ export default async function HomePage() {
                   <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">{biz.description}</p>
                   <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span className="text-slate-500">{biz.phone || 'Contact via profile'}</span>
-                    <Link href={`/business/${biz.slug}`} aria-label={`View profile for ${biz.name}`} className="text-blue-600 font-semibold hover:underline">
+                    <Link href={`/business/${biz.slug}`} aria-label={`View profile for ${biz.name}`} className="text-emerald-600 font-semibold hover:underline">
                       View Profile &rarr;
                     </Link>
                   </div>
@@ -614,7 +616,7 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="bg-white rounded-xl border border-dashed border-slate-300 p-8 text-center space-y-3 max-w-xl mx-auto">
-              <div className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
+              <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
                 <Building2 className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 text-sm">No businesses listed yet</h3>
@@ -623,7 +625,7 @@ export default async function HomePage() {
               </p>
               <Link
                 href="/add-business"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-lg transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>List Your Business Now</span>
@@ -642,7 +644,7 @@ export default async function HomePage() {
               </h2>
             </div>
             {approvedJobs.length > 0 && (
-              <Link href="/jobs" className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+              <Link href="/jobs" className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
                 <span>View All Jobs</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -652,7 +654,7 @@ export default async function HomePage() {
           {approvedJobs.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {approvedJobs.map((job) => (
-                <div key={job.id} className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between gap-3 hover:border-slate-300 transition-colors">
+                <div key={job.id} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between gap-3 hover:border-emerald-300 hover:shadow-md transition-all">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <ListingLogo
@@ -673,7 +675,7 @@ export default async function HomePage() {
                   <p className="text-xs text-slate-600 line-clamp-2">{job.description}</p>
                   <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span className="font-semibold text-slate-900">{job.salary}</span>
-                    <Link href={getPublicJobPath(job)} aria-label={`Apply for ${job.title} at ${job.company}`} className="text-blue-600 font-semibold hover:underline">
+                    <Link href={getPublicJobPath(job)} aria-label={`Apply for ${job.title} at ${job.company}`} className="text-emerald-600 font-semibold hover:underline">
                       Apply Now &rarr;
                     </Link>
                   </div>
@@ -704,13 +706,13 @@ export default async function HomePage() {
         <section className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2 border-b border-slate-200 pb-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Skilled Talent</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Skilled Talent</span>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
                 Professionals Open to Work
               </h2>
             </div>
             {approvedProfessionals.length > 0 && (
-              <Link href="/professionals" className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+              <Link href="/professionals" className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
                 <span>View All Professionals</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -729,7 +731,7 @@ export default async function HomePage() {
                       className="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0"
                     />
                     <div className="truncate">
-                      <Link href={`/professionals/${pro.username}`} className="font-bold text-slate-900 text-sm hover:text-blue-600 truncate block">
+                      <Link href={`/professionals/${pro.username}`} className="font-bold text-slate-900 text-sm hover:text-emerald-600 truncate block">
                         {pro.name}
                       </Link>
                       <p className="text-xs text-slate-500 truncate">{pro.profession}</p>
@@ -738,7 +740,7 @@ export default async function HomePage() {
                   <p className="text-xs text-slate-600 line-clamp-2">{pro.bio}</p>
                   <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span className="text-slate-500">{pro.city}, {pro.state || 'USA'}</span>
-                    <Link href={`/professionals/${pro.username}`} aria-label={`View profile for ${pro.name}`} className="text-indigo-600 font-semibold hover:underline">
+                    <Link href={`/professionals/${pro.username}`} aria-label={`View profile for ${pro.name}`} className="text-emerald-600 font-semibold hover:underline">
                       View Profile &rarr;
                     </Link>
                   </div>
@@ -747,7 +749,7 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="bg-white rounded-xl border border-dashed border-slate-300 p-8 text-center space-y-3 max-w-xl mx-auto">
-              <div className="w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+              <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
                 <Users className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 text-sm">No professional profiles created yet</h3>
@@ -756,7 +758,7 @@ export default async function HomePage() {
               </p>
               <Link
                 href="/add-professional"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs rounded-lg transition-colors"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Create Professional Profile</span>
@@ -782,25 +784,25 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 10. FINAL CTA — list from $1, or keep searching free */}
+        {/* 10. FINAL CTA — free listing CTA */}
         <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="bg-blue-600 rounded-2xl px-6 py-10 sm:px-10 text-center space-y-4">
+          <div className="bg-emerald-600 rounded-2xl px-6 py-10 sm:px-10 text-center space-y-4">
             <h2 className="text-xl sm:text-2xl font-bold text-white">
               Own a Business? Get Found by Customers Searching in Your City
             </h2>
-            <p className="text-sm text-blue-100 max-w-2xl mx-auto leading-relaxed">
-              List your business from $1. Submit in minutes — we review every listing before it goes live. Searching is always free.
+            <p className="text-sm text-emerald-100 max-w-2xl mx-auto leading-relaxed">
+              List your business free. Submit in minutes — we review every listing before it goes live. Searching is always free.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <Link
                 href="/add-business"
-                className="px-5 py-2.5 bg-white text-blue-700 font-semibold text-sm rounded-xl shadow-xs hover:bg-blue-50 transition-colors"
+                className="px-5 py-2.5 bg-white text-emerald-700 font-semibold text-sm rounded-xl shadow-xs hover:bg-emerald-50 transition-colors"
               >
-                List Your Business — From $1
+                List Your Business — Free
               </Link>
               <Link
                 href="/search"
-                className="px-5 py-2.5 bg-blue-700 text-white font-semibold text-sm rounded-xl border border-blue-500 hover:bg-blue-800 transition-colors"
+                className="px-5 py-2.5 bg-emerald-700 text-white font-semibold text-sm rounded-xl border border-emerald-500 hover:bg-emerald-800 transition-colors"
               >
                 Search Businesses Free
               </Link>

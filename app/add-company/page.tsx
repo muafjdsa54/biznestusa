@@ -30,7 +30,7 @@ export default function AddCompanyPage() {
     },
     {
       q: 'Is there a cost to register a company profile on BizNestUSA?',
-      a: 'No — listing a company profile is a paid submission. Choose a plan when you submit and upload your payment screenshot; only submissions with a verified payment are approved and published. Searching and browsing the directory is free.'
+      a: 'No — registering a company profile is free. Submit your company details and our team reviews the profile before it is published. Searching and browsing the directory is also free.'
     }
   ]
 

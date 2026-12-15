@@ -369,9 +369,9 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
           {cityBusinesses.length === 0 ? (
             <div className="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-3">
               <p className="text-slate-600 text-sm">No businesses are listed in {cityName} yet — listings appear here as businesses in {cityName} join BizNestUSA.</p>
-              <p className="text-slate-400 text-xs">Run a business in {cityName}? List it from $1 — Basic $1 is submit-only, Standard $5 adds editing and 5 posts, Authoritative $10 adds a gallery, 10 posts, and featured placement.</p>
+              <p className="text-slate-400 text-xs">Run a business in {cityName}? List it free — submit your details and our team reviews it before it goes live.</p>
               <Link href="/add-business" className="inline-block mt-2 px-4 py-2 bg-orange-500 text-white text-xs font-bold rounded-xl">
-                Add Your {cityName} Business · From $1
+                Add Your {cityName} Business — Free
               </Link>
             </div>
           ) : (
@@ -540,7 +540,7 @@ export default async function CityDetailPage(props: { params: Promise<{ slug: st
                 How can {cityName} business owners register or claim their company listing?
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Business owners in {cityName} can add their company profile (listings start at $1) or claim an existing directory entry using the &apos;Add Your Business&apos; portal on BizNestUSA. Basic ($1) is submit-only, Standard ($5) adds editing and 5 posts, and Authoritative ($10) adds a gallery, 10 posts over 60 days, and featured placement.
+                Business owners in {cityName} can add their company profile (free business submission) or claim an existing directory entry using the &apos;Add Your Business&apos; portal on BizNestUSA. Submission is free and every listing is reviewed before it goes live.
               </p>
             </div>
           </div>

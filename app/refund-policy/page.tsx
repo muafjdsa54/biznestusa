@@ -47,7 +47,7 @@ export default function RefundPolicyPage() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-slate-900">1. Free Core Directory Access &amp; Commercial Services</h2>
               <p>
-                Standard business listings, individual practitioner portfolios, and basic job discovery on <strong>BizNestUSA</strong> are paid submissions (plans start at $1). For merchants, corporate recruiters, and agencies that purchase optional promotional solutions—such as featured category placements, top-of-city spotlight banners, or expedited editorial verification—this Refund &amp; Cancellation Policy defines your rights and financial obligations.
+                Business submission on <strong>BizNestUSA</strong> is currently free. This policy applies only to any paid plans or purchases. For merchants, corporate recruiters, and agencies that purchase optional promotional solutions—such as featured category placements, top-of-city spotlight banners, or expedited editorial verification—this Refund &amp; Cancellation Policy defines your rights and financial obligations.
               </p>
             </section>
 

@@ -133,7 +133,7 @@ export default function RootLayout({
             </Script>
           </>
         ) : null}
-        {/* Google Tag Manager (container GTM-TC32SRS6; public id, env-overridable
+        {/* Google Tag Manager (container GTM-W39D4M9M; public id, env-overridable
             via NEXT_PUBLIC_GTM_ID). GA4 — if configured — fires from inside
             the container, so no direct gtag loading is added here. */}
         <GoogleTagManager />

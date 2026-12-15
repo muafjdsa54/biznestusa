@@ -32,7 +32,7 @@ export default function HeroSection() {
             href="/add-business"
             className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 sm:px-8 py-3.5 rounded-xl transition-all text-sm sm:text-base shadow-md hover:shadow-lg text-center"
           >
-            List Your Business — From $1
+            List Your Business — Free
           </Link>
           <Link
             id="hero-about-btn"
@@ -48,7 +48,7 @@ export default function HeroSection() {
             BizNest USA connects American business owners, home-service pros, and employers with customers and candidates nationwide.
           </p>
           <div className="mt-3 flex flex-wrap justify-center gap-2 text-xs text-slate-600 font-medium">
-            <span className="bg-white px-3 py-1 rounded-full border border-slate-200">Listings From $1</span>
+            <span className="bg-white px-3 py-1 rounded-full border border-slate-200">Free Business Submission</span>
             <span className="bg-white px-3 py-1 rounded-full border border-slate-200">Reviewed Listings</span>
             <span className="bg-white px-3 py-1 rounded-full border border-slate-200">Direct Customer Inquiries</span>
           </div>

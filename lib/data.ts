@@ -536,7 +536,7 @@ export interface BusinessPaymentDetails {
   notes?: string
 }
 
-export type BusinessPlan = 'review_1' | 'priority_5' | 'authoritative_10'
+export type BusinessPlan = 'free' | 'review_1' | 'priority_5' | 'authoritative_10'
 
 export interface BusinessPlanInfo {
   id: BusinessPlan
@@ -554,6 +554,25 @@ export interface BusinessPlanInfo {
 }
 
 export const BUSINESS_PLANS: Record<BusinessPlan, BusinessPlanInfo> = {
+  free: {
+    id: 'free',
+    name: 'Free Plan',
+    price: 0,
+    badge: 'Free — Submit Only',
+    tagline: 'Free business submission — dedicated business page, reviewed before it goes live',
+    features: [
+      'Dedicated standalone single page created (/business/your-slug)',
+      'Listed in both List View and Grid View on subcategory directory',
+      'Business photos gallery (up to 5 photos)',
+      'Reviewed by our team before publication'
+    ],
+    postsAllowed: 0,
+    hasSinglePage: true,
+    canEditProfile: false,
+    hasBacklinks: false,
+    supportType: 'Email Support',
+    turnaroundTime: 'Standard queue'
+  },
   review_1: {
     id: 'review_1',
     name: '$1 Basic Plan',

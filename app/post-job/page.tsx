@@ -13,6 +13,7 @@ import { toast } from 'sonner'
 import Link from 'next/link'
 import { CITIES, STATE_CITIES, US_STATES } from '@/lib/data'
 import { loadStates, loadCities, stateCodeForName, type GeoState, type GeoCity } from '@/lib/geo-data'
+import { EMAIL_VERIFICATION_REQUIRED } from '@/lib/feature-flags'
 
 export default function PostJobPage() {
   const [submitted, setSubmitted] = useState(false)
@@ -91,7 +92,7 @@ export default function PostJobPage() {
       return null
     }
     try { await user.reload() } catch { /* fall through with the cached token state */ }
-    if (!user.emailVerified) {
+    if (EMAIL_VERIFICATION_REQUIRED && !user.emailVerified) {
       toast.error('Please verify your email before posting a job — check your inbox for the verification link.')
       return null
     }
@@ -124,7 +125,7 @@ export default function PostJobPage() {
           </p>
         </div>
       )}
-      {!authChecking && authUser && !authUser.emailVerified && (
+      {EMAIL_VERIFICATION_REQUIRED && !authChecking && authUser && !authUser.emailVerified && (
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-1">
           <p className="font-extrabold">Verify your email to post a job</p>
           <p className="text-amber-800 leading-relaxed">We sent a verification link to {authUser.email}. Your job can only be submitted after you verify.</p>
@@ -133,9 +134,9 @@ export default function PostJobPage() {
           </button>
         </div>
       )}
-      {!authChecking && authUser?.emailVerified && (
+      {!authChecking && authUser && (authUser.emailVerified || !EMAIL_VERIFICATION_REQUIRED) && (
         <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs text-emerald-900">
-          Submitting as <strong>{authUser.email}</strong> (verified).
+          Submitting as <strong>{authUser.email}</strong>.
         </div>
       )}
     </>

@@ -251,7 +251,7 @@ export default async function CategoryDetailPage(props: { params: Promise<{ slug
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <span className="text-[11px] text-slate-500 text-center">
-                Listings from $1 · $5 Standard · $10 Authoritative
+                Free business submission
               </span>
             </div>
           </div>
@@ -404,7 +404,7 @@ export default async function CategoryDetailPage(props: { params: Promise<{ slug
               </section>
             )}
 
-            {/* BUSINESS LISTINGS (LIST VIEW & GRID VIEW SUPPORTING $1, $5, $10 PLANS) */}
+            {/* BUSINESS LISTINGS (LIST VIEW & GRID VIEW) */}
             <CategoryListingsPaginated
               kind="category"
               basePath={`/category/${cat.id}`}
@@ -485,7 +485,7 @@ export default async function CategoryDetailPage(props: { params: Promise<{ slug
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>$1 Basic, $5 Standard or $10 Authoritative plans</span>
+                  <span>Free business submission</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -498,7 +498,7 @@ export default async function CategoryDetailPage(props: { params: Promise<{ slug
                   href="/add-business"
                   className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer text-center"
                 >
-                  <span>List Your Business · From $1</span>
+                  <span>List Your Business — Free</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -537,7 +537,7 @@ export default async function CategoryDetailPage(props: { params: Promise<{ slug
               {ctaHeading}
             </p>
             <p className="text-[10px] text-slate-500 truncate">
-              List on BizNestUSA — from $1
+              List on BizNestUSA — Free
             </p>
           </div>
           <Link

@@ -10,6 +10,7 @@ import { toast } from 'sonner'
 import { auth } from '@/lib/firebase'
 import { checkClientRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 import { signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail } from 'firebase/auth'
+import { EMAIL_VERIFICATION_REQUIRED } from '@/lib/feature-flags'
 
 function LoginForm() {
   const searchParams = useSearchParams()
@@ -68,7 +69,7 @@ function LoginForm() {
       // their email before reaching a dashboard (P0-2: unverified email
       // must never confer ownership). Stay on this page with a resend
       // option instead of silently proceeding.
-      if (!user.emailVerified) {
+      if (EMAIL_VERIFICATION_REQUIRED && !user.emailVerified) {
         setNeedsVerification(true)
         setVerificationSent(false)
         setErrorMsg('')

@@ -17,7 +17,7 @@ export default function AboutSection() {
             <a className="text-blue-600 font-medium hover:underline" href="/categories/" title="Browse all business categories in the USA">
               business categories across the United States
             </a>
-            , or list your own business from $1.
+            , or list your own business free.
           </p>
         </div>
         
@@ -37,8 +37,8 @@ export default function AboutSection() {
               <Users className="w-5 h-5 text-emerald-600" />
             </div>
             <div>
-              <h3 className="font-bold text-slate-900 mb-1">Listings From $1</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">List your business from $1 with complete NAP details and website link.</p>
+              <h3 className="font-bold text-slate-900 mb-1">Free Business Submission</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">List your business free with complete NAP details and website link.</p>
             </div>
           </div>
           

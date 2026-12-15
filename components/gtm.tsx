@@ -17,7 +17,7 @@ import Script from 'next/script'
  * Both parts must be rendered (head part via <GoogleTagManager />,
  * body part via <GoogleTagManagerNoscript /> immediately after <body>).
  */
-const DEFAULT_GTM_ID = 'GTM-TC32SRS6'
+const DEFAULT_GTM_ID = 'GTM-W39D4M9M'
 
 export function getGtmId(): string {
   return (process.env.NEXT_PUBLIC_GTM_ID || DEFAULT_GTM_ID).trim()

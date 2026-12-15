@@ -19,7 +19,12 @@ export default function Navbar() {
   const pathname = usePathname()
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-xs">
+      <div className="bg-emerald-950 text-center px-4 py-1.5">
+        <Link href="/add-business/" className="text-[11px] sm:text-xs font-semibold text-amber-300 hover:text-amber-200">
+          Free business submission is open — list your business at no cost
+        </Link>
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 sm:h-22">
           
@@ -47,7 +52,7 @@ export default function Navbar() {
                   href={link.href}
                   className={`text-sm font-medium transition-colors px-3 py-2 rounded-md ${
                     isActive
-                      ? 'text-[#1E40AF] bg-blue-50 font-bold'
+                      ? 'text-emerald-800 bg-emerald-50 font-bold'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
                   }`}
                 >
@@ -92,10 +97,10 @@ export default function Navbar() {
 
             <Link
               href="/add-business/"
-              className="text-xs md:text-sm font-bold bg-[#DC2626] hover:bg-[#B91C1C] text-white px-3.5 py-2 rounded-lg shadow-sm hover:shadow transition-all inline-flex items-center gap-1.5"
+              className="text-xs md:text-sm font-bold bg-amber-500 hover:bg-amber-600 text-white px-3.5 py-2 rounded-lg shadow-sm hover:shadow transition-all inline-flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>List Your Business</span>
+              <span>List Your Business — Free</span>
             </Link>
           </div>
 
@@ -132,7 +137,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className={`text-sm font-medium py-2.5 px-3 rounded-lg transition-colors flex items-center justify-between ${
                   isActive
-                    ? 'bg-blue-50 text-blue-600 font-semibold'
+                    ? 'bg-emerald-50 text-emerald-600 font-semibold'
                     : 'text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -175,10 +180,10 @@ export default function Navbar() {
             <Link
               href="/add-business/"
               onClick={() => setOpen(false)}
-              className="mt-1 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold text-center shadow-xs flex items-center justify-center gap-2"
+              className="mt-1 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold text-center shadow-xs flex items-center justify-center gap-2"
             >
               <Plus className="w-4 h-4" />
-              <span>List Your Business</span>
+              <span>List Your Business — Free</span>
             </Link>
           </div>
         </nav>

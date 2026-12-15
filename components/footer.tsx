@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <>
       <UniversalHelpBanner />
-      <footer className="bg-[#0B132B] text-white pt-16 pb-12 border-t border-slate-800 font-sans">
+      <footer className="bg-[#062e22] text-white pt-16 pb-12 border-t border-slate-800 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Branding & NAP Bar */}
@@ -30,11 +30,11 @@ export default function Footer() {
             {/* Official NAP Display */}
             <div className="pt-2 space-y-1 text-xs text-slate-300">
               <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span><strong>Serving:</strong> Businesses, professionals, and job seekers across the United States</span>
               </div>
               <div className="flex items-center gap-2">
-                <Globe className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <Globe className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span><strong>Coverage:</strong> 39 states and Washington, D.C.</span>
               </div>
             </div>
@@ -42,11 +42,11 @@ export default function Footer() {
 
           <div className="flex items-center gap-4 flex-wrap">
             <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <ShieldCheck className="w-4 h-4 text-amber-400" />
               <span>Business profiles</span>
             </div>
             <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium">
-              <MapPin className="w-4 h-4 text-blue-400" />
+              <MapPin className="w-4 h-4 text-amber-400" />
               <span>City-based discovery</span>
             </div>
             <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium">
@@ -61,37 +61,37 @@ export default function Footer() {
           
           {/* Section 1: Directory & Explore */}
           <div>
-            <h3 className="font-bold text-white text-sm tracking-wider uppercase mb-4 text-blue-400 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-blue-400" />
+            <h3 className="font-bold text-white text-sm tracking-wider uppercase mb-4 text-amber-400 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-amber-400" />
               <span>Directory</span>
             </h3>
             <ul className="space-y-2 text-xs text-slate-300">
-              <li><Link href="/business-directory/" className="hover:text-blue-400 transition-colors">Business Directory Hub</Link></li>
-              <li><Link href="/professional-directory/" className="hover:text-blue-400 transition-colors">Professional Directory Hub</Link></li>
-              <li><Link href="/categories/" className="hover:text-blue-400 transition-colors">All Categories</Link></li>
-              <li><Link href="/business-directory/" className="hover:text-blue-400 transition-colors">Business Search</Link></li>
-              <li><Link href="/add-business/" className="hover:text-blue-400 transition-colors">Add Business</Link></li>
-              <li><Link href="/professionals/" className="hover:text-blue-400 transition-colors">Professional Profiles</Link></li>
-              <li><Link href="/jobs/" className="hover:text-blue-400 transition-colors">Jobs across the USA</Link></li>
-              <li><Link href="/post-job/" className="hover:text-blue-400 transition-colors">Post Job Opening</Link></li>
+              <li><Link href="/business-directory/" className="hover:text-amber-400 transition-colors">Business Directory Hub</Link></li>
+              <li><Link href="/professional-directory/" className="hover:text-amber-400 transition-colors">Professional Directory Hub</Link></li>
+              <li><Link href="/categories/" className="hover:text-amber-400 transition-colors">All Categories</Link></li>
+              <li><Link href="/business-directory/" className="hover:text-amber-400 transition-colors">Business Search</Link></li>
+              <li><Link href="/add-business/" className="hover:text-amber-400 transition-colors">Add Business</Link></li>
+              <li><Link href="/professionals/" className="hover:text-amber-400 transition-colors">Professional Profiles</Link></li>
+              <li><Link href="/jobs/" className="hover:text-amber-400 transition-colors">Jobs across the USA</Link></li>
+              <li><Link href="/post-job/" className="hover:text-amber-400 transition-colors">Post Job Opening</Link></li>
             </ul>
           </div>
 
           {/* Section 2: Major Cities & Locations */}
           <div>
-            <h3 className="font-bold text-white text-sm tracking-wider uppercase mb-4 text-emerald-400 flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-emerald-400" />
+            <h3 className="font-bold text-white text-sm tracking-wider uppercase mb-4 text-amber-400 flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-amber-400" />
               <span>Locations &amp; Metros</span>
             </h3>
             <ul className="space-y-2 text-xs text-slate-300">
               <li className="pb-1"><Link href="/cities/" className="font-bold text-emerald-300 hover:text-white transition-colors flex items-center gap-1">States &amp; Cities &rarr;</Link></li>
-              <li><Link href="/city/new-york-city/" className="hover:text-emerald-400 transition-colors">New York Directory</Link></li>
-              <li><Link href="/city/los-angeles/" className="hover:text-emerald-400 transition-colors">Los Angeles Directory</Link></li>
-              <li><Link href="/city/chicago/" className="hover:text-emerald-400 transition-colors">Chicago Directory</Link></li>
-              <li><Link href="/city/houston/" className="hover:text-emerald-400 transition-colors">Houston Directory</Link></li>
-              <li><Link href="/city/phoenix/" className="hover:text-emerald-400 transition-colors">Phoenix Directory</Link></li>
-              <li><Link href="/city/miami/" className="hover:text-emerald-400 transition-colors">Miami Directory</Link></li>
-              <li><Link href="/city/seattle/" className="hover:text-emerald-400 transition-colors">Seattle Directory</Link></li>
+              <li><Link href="/city/new-york-city/" className="hover:text-amber-400 transition-colors">New York Directory</Link></li>
+              <li><Link href="/city/los-angeles/" className="hover:text-amber-400 transition-colors">Los Angeles Directory</Link></li>
+              <li><Link href="/city/chicago/" className="hover:text-amber-400 transition-colors">Chicago Directory</Link></li>
+              <li><Link href="/city/houston/" className="hover:text-amber-400 transition-colors">Houston Directory</Link></li>
+              <li><Link href="/city/phoenix/" className="hover:text-amber-400 transition-colors">Phoenix Directory</Link></li>
+              <li><Link href="/city/miami/" className="hover:text-amber-400 transition-colors">Miami Directory</Link></li>
+              <li><Link href="/city/seattle/" className="hover:text-amber-400 transition-colors">Seattle Directory</Link></li>
             </ul>
           </div>
 

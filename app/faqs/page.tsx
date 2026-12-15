@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: "Is submitting a business listing on BizNest USA free?",
-    a: "No — searching and browsing the directory is free, but listing a business is a paid submission starting at $1 (Basic plan). Your listing includes your business name, address, contact phone, website, business category, service catalog, and business description."
+    a: "No — searching and browsing the directory is free, and business submission is free. Your listing includes your business name, address, contact phone, website, business category, service catalog, and business description."
   },
   {
     q: "How long does it take for my business to appear in search results?",

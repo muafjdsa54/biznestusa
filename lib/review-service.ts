@@ -31,6 +31,7 @@ import {
   updateDoc,
 } from 'firebase/firestore'
 import { sanitizeText, sanitizePersonName } from './sanitizer'
+import { EMAIL_VERIFICATION_REQUIRED } from '@/lib/feature-flags'
 
 export type ModerationStatus = 'pending' | 'approved' | 'rejected'
 
@@ -90,7 +91,7 @@ export interface VerifiedUser {
 /** Signed-in user with a verified email, or null. */
 export function getVerifiedUser(): VerifiedUser | null {
   const user = auth.currentUser
-  if (!user || !user.email || !user.emailVerified) return null
+  if (!user || !user.email || (EMAIL_VERIFICATION_REQUIRED && !user.emailVerified)) return null
   return { uid: user.uid, email: user.email }
 }
 
@@ -103,7 +104,7 @@ export function requireVerifiedUser(action: string): VerifiedUser {
   if (!user || !user.email) {
     throw new Error(`Please sign in to ${action}. Reviews and claims require an account.`)
   }
-  if (!user.emailVerified) {
+  if (EMAIL_VERIFICATION_REQUIRED && !user.emailVerified) {
     throw new Error(
       `Please verify your email address before you ${action}. Check your inbox for the verification email, then try again.`
     )

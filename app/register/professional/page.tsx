@@ -10,6 +10,7 @@ import { auth } from '@/lib/firebase'
 import { createUserWithEmailAndPassword, updateProfile, sendEmailVerification, signOut } from 'firebase/auth'
 import { isValidPersonName, validatePersonName, filterPersonNameInput, isValidUsPhone, validateUsPhone, formatUsPhone, isValidEmail } from '@/lib/validation'
 import { Phone } from 'lucide-react'
+import { EMAIL_VERIFICATION_REQUIRED } from '@/lib/feature-flags'
 
 export default function ProfessionalRegisterPage() {
   const [fullName, setFullName] = useState('')
@@ -77,7 +78,7 @@ export default function ProfessionalRegisterPage() {
       // Prove ownership of the email before the account can list anything
       // (P0-2: unverified email must never confer ownership).
       try {
-        await sendEmailVerification(cred.user)
+        if (EMAIL_VERIFICATION_REQUIRED) await sendEmailVerification(cred.user)
       } catch (verifyErr) {
         // The account exists; only the verification email failed to send.
         // The user can resend it from the sign-in page.
@@ -88,10 +89,10 @@ export default function ProfessionalRegisterPage() {
       // createUserWithEmailAndPassword signs the user in automatically —
       // sign back out so registration does not auto-sign-in. The user
       // signs in via /login only after verifying their email.
-      try { await signOut(auth) } catch (_) {}
+      if (EMAIL_VERIFICATION_REQUIRED) { try { await signOut(auth) } catch (_) {} }
 
       setIsRegistered(true)
-      toast.success('Professional account created! Please verify your email before setting up your profile.')
+      toast.success(EMAIL_VERIFICATION_REQUIRED ? 'Professional account created! Please verify your email before setting up your profile.' : 'Professional account created! You can set up your profile now.')
     } catch (err: any) {
       if (err?.code === 'auth/email-already-in-use') {
         setErrorMsg('That email is already registered. Please sign in or reset your password.')
@@ -127,7 +128,7 @@ export default function ProfessionalRegisterPage() {
 
           {isRegistered && (
             <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 space-y-2">
-              <p className="font-bold text-sm">Account created — please verify your email.</p>
+              <p className="font-bold text-sm">{EMAIL_VERIFICATION_REQUIRED ? 'Account created — please verify your email.' : 'Account created — you are signed in.'}</p>
               <p className="leading-relaxed">
                 We sent a verification link to <strong>{email.trim()}</strong>. Click the link in that email, then sign in to set up your professional profile.
                 {verificationFailed && ' The verification email could not be sent — you can request a new one from the sign-in page.'}

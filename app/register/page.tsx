@@ -10,6 +10,7 @@ import { isValidPersonName, validatePersonName, isValidUsPhone, validateUsPhone,
 import { auth } from '@/lib/firebase'
 import { checkClientRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 import { createUserWithEmailAndPassword, updateProfile, sendEmailVerification, signOut } from 'firebase/auth'
+import { EMAIL_VERIFICATION_REQUIRED } from '@/lib/feature-flags'
 
 export default function RegisterPage() {
   const [name, setName] = useState('')
@@ -107,7 +108,7 @@ export default function RegisterPage() {
       // Prove ownership of the email before the account can list anything
       // (P0-2: unverified email must never confer ownership).
       try {
-        await sendEmailVerification(cred.user)
+        if (EMAIL_VERIFICATION_REQUIRED) await sendEmailVerification(cred.user)
       } catch (verifyErr) {
         // The account exists; only the verification email failed to send.
         // The user can resend it from the sign-in page.
@@ -118,10 +119,10 @@ export default function RegisterPage() {
       // createUserWithEmailAndPassword signs the user in automatically —
       // sign back out so registration does not auto-sign-in. The user
       // signs in via /login only after verifying their email.
-      try { await signOut(auth) } catch (_) {}
+      if (EMAIL_VERIFICATION_REQUIRED) { try { await signOut(auth) } catch (_) {} }
 
       setIsRegistered(true)
-      toast.success('Account created! Please verify your email before listing your business.')
+      toast.success(EMAIL_VERIFICATION_REQUIRED ? 'Account created! Please verify your email before listing your business.' : 'Account created! You can list your business free now.')
     } catch (err: any) {
       if (err?.code === 'auth/email-already-in-use') {
         const msg = 'That email is already registered. Please sign in or reset your password.'
@@ -159,9 +160,9 @@ export default function RegisterPage() {
 
           {isRegistered && (
             <div className="mb-4 p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 space-y-2">
-              <p className="font-bold text-sm">Account created — please verify your email.</p>
+              <p className="font-bold text-sm">{EMAIL_VERIFICATION_REQUIRED ? 'Account created — please verify your email.' : 'Account created — you are signed in.'}</p>
               <p className="leading-relaxed">
-                We sent a verification link to <strong>{email.trim().toLowerCase()}</strong>. Click the link in that email, then sign in to list your business.
+                {EMAIL_VERIFICATION_REQUIRED ? <>We sent a verification link to <strong>{email.trim().toLowerCase()}</strong>. Click the link in that email, then sign in to list your business.</> : <>Your account is ready. List your business free now.</>}
                 {verificationFailed && ' The verification email could not be sent — you can request a new one from the sign-in page.'}
               </p>
               <Link href="/login" className="inline-block px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl">

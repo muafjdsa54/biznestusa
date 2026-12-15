@@ -36,10 +36,14 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Helper: the caller's email is verified (Firebase Auth token claim).
-    // Unverified accounts can sign in but cannot own, create or edit.
+    // Helper: email verification is TEMPORARILY DISABLED (2026-12-15 user
+    // order, first-60-days free launch): any signed-in user may create /
+    // own listings. To re-enable, restore:
+    //   return signedIn() && request.auth.token.email_verified == true;
+    // and set EMAIL_VERIFICATION_REQUIRED=true in lib/feature-flags.ts.
+    // NOTE: publish these rules in Firebase Console for this to take effect.
     function emailVerified() {
-      return signedIn() && request.auth.token.email_verified == true;
+      return signedIn();
     }
 
     // Helper: checks if requester is an authorized platform administrator.
@@ -53,8 +57,8 @@ service cloud.firestore {
     }
 
     // Helper: checks if user is the resource creator / owner.
-    // Ownership requires a VERIFIED email — an attacker who registers with
-    // someone else's email cannot take over their listings.
+    // Ownership matches uid/email (email-verification requirement is
+    // temporarily disabled — see emailVerified() above).
     function hasOwner() {
       return emailVerified() && (
         resource.data.userId == request.auth.uid ||

@@ -4,6 +4,7 @@ import type { ChangeEvent, Dispatch, FormEvent, SetStateAction } from 'react'
 import Link from 'next/link'
 import { AlertCircle, ArrowLeft, Check, CheckCircle2, Clock, Copy, ExternalLink, Info, ShieldCheck, Upload, X } from 'lucide-react'
 import { BUSINESS_PLANS, type BusinessPlan } from '@/lib/data'
+import { PAID_PLANS_ENABLED } from '@/lib/feature-flags'
 import { toast } from 'sonner'
 import TurnstileWidget from '@/components/turnstile-widget'
 import type { UserSessionData } from '../add-business-client'
@@ -46,13 +47,13 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                               form and initiates submit — never as a gate to the form. */}
                           <div>
                             <span className="text-xs font-extrabold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
-                              Payment Required to Submit
+                              Free Business Submission
                             </span>
                             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
-                              Complete Payment to Submit Your Listing
+                              Submit Your Listing — Free
                             </h2>
                             <p className="text-xs text-slate-500 mt-1">
-                              Choose a paid tier and upload your payment screenshot. Your listing is submitted only after payment proof is uploaded — only submissions with a verified payment are approved.
+                              Business submission is free — no payment and no payment screenshot needed. Every listing is reviewed before it is published.
                             </p>
                           </div>
 
@@ -70,8 +71,60 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                             </span>
                           </div>
 
-                          {/* 3 PLAN SELECTOR CARDS */}
-                          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                          {/* 4 PLAN SELECTOR CARDS */}
+                          <div className={PAID_PLANS_ENABLED ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4" : "grid grid-cols-1 max-w-xl gap-4"}>
+                            {/* PLAN 0: FREE PLAN */}
+                            <div
+                              onClick={() => setSelectedPlan('free')}
+                              className={`p-5 rounded-2xl border-2 transition-all cursor-pointer relative flex flex-col justify-between ${
+                                selectedPlan === 'free'
+                                  ? 'border-teal-600 bg-teal-50/40 shadow-lg ring-2 ring-teal-500/20'
+                                  : 'border-slate-200 hover:border-slate-300 bg-white'
+                              }`}
+                            >
+                              <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-teal-100 text-teal-800">
+                                    Free Plan
+                                  </span>
+                                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                                    selectedPlan === 'free' ? 'border-teal-600 bg-teal-600 text-white' : 'border-slate-300'
+                                  }`}>
+                                    {selectedPlan === 'free' && <Check className="w-3 h-3 stroke-[3]" />}
+                                  </div>
+                                </div>
+                                <div>
+                                  <h3 className="text-lg font-extrabold text-slate-900">Free Plan</h3>
+                                  <div className="mt-1 flex items-baseline gap-1">
+                                    <span className="text-2xl font-black text-teal-600">$0</span>
+                                    <span className="text-xs text-slate-500">/ no payment needed</span>
+                                  </div>
+                                  <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                                    <strong>Dedicated standalone page created</strong> for your business, reviewed before it goes live.
+                                  </p>
+                                </div>
+                                <ul className="space-y-2 pt-2 border-t border-slate-200/80 text-xs text-slate-700">
+                                  <li className="flex items-start gap-2">
+                                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                                    <span><strong>Dedicated Single Page Created:</strong> Permanent company ownership URL (/business/[slug])</span>
+                                  </li>
+                                  <li className="flex items-start gap-2">
+                                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                                    <span><strong>Category List &amp; Grid View:</strong> Shows with &quot;View Full Profile&quot; action</span>
+                                  </li>
+                                  <li className="flex items-start gap-2">
+                                    <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                                    <span>Business photos gallery (up to 5 photos)</span>
+                                  </li>
+                                  <li className="flex items-start gap-2">
+                                    <Clock className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                                    <span>Reviewed by our team before publication</span>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+
+                            {PAID_PLANS_ENABLED && (<>
                             {/* PLAN 1: $1 BASIC PLAN */}
                             <div 
                               onClick={() => setSelectedPlan('review_1')}
@@ -247,8 +300,9 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                                 </ul>
                               </div>
                             </div>
-                          </div>
 
+                            </>)}
+                          </div>
                           {/* TRUTHFUL STATEMENT DISCLAIMER */}
                           <div className="p-4 bg-slate-100 rounded-2xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
                             <div className="flex items-center gap-1.5 font-bold text-slate-800">
@@ -256,11 +310,12 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                               <span>Platform Truthful Disclosure &amp; Search Engine Compliance</span>
                             </div>
                             <p className="text-xs leading-relaxed">
-                              BizNest USA does not make false guarantees about search engine rankings. Review fees cover human editorial moderation, data accuracy verification, and publication tools. Payment does not guarantee automatic approval if submitted content violates safety policies.
+                              BizNest USA does not make false guarantees about search engine rankings. Every free submission goes through human editorial moderation and data accuracy checks, and approval is not automatic if submitted content violates safety policies.
                             </p>
                           </div>
 
-                          {/* PAYMENT DETAILS & SCREENSHOT UPLOAD */}
+                          {/* PAYMENT DETAILS & SCREENSHOT UPLOAD (paid plans only) */}
+                          {selectedPlan !== 'free' && (
                           <div className="p-6 bg-white rounded-3xl border border-slate-200 shadow-sm space-y-6">
                             {/* Header */}
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
@@ -472,7 +527,8 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                               </div>
                             )}
                           </div>
-                          {/* SUBMIT — HARD GATE: DISABLED UNTIL THE PAYMENT SCREENSHOT IS UPLOADED */}
+                          )}
+                          {/* SUBMIT — paid plans: disabled until screenshot uploaded; free plan submits directly */}
                           <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                             <button
                               type="button"
@@ -489,7 +545,7 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                                   {errors.paymentScreenshot}
                                 </span>
                               )}
-                              {!paymentScreenshotBase64 && (
+                              {selectedPlan !== 'free' && !paymentScreenshotBase64 && (
                                 <span className="text-xs font-bold text-amber-600 flex items-center gap-1">
                                   <AlertCircle className="w-3.5 h-3.5" />
                                   Upload your payment screenshot above to enable submission
@@ -499,9 +555,9 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                               <button
                                 type="button"
                                 onClick={handleSubmit}
-                                disabled={isSubmitting || !paymentScreenshotBase64}
+                                disabled={isSubmitting || (selectedPlan !== 'free' && !paymentScreenshotBase64)}
                                 className={`px-8 py-3.5 min-h-[44px] text-white font-extrabold text-sm rounded-xl shadow-xl transition-all inline-flex items-center gap-2 cursor-pointer ${
-                                  !paymentScreenshotBase64
+                                  selectedPlan !== 'free' && !paymentScreenshotBase64
                                     ? 'bg-slate-400 opacity-60 cursor-not-allowed'
                                     : 'bg-blue-600 hover:bg-blue-700 shadow-blue-600/20'
                                 }`}
@@ -510,7 +566,9 @@ export default function PaymentScreenPanel({ copiedKey, currentUser, customerNot
                                 <span>
                                   {isSubmitting
                                     ? 'Submitting...'
-                                    : `Submit Business & Payment ($${selectedPlanConfig.price.toFixed(2)})`}
+                                    : selectedPlan === 'free'
+                                      ? 'Submit Free Listing'
+                                      : `Submit Business & Payment ($${selectedPlanConfig.price.toFixed(2)})`}
                                 </span>
                               </button>
                             </div>
