@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Shield, Lock, Mail } from 'lucide-react'
 import { auth } from '@/lib/firebase'
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth'
+import { isAdminUser } from '@/lib/user-profile'
 
 export default function AdminAuthGuard({ children }: { children: React.ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
@@ -15,9 +16,9 @@ export default function AdminAuthGuard({ children }: { children: React.ReactNode
   const router = useRouter()
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      const isMasterAdmin = user?.uid === '0LM7RVOwGIMVK4rwVD6muuzPYij1'
-      setIsAuthenticated(Boolean(isMasterAdmin))
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      // Admin = hardcoded owner UID OR users/{uid} role == 'admin'
+      setIsAuthenticated(await isAdminUser(user))
     })
     return () => unsubscribe()
   }, [])
@@ -30,7 +31,7 @@ export default function AdminAuthGuard({ children }: { children: React.ReactNode
       const emailTrimmed = (email || '').trim().toLowerCase()
       const passTrimmed = (password || '').trim()
       const credential = await signInWithEmailAndPassword(auth, emailTrimmed, passTrimmed)
-      const isMasterAdmin = credential.user.uid === '0LM7RVOwGIMVK4rwVD6muuzPYij1'
+      const isMasterAdmin = await isAdminUser(credential.user)
       if (!isMasterAdmin) {
         await signOut(auth)
         throw new Error('Unauthorized administrator account')

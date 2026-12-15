@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { auth } from '@/lib/firebase'
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth'
+import { isAdminUser } from '@/lib/user-profile'
 import { Shield, Mail, Lock, AlertCircle, Loader2 } from 'lucide-react'
 
 interface FailedAttempt {
@@ -103,7 +104,7 @@ export default function AdminLogin({ onLoginSuccess }: { onLoginSuccess: () => v
       const passTrimmed = (password || '').trim()
       const userCredential = await signInWithEmailAndPassword(auth, emailTrimmed, passTrimmed)
       const authed = userCredential.user
-      const isMasterAdmin = authed.uid === '0LM7RVOwGIMVK4rwVD6muuzPYij1'
+      const isMasterAdmin = await isAdminUser(authed)
 
       if (!isMasterAdmin) {
         await signOut(auth)

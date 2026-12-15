@@ -8,6 +8,7 @@ import { Mail, Lock, User, ShieldCheck, ArrowRight, CheckCircle2, AlertCircle, E
 import { toast } from 'sonner'
 import { auth } from '@/lib/firebase'
 import { createUserWithEmailAndPassword, updateProfile, sendEmailVerification, signOut } from 'firebase/auth'
+import { ensureUserProfile } from '@/lib/user-profile'
 import { isValidPersonName, validatePersonName, filterPersonNameInput, isValidUsPhone, validateUsPhone, formatUsPhone, isValidEmail, isValidPassword } from '@/lib/validation'
 import PasswordChecklist from '@/components/password-checklist'
 import { Phone } from 'lucide-react'
@@ -74,6 +75,7 @@ export default function ProfessionalRegisterPage() {
       const cred = await createUserWithEmailAndPassword(auth, email.trim(), password)
       if (cred.user) {
         await updateProfile(cred.user, { displayName: fullName.trim() })
+      await ensureUserProfile(cred.user, { name: fullName.trim() })
       }
 
       // Prove ownership of the email before the account can list anything

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { db, auth } from '@/lib/firebase'
 import { collection, getDocs, updateDoc, deleteDoc, doc, query, orderBy, setDoc } from 'firebase/firestore'
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth'
+import { isAdminUser } from '@/lib/user-profile'
 import { 
   Building2, ShieldCheck, CheckCircle2, XCircle, Trash2, Search, Filter, LogOut, 
   Eye, EyeOff, RefreshCw, Phone, Mail, MapPin, ExternalLink, Lock, Inbox, AlertTriangle, AlertCircle, Users, 
@@ -106,7 +107,7 @@ export default function AdminPage() {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        const isMasterAdmin = user.uid === '0LM7RVOwGIMVK4rwVD6muuzPYij1'
+        const isMasterAdmin = await isAdminUser(user)
         if (isMasterAdmin) {
           setAdminUid(user.uid)
           setIsAuthenticated(true)
@@ -439,7 +440,7 @@ export default function AdminPage() {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, emailTrimmed, passTrimmed)
       const authedUser = userCredential.user
-      const isMasterAdmin = authedUser.uid === '0LM7RVOwGIMVK4rwVD6muuzPYij1'
+      const isMasterAdmin = await isAdminUser(authedUser)
 
       if (!isMasterAdmin) {
         await signOut(auth)

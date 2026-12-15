@@ -10,6 +10,7 @@ import { isValidPersonName, validatePersonName, isValidUsPhone, validateUsPhone,
 import { auth } from '@/lib/firebase'
 import { checkClientRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 import { createUserWithEmailAndPassword, updateProfile, sendEmailVerification, signOut } from 'firebase/auth'
+import { ensureUserProfile } from '@/lib/user-profile'
 import { EMAIL_VERIFICATION_REQUIRED } from '@/lib/feature-flags'
 import PasswordChecklist from '@/components/password-checklist'
 
@@ -104,6 +105,7 @@ export default function RegisterPage() {
       const cred = await createUserWithEmailAndPassword(auth, email.trim().toLowerCase(), password)
       if (name.trim()) {
         await updateProfile(cred.user, { displayName: name.trim() }).catch(() => {})
+      await ensureUserProfile(cred.user, { name: name.trim() })
       }
 
       // Prove ownership of the email before the account can list anything
