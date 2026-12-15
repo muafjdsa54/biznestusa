@@ -1642,8 +1642,8 @@ export default function AddBusinessClient() {
             <span className="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 font-bold">
               <Clock className="w-4 h-4 text-emerald-600" /> Fast Review Queue
             </span>
-            <span className="flex items-center gap-1.5 text-purple-700 bg-purple-50 px-3 py-1 rounded-full border border-purple-200 font-bold">
-              <TrendingUp className="w-4 h-4 text-purple-600" /> US Local Discovery
+            <span className="flex items-center gap-1.5 text-amber-700 bg-emerald-50 px-3 py-1 rounded-full border border-amber-200 font-bold">
+              <TrendingUp className="w-4 h-4 text-emerald-600" /> US Local Discovery
             </span>
           </div>
         </div>
@@ -2416,7 +2416,7 @@ export default function AddBusinessClient() {
                           </p>
                         </div>
                         <div className="flex items-start gap-2">
-                          <FileText className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
+                          <FileText className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                           <p>
                             <strong>User Dashboard Tracking:</strong> You can view and track your payment verification status and business approval status separately inside your dashboard anytime.
                           </p>
@@ -2828,7 +2828,7 @@ export default function AddBusinessClient() {
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 text-emerald-600 flex items-center justify-center font-bold">
                 <Award className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 text-base">Human Business Review</h3>

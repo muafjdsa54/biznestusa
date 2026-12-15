@@ -157,7 +157,7 @@ export default async function BlogIndexPage() {
                       <div className="flex items-center justify-between text-xs">
                         <Link
                           href={`/business/${bPost.businessSlug}`}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-bold text-[11px] text-purple-700 bg-purple-50 border border-purple-200 hover:bg-purple-100 transition-colors truncate max-w-[200px]"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-bold text-[11px] text-amber-700 bg-emerald-50 border border-amber-200 hover:bg-amber-100 transition-colors truncate max-w-[200px]"
                         >
                           <Building2 className="w-3 h-3 shrink-0" />
                           <span className="truncate">{bPost.businessName}</span>

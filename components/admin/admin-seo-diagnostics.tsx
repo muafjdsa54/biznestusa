@@ -120,8 +120,8 @@ export default function AdminSeoDiagnostics() {
         </div>
         <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Duplicate Titles</p>
-          <p className="text-2xl font-black text-purple-600 mt-1">{report.summary.duplicateTitlesCount}</p>
-          <span className="text-[10px] text-purple-600 font-medium">Monitored flags</span>
+          <p className="text-2xl font-black text-emerald-600 mt-1">{report.summary.duplicateTitlesCount}</p>
+          <span className="text-[10px] text-emerald-600 font-medium">Monitored flags</span>
         </div>
       </div>
 
@@ -327,9 +327,9 @@ export default function AdminSeoDiagnostics() {
       {/* SUB-TAB 3: DUPLICATE CONTENT FLAGS */}
       {activeSubTab === 'duplicates' && (
         <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-slate-100 bg-purple-50/40">
+          <div className="p-4 border-b border-slate-100 bg-emerald-50/40">
             <h3 className="font-bold text-purple-900 text-sm flex items-center gap-2">
-              <Copy className="w-4 h-4 text-purple-600" /> Duplicate Title & Description Detector
+              <Copy className="w-4 h-4 text-emerald-600" /> Duplicate Title & Description Detector
             </h3>
             <p className="text-xs text-purple-700/80 mt-0.5">
               Prevents keyword cannibalization and identical metadata across directory entity pages.

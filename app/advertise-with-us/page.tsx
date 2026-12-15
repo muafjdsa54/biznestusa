@@ -74,7 +74,7 @@ export default function AdvertiseWithUsPage() {
             </div>
 
             <div className="bg-white p-8 rounded-3xl border border-slate-200/90 shadow-sm text-center space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
                 <TrendingUp className="w-6 h-6" />
               </div>
               <h3 className="font-bold text-slate-900 text-lg">Featured Top Placement</h3>

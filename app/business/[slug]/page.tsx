@@ -807,7 +807,7 @@ export default async function BusinessPage(props: { params: Promise<{ slug: stri
                       Articles and resources published by this business.
                     </p>
                   </div>
-                  <span className="text-xs font-bold text-purple-700 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
+                  <span className="text-xs font-bold text-amber-700 bg-emerald-50 px-3 py-1 rounded-full border border-amber-200">
                     {publishedArticles.length} {publishedArticles.length === 1 ? 'Article' : 'Articles'}
                   </span>
                 </div>

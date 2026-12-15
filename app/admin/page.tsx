@@ -1227,11 +1227,11 @@ export default function AdminPage() {
 
                   <div
                     onClick={() => { setActiveTab('verifications') }}
-                    className="bg-purple-50 border border-purple-200 rounded-2xl p-5 shadow-xs space-y-1 cursor-pointer hover:scale-102 transition-all"
+                    className="bg-emerald-50 border border-purple-200 rounded-2xl p-5 shadow-xs space-y-1 cursor-pointer hover:scale-102 transition-all"
                   >
                     <span className="text-[11px] font-bold text-purple-700 uppercase tracking-wider block">Pending Credential Verifications</span>
                     <p className="text-3xl font-extrabold text-purple-700">{stats.pendingVerReqs}</p>
-                    <span className="text-[10px] text-purple-600 font-semibold">Awaiting payment check</span>
+                    <span className="text-[10px] text-emerald-600 font-semibold">Awaiting payment check</span>
                   </div>
 
                   <div
@@ -1317,11 +1317,11 @@ export default function AdminPage() {
 
                   <div
                     onClick={() => { setActiveTab('applications'); setAppStatusFilter('shortlisted') }}
-                    className="bg-purple-50 border border-purple-200 rounded-2xl p-5 shadow-xs space-y-1 cursor-pointer hover:scale-102 transition-all"
+                    className="bg-emerald-50 border border-purple-200 rounded-2xl p-5 shadow-xs space-y-1 cursor-pointer hover:scale-102 transition-all"
                   >
                     <span className="text-xs font-bold text-purple-700 uppercase tracking-wider">Shortlisted Candidates</span>
                     <p className="text-3xl font-extrabold text-purple-700">{allJobApplications.filter(a => a.status === 'shortlisted').length}</p>
-                    <span className="text-[10px] text-purple-600 font-semibold">Ready for interview</span>
+                    <span className="text-[10px] text-emerald-600 font-semibold">Ready for interview</span>
                   </div>
                 </div>
               </div>
@@ -1395,7 +1395,7 @@ export default function AdminPage() {
                   <button
                     onClick={() => setPaymentFilter('plan_5')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                      paymentFilter === 'plan_5' ? 'bg-purple-600 text-white' : 'bg-purple-50 text-purple-800 hover:bg-purple-100 border border-purple-200'
+                      paymentFilter === 'plan_5' ? 'bg-purple-600 text-white' : 'bg-emerald-50 text-purple-800 hover:bg-purple-100 border border-purple-200'
                     }`}
                   >
                     $5 Priority ({stats.plan5Biz})
@@ -1574,10 +1574,10 @@ export default function AdminPage() {
                             <div className="flex flex-wrap items-center gap-3">
                               <div className={`px-3 py-1.5 rounded-xl border text-xs font-extrabold flex items-center gap-2 ${
                                 isPlan5
-                                  ? 'bg-purple-50 text-purple-900 border-purple-200'
+                                  ? 'bg-emerald-50 text-purple-900 border-purple-200'
                                   : 'bg-emerald-50 text-emerald-900 border-emerald-200'
                               }`}>
-                                <DollarSign className={`w-4 h-4 ${isPlan5 ? 'text-purple-600' : 'text-emerald-600'}`} />
+                                <DollarSign className={`w-4 h-4 ${isPlan5 ? 'text-emerald-600' : 'text-emerald-600'}`} />
                                 <div>
                                   <span className="block leading-tight">{planLabel}</span>
                                   <span className="text-[10px] font-normal opacity-80">{planPrice} • {isPlan10 ? 'Priority Queue + 10 Posts / 60d' : isPlan5 ? 'Priority Queue + 5 Posts' : 'Standard Review Queue — Submit only'}</span>
@@ -2798,7 +2798,7 @@ export default function AdminPage() {
                   <button
                     onClick={() => setAppStatusFilter('shortlisted')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      appStatusFilter === 'shortlisted' ? 'bg-purple-600 text-white shadow-2xs' : 'text-purple-700 hover:bg-purple-50'
+                      appStatusFilter === 'shortlisted' ? 'bg-purple-600 text-white shadow-2xs' : 'text-purple-700 hover:bg-emerald-50'
                     }`}
                   >
                     Shortlisted ({allJobApplications.filter(a => a.status === 'shortlisted').length})
@@ -2958,7 +2958,7 @@ export default function AdminPage() {
                             {app.status !== 'shortlisted' && (
                               <button
                                 onClick={() => handleUpdateAppStatus(app.id, 'shortlisted')}
-                                className="px-2.5 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 text-[11px] font-extrabold rounded-lg border border-purple-200 cursor-pointer"
+                                className="px-2.5 py-1.5 bg-emerald-50 hover:bg-purple-100 text-purple-700 text-[11px] font-extrabold rounded-lg border border-purple-200 cursor-pointer"
                                 title="Shortlist Candidate"
                               >
                                 Shortlist
@@ -3113,7 +3113,7 @@ export default function AdminPage() {
                     <button
                       onClick={() => handleUpdateAppStatus(selectedApp.id, 'shortlisted')}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
-                        selectedApp.status === 'shortlisted' ? 'bg-purple-600 text-white' : 'bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100'
+                        selectedApp.status === 'shortlisted' ? 'bg-purple-600 text-white' : 'bg-emerald-50 text-purple-700 border border-purple-200 hover:bg-purple-100'
                       }`}
                     >
                       Shortlist

@@ -74,7 +74,7 @@ export default function VerificationPolicyPage() {
                 </div>
 
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/70 space-y-1.5">
-                  <span className="text-xs font-bold text-purple-600 uppercase tracking-wider">Tier 3</span>
+                  <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider">Tier 3</span>
                   <h3 className="font-bold text-slate-900 text-sm">State Corporate Cross-Reference</h3>
                   <p className="text-xs text-slate-600">
                     Entity status (LLC, Inc., LLP) is cross-referenced with Secretary of State commercial entity divisions to confirm &ldquo;Active&rdquo; or &ldquo;Good Standing&rdquo; corporate status.

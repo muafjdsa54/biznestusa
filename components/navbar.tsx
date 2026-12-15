@@ -8,7 +8,6 @@ import { Menu, X, Plus, Building2, Search, Briefcase, Users, MapPin, Grid, UserP
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/business-directory/', label: 'Businesses', icon: Building2 },
   { href: '/professionals/', label: 'Professionals', icon: Users },
   { href: '/jobs/', label: 'Jobs', icon: Briefcase },
   { href: '/categories/', label: 'Categories', icon: Grid },
@@ -26,17 +25,17 @@ export default function Navbar() {
         </Link>
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 sm:h-22">
+        <div className="flex items-center justify-between h-16 sm:h-[72px]">
           
           {/* Brand Logo */}
-          <Link href="/" aria-label="BizNestUSA Home Page" className="flex items-center gap-2 group py-1 bg-white px-3 rounded-xl">
+          <Link href="/" aria-label="BizNestUSA Home Page" className="flex items-center group shrink-0">
             <Image
               src="/logo.svg"
               alt="BizNestUSA - USA Directory"
               width={240}
               height={64}
               priority
-              className="h-11 sm:h-14 md:h-15 w-auto object-contain transition-transform duration-150 group-hover:opacity-95"
+              className="h-9 sm:h-10 w-auto object-contain transition-transform duration-150 group-hover:opacity-95"
             />
           </Link>
 
@@ -87,13 +86,6 @@ export default function Navbar() {
               Post a Job
             </Link>
 
-            <Link
-              href="/add-professional/"
-              className="text-xs md:text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800/70 px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5"
-            >
-              <UserPlus className="w-3.5 h-3.5 text-slate-500" />
-              <span>Create Profile</span>
-            </Link>
 
             <Link
               href="/add-business/"
@@ -168,14 +160,6 @@ export default function Navbar() {
               <span>Post a Job</span>
             </Link>
 
-            <Link
-              href="/add-professional/"
-              onClick={() => setOpen(false)}
-              className="text-sm font-medium py-2.5 px-3 rounded-lg border border-zinc-700 text-zinc-100 hover:bg-zinc-800 flex items-center justify-center gap-2"
-            >
-              <UserPlus className="w-4 h-4 text-slate-500" />
-              <span>Create Professional Profile</span>
-            </Link>
 
             <Link
               href="/add-business/"

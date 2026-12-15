@@ -144,27 +144,27 @@ export default async function HTMLSitemapPage() {
           {/* Trust, Support & Legal Policies */}
           <div>
             <h2 className="text-xl font-bold text-slate-900 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-purple-600" />
+              <FileText className="w-5 h-5 text-emerald-600" />
               <span>Trust, Support & Legal Documentation</span>
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-semibold text-slate-700">
-              <Link href="/privacy/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Privacy Policy</Link>
-              <Link href="/terms/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Terms of Service</Link>
-              <Link href="/cookie-policy/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Cookie Policy</Link>
-              <Link href="/disclaimer/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Disclaimer</Link>
-              <Link href="/editorial-policy/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Editorial Policy</Link>
-              <Link href="/community-guidelines/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Community Guidelines</Link>
-              <Link href="/business-listing-guidelines/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Listing Guidelines</Link>
-              <Link href="/verification-policy/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Verification Policy</Link>
-              <Link href="/refund-policy/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Refund Policy</Link>
-              <Link href="/advertise-with-us/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Advertise With Us</Link>
-              <Link href="/careers/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Careers</Link>
-              <Link href="/faqs/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">FAQs</Link>
-              <Link href="/help-center/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Help Center</Link>
-              <Link href="/support/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Customer Support</Link>
-              <Link href="/report-listing/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Report Listing</Link>
-              <Link href="/report-abuse/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Report Abuse</Link>
-              <Link href="/accessibility/" className="p-2 bg-slate-50 rounded-lg hover:text-purple-600">Accessibility Statement</Link>
+              <Link href="/privacy/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Privacy Policy</Link>
+              <Link href="/terms/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Terms of Service</Link>
+              <Link href="/cookie-policy/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Cookie Policy</Link>
+              <Link href="/disclaimer/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Disclaimer</Link>
+              <Link href="/editorial-policy/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Editorial Policy</Link>
+              <Link href="/community-guidelines/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Community Guidelines</Link>
+              <Link href="/business-listing-guidelines/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Listing Guidelines</Link>
+              <Link href="/verification-policy/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Verification Policy</Link>
+              <Link href="/refund-policy/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Refund Policy</Link>
+              <Link href="/advertise-with-us/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Advertise With Us</Link>
+              <Link href="/careers/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Careers</Link>
+              <Link href="/faqs/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">FAQs</Link>
+              <Link href="/help-center/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Help Center</Link>
+              <Link href="/support/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Customer Support</Link>
+              <Link href="/report-listing/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Report Listing</Link>
+              <Link href="/report-abuse/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Report Abuse</Link>
+              <Link href="/accessibility/" className="p-2 bg-slate-50 rounded-lg hover:text-emerald-600">Accessibility Statement</Link>
             </div>
           </div>
         </div>

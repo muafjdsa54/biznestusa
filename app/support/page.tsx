@@ -64,7 +64,7 @@ export default function SupportPage() {
             </div>
 
             <div className="p-6 bg-white rounded-3xl border border-slate-200/90 shadow-sm text-center space-y-2">
-              <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto mb-2">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-2">
                 <Clock className="w-6 h-6" />
               </div>
               <h3 className="font-bold text-slate-900 text-sm">Operating Hours</h3>
@@ -107,7 +107,7 @@ export default function SupportPage() {
 
               <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
                 <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                  <Headphones className="w-4 h-4 text-purple-600" />
+                  <Headphones className="w-4 h-4 text-emerald-600" />
                   <span>Employer &amp; Recruiter Hiring Desk</span>
                 </h3>
                 <p className="text-xs leading-relaxed text-slate-600">

@@ -81,7 +81,7 @@ export default function AddCompanyPage() {
             </div>
 
             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
-              <CheckCircle2 className="w-6 h-6 text-purple-600" />
+              <CheckCircle2 className="w-6 h-6 text-emerald-600" />
               <h3 className="font-bold text-slate-900 text-sm">Domain Authentication</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Recruiters and HR administrators must utilize verified corporate email domains (e.g. hr@company.com) rather than anonymous free webmail providers.

@@ -150,7 +150,7 @@ export default async function JobsPage() {
             </div>
 
             <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200/70 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
                 03
               </div>
               <h3 className="text-base font-bold text-slate-900">Salaries Shown As Listed</h3>

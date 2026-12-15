@@ -81,9 +81,9 @@ export default function ReportAbusePage() {
                 </p>
               </div>
 
-              <div className="p-5 bg-purple-50/60 rounded-2xl border border-purple-200/80 space-y-2">
-                <h3 className="font-bold text-purple-950 text-sm">4. Harassment &amp; Doxxing</h3>
-                <p className="text-xs leading-relaxed text-purple-900/80">
+              <div className="p-5 bg-emerald-50/60 rounded-2xl border border-amber-200/80 space-y-2">
+                <h3 className="font-bold text-amber-950 text-sm">4. Harassment &amp; Doxxing</h3>
+                <p className="text-xs leading-relaxed text-amber-900/80">
                   We enforce immediate account suspensions for profiles or user reviews that disclose private residential addresses, personal cell phone numbers, extortion threats, or hate speech targeting protected classes.
                 </p>
               </div>

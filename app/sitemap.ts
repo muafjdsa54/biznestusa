@@ -12,7 +12,8 @@ import {
   normalizeCitySlug,
   isUsCity,
   isPakistaniCity,
-  isPakistaniEntity
+  isPakistaniEntity,
+  normalizeBusinessCategoryId
 } from '@/lib/directory-helpers'
 import { POPULAR_SERVICES, getServiceBySlug, getSubcategoryHref } from '@/lib/services-data'
 
@@ -87,14 +88,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.3,
   }))
 
-  // 4. Industry Categories (All 26)
-  const categoryRoutes = CATEGORIES.map((cat) => ({
-    url: canonicalUrl(`/category/${cat.id}`),
-    lastModified: currentDate,
-    changeFrequency: 'daily' as const,
-    priority: 0.9,
-  }))
-
   // Fetch approved entities
   let rawBusinesses: BusinessItem[] = []
   try {
@@ -123,6 +116,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch (err) {
     console.error('Error fetching companies for sitemap:', err)
   }
+
+  // 4. Industry Categories — populated only (empty category pages are thin
+  // and were diluting crawl budget; a category is emitted only when at
+  // least one approved US listing belongs to it).
+  const populatedCategoryIds = new Set(
+    rawBusinesses.filter(b => !isPakistaniEntity(b)).map(b => normalizeBusinessCategoryId(b))
+  )
+  const categoryRoutes = CATEGORIES
+    .filter((cat) => populatedCategoryIds.has(cat.id))
+    .map((cat) => ({
+      url: canonicalUrl(`/category/${cat.id}`),
+      lastModified: currentDate,
+      changeFrequency: 'daily' as const,
+      priority: 0.9,
+    }))
 
   // 5. Active Cities (Only index cities that are verified US cities)
   const activeCitySlugs = new Set<string>()

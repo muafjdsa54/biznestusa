@@ -13,14 +13,14 @@ export default function Footer() {
         {/* Top Branding & NAP Bar */}
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center pb-12 border-b border-zinc-800/80 gap-6">
           <div className="flex flex-col gap-3">
-            <Link href="/" aria-label="BizNestUSA Home Page" className="inline-block group bg-white px-4 py-2 rounded-2xl shadow-md self-start transition-transform duration-200 group-hover:scale-105">
+            <Link href="/" aria-label="BizNestUSA Home Page" className="inline-block group self-start">
               <Image
                 src="/logo.svg"
                 alt="BizNestUSA - United States Business Directory"
                 width={220}
                 height={60}
                 loading="lazy"
-                className="h-11 sm:h-13 w-auto object-contain"
+                className="h-10 w-auto object-contain"
               />
             </Link>
             <p className="text-xs text-zinc-400 max-w-md leading-relaxed">
@@ -129,20 +129,20 @@ export default function Footer() {
 
           {/* Section 5: Policies & Legal */}
           <div>
-            <h3 className="font-bold text-white text-sm tracking-wider uppercase mb-4 text-purple-400 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-purple-400" />
+            <h3 className="font-bold text-white text-sm tracking-wider uppercase mb-4 text-amber-400 flex items-center gap-2">
+              <FileText className="w-4 h-4 text-amber-400" />
               <span>Legal Policies</span>
             </h3>
             <ul className="space-y-2 text-xs text-zinc-400">
-              <li><Link href="/privacy/" className="hover:text-purple-400 transition-colors">Privacy Policy</Link></li>
-              <li><Link href="/terms/" className="hover:text-purple-400 transition-colors">Terms & Conditions</Link></li>
-              <li><Link href="/cookie-policy/" className="hover:text-purple-400 transition-colors">Cookie Policy</Link></li>
-              <li><Link href="/disclaimer/" className="hover:text-purple-400 transition-colors">Disclaimer</Link></li>
-              <li><Link href="/editorial-policy/" className="hover:text-purple-400 transition-colors">Editorial Policy</Link></li>
-              <li><Link href="/community-guidelines/" className="hover:text-purple-400 transition-colors">Community Guidelines</Link></li>
-              <li><Link href="/business-listing-guidelines/" className="hover:text-purple-400 transition-colors">Listing Guidelines</Link></li>
-              <li><Link href="/verification-policy/" className="hover:text-purple-400 transition-colors">Verification Policy</Link></li>
-              <li><Link href="/refund-policy/" className="hover:text-purple-400 transition-colors">Refund Policy</Link></li>
+              <li><Link href="/privacy/" className="hover:text-amber-400 transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/terms/" className="hover:text-amber-400 transition-colors">Terms & Conditions</Link></li>
+              <li><Link href="/cookie-policy/" className="hover:text-amber-400 transition-colors">Cookie Policy</Link></li>
+              <li><Link href="/disclaimer/" className="hover:text-amber-400 transition-colors">Disclaimer</Link></li>
+              <li><Link href="/editorial-policy/" className="hover:text-amber-400 transition-colors">Editorial Policy</Link></li>
+              <li><Link href="/community-guidelines/" className="hover:text-amber-400 transition-colors">Community Guidelines</Link></li>
+              <li><Link href="/business-listing-guidelines/" className="hover:text-amber-400 transition-colors">Listing Guidelines</Link></li>
+              <li><Link href="/verification-policy/" className="hover:text-amber-400 transition-colors">Verification Policy</Link></li>
+              <li><Link href="/refund-policy/" className="hover:text-amber-400 transition-colors">Refund Policy</Link></li>
             </ul>
           </div>
 

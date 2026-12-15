@@ -87,7 +87,7 @@ export default function HelpCenterPage() {
 
             <div className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-3 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
                   <Briefcase className="w-6 h-6" />
                 </div>
                 <h2 className="font-bold text-slate-900 text-base">Jobs &amp; Hiring</h2>
@@ -95,7 +95,7 @@ export default function HelpCenterPage() {
                   Publishing job openings, managing candidate applications, specifying remote work terms, and closing filled vacancies.
                 </p>
               </div>
-              <Link href="/post-job" className="text-xs font-bold text-purple-600 inline-flex items-center gap-1 hover:underline pt-2">
+              <Link href="/post-job" className="text-xs font-bold text-emerald-600 inline-flex items-center gap-1 hover:underline pt-2">
                 <span>Post a Job</span>
                 <ArrowRight className="w-3 h-3" />
               </Link>

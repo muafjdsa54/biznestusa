@@ -1113,9 +1113,9 @@ export default function AddProfessionalClient() {
                     </div>
                   ) : formData.profession.toLowerCase().includes('designer') || formData.profession.toLowerCase().includes('creative') ? (
                     /* Designer Template */
-                    <div className="p-5 bg-purple-50/60 rounded-2xl border border-purple-200 space-y-4">
-                      <div className="flex items-center gap-2 text-purple-900 font-extrabold text-sm">
-                        <Palette className="w-5 h-5 text-purple-600" />
+                    <div className="p-5 bg-emerald-50/60 rounded-2xl border border-amber-200 space-y-4">
+                      <div className="flex items-center gap-2 text-amber-900 font-extrabold text-sm">
+                        <Palette className="w-5 h-5 text-emerald-600" />
                         <span>Graphic Design & Creative Portfolio</span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

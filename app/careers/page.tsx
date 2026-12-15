@@ -82,7 +82,7 @@ export default function CareersPage() {
               </div>
 
               <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <h3 className="font-bold text-slate-900 text-sm">Learning &amp; Growth</h3>
@@ -135,7 +135,7 @@ export default function CareersPage() {
 
             <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div className="space-y-2">
-                <span className="text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-md">Compliance</span>
+                <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Compliance</span>
                 <h3 className="font-bold text-slate-900 text-lg">Directory Data Quality &amp; Verification Analyst</h3>
                 <p className="text-xs text-slate-600 leading-relaxed max-w-xl">
                   Investigate business submissions, review contractor state licenses, authenticate Secretary of State records, and maintain the highest verification integrity benchmarks sitewide.

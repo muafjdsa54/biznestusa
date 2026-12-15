@@ -94,7 +94,7 @@ export default async function ProfessionalDetailPage(props: { params: Promise<{ 
   const socialLinks = [
     { label: 'LinkedIn (Primary Profile)', url: pro.linkedin, icon: Linkedin, color: 'text-emerald-700 bg-emerald-50 border-emerald-300 font-extrabold ring-2 ring-emerald-500/20' },
     { label: 'GitHub', url: pro.github, icon: Github, color: 'text-slate-900 bg-slate-100 border-slate-300' },
-    { label: 'Portfolio', url: pro.portfolio || pro.website, icon: Globe, color: 'text-purple-600 bg-purple-50 border-purple-200' },
+    { label: 'Portfolio', url: pro.portfolio || pro.website, icon: Globe, color: 'text-emerald-600 bg-emerald-50 border-amber-200' },
     { label: 'WhatsApp', url: pro.whatsapp ? `https://wa.me/${pro.whatsapp}` : undefined, icon: MessageCircle, color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
     { label: 'Email', url: pro.email ? `mailto:${pro.email}` : undefined, icon: Mail, color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
     { label: 'Phone', url: pro.phone ? `tel:${pro.phone}` : undefined, icon: Phone, color: 'text-slate-800 bg-slate-100 border-slate-300' },

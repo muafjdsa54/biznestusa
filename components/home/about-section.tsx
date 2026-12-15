@@ -53,8 +53,8 @@ export default function AboutSection() {
           </div>
           
           <div className="flex items-start gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 shadow-2xs hover:shadow-md transition-all">
-            <div className="shrink-0 w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-purple-600" />
+            <div className="shrink-0 w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-emerald-600" />
             </div>
             <div>
               <h3 className="font-bold text-slate-900 mb-1">Verified Badging</h3>

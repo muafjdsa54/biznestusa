@@ -384,7 +384,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {/* Business Attribution Pill with Backlink (Requirement 26) */}
               <Link
                 href={`/business/${userPost.businessSlug}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold text-purple-700 bg-purple-50 border border-purple-200 hover:bg-purple-100 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold text-amber-700 bg-emerald-50 border border-amber-200 hover:bg-amber-100 transition-colors"
               >
                 <Building2 className="w-3.5 h-3.5" />
                 <span>Published by {userPost.businessName}</span>
@@ -408,7 +408,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {/* Author / Business Trust Card */}
             <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-white rounded-2xl border border-slate-200/90 shadow-2xs">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-extrabold text-sm">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-sm">
                   {userPost.businessName ? userPost.businessName.charAt(0).toUpperCase() : 'B'}
                 </div>
                 <div>
@@ -423,7 +423,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
               <Link
                 href={`/business/${userPost.businessSlug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 hover:text-purple-800 bg-purple-50 hover:bg-purple-100 px-3.5 py-2 rounded-xl border border-purple-200 transition-colors self-start sm:self-auto"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 bg-emerald-50 hover:bg-amber-100 px-3.5 py-2 rounded-xl border border-amber-200 transition-colors self-start sm:self-auto"
               >
                 <span>View {userPost.businessName} Profile</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -468,7 +468,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <section className="mt-12 p-8 bg-white border border-slate-200/90 rounded-3xl space-y-4 shadow-sm">
             <div className="flex items-center justify-between flex-wrap gap-4 border-b border-slate-100 pb-4">
               <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-amber-200">
                   Verified Business Author
                 </span>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
