@@ -377,9 +377,14 @@ function updateStoredCustomBusiness(idOrSlug: string, updates: Partial<BusinessI
 // later prerenders in the same `next build` process reuse it instead of
 // re-racing Firestore (2.5s per page × ~600 pages otherwise).
 let seedFallbackLoaded = false
+let seedItemsCache: BusinessItem[] | null = null
 
 function isBuildTimeStaticGeneration(): boolean {
   return typeof window === 'undefined' && process.env.NEXT_PHASE === 'phase-production-build'
+}
+
+function isServerRuntime(): boolean {
+  return typeof window === 'undefined'
 }
 
 async function loadSeedFallbackBusinesses(): Promise<BusinessItem[]> {
@@ -407,7 +412,13 @@ async function loadSeedFallbackBusinesses(): Promise<BusinessItem[]> {
       { ...record, name: record.business_name, businessName: record.business_name, source_type: 'seed_research', ownership_status: 'directory_seed', status: 'approved' }
     ))
   }
+  seedItemsCache = items
   return items
+}
+
+async function loadSeedBusinessesCached(): Promise<BusinessItem[]> {
+  if (seedItemsCache) return seedItemsCache
+  return loadSeedFallbackBusinesses()
 }
 
 export const getAllBusinesses = cache(async function getAllBusinesses(includePending: boolean = false, pageSize?: number): Promise<BusinessItem[]> {
@@ -492,21 +503,30 @@ export const getAllBusinesses = cache(async function getAllBusinesses(includePen
   // would otherwise prerender empty shells. Only during `next build`,
   // only for the public path, and only when Firestore yielded zero
   // usable business items — never merged on top of live Firestore data.
-  if (firestoreItems.length === 0 && !includePending && isBuildTimeStaticGeneration()) {
+  // Server-side seed merge (build + runtime): seed businesses that are
+  // not yet imported into Firestore (e.g. newly added bank seeds) must
+  // still appear in directory/sitemap and resolve on /business/[slug]
+  // after ISR revalidation. Firestore items win on slug/id collision,
+  // so live edits are never shadowed. Guarded to server only; the JSON
+  // is dynamically imported and never fetched by browsers.
+  if (!includePending && isServerRuntime()) {
     try {
-      const seedItems = await loadSeedFallbackBusinesses()
+      const seedItems = await loadSeedBusinessesCached()
       if (seedItems.length > 0) {
-        const seedSlugs = new Set(seedItems.map(b => b.slug.toLowerCase()))
-        const seedIds = new Set(seedItems.map(b => b.id.toLowerCase()))
-        const nonDuplicateLocal = localItems.filter(
-          b => !seedSlugs.has(b.slug.toLowerCase()) && !seedIds.has(b.id.toLowerCase())
+        const existingSlugs = new Set(memoryBusinessesCache.map(b => b.slug.toLowerCase()))
+        const existingIds = new Set(memoryBusinessesCache.map(b => b.id.toLowerCase()))
+        const missingSeeds = seedItems.filter(
+          b => !existingSlugs.has(b.slug.toLowerCase()) && !existingIds.has(b.id.toLowerCase())
         )
-        memoryBusinessesCache = [...seedItems, ...nonDuplicateLocal]
-        seedFallbackLoaded = true
-        console.warn(`getAllBusinesses: Firestore empty/timed out during static generation — fell back to ${seedItems.length} seed businesses from biznestusa-seed-businesses.json`)
+        if (missingSeeds.length > 0) {
+          memoryBusinessesCache = [...memoryBusinessesCache, ...missingSeeds]
+        }
+        if (firestoreItems.length === 0 && isBuildTimeStaticGeneration()) {
+          seedFallbackLoaded = true
+        }
       }
     } catch (seedErr) {
-      console.warn('getAllBusinesses: seed fallback failed, serving memory cache & local items:', seedErr)
+      console.warn('getAllBusinesses: seed merge failed, serving memory cache & local items:', seedErr)
     }
   }
 
@@ -809,6 +829,25 @@ export const getBusinessBySlug = cache(async function getBusinessBySlug(slug: st
   )
   if (mockFound && (mockFound.status || 'pending') === 'approved' && !isPakistaniEntity(mockFound) && mockFound.hasSinglePage !== false) {
     return mockFound
+  }
+
+  // 5. Server-side seed JSON check: seeds not yet in Firestore resolve
+  // at runtime (ISR) instead of 404ing once the prerender expires.
+  if (isServerRuntime()) {
+    try {
+      const seedItems = await loadSeedBusinessesCached()
+      const seedFound = seedItems.find(b =>
+        b.slug.toLowerCase() === normalized ||
+        b.id.toLowerCase() === normalized ||
+        normalizeSlug(b.name) === normalized ||
+        (b.city && `${normalizeSlug(b.name)}-${normalizeSlug(b.city)}` === normalized)
+      )
+      if (seedFound && seedFound.status === 'approved' && !isPakistaniEntity(seedFound) && seedFound.hasSinglePage !== false) {
+        return seedFound
+      }
+    } catch (seedErr) {
+      console.warn('getBusinessBySlug: seed fallback failed:', seedErr)
+    }
   }
 
   return null
